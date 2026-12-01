@@ -1044,6 +1044,33 @@ const yuliLibrary = 'https://www.hlyl.gov.tw/cl.aspx?n=20261';
 const yuliReadingRules = 'https://www.hlyl.gov.tw/cl.aspx?n=21246';
 const fuyingConstruction = 'https://www.library.ntpc.gov.tw/singlehtml/Info?cntId=1da385d409b34035a99acb2ca0a6237a';
 const localAdditionalAreas: Record<string, Area | Area[] | undefined> = {
+  'plis-86ecd986295f288ae207': {
+    name: '3 樓閱覽區', kind: 'reading', seats: 34, slots: null, access: null, equipment: {},
+    sources: ['https://www.library.ntpc.gov.tw/branch/libraryBranch/detail/8aa9646575074db0a99c641a5f029ddb?branchId=3b471135eea9495cb54e933a109758dc'],
+  },
+  'plis-ec2cb456e1874e3e9846': {
+    name: '一般圖書區', kind: 'reading', seats: 10, slots: null, access: null, equipment: {},
+    entryNote: '另有 10 席兒童座位。',
+    sources: ['https://www.library.ntpc.gov.tw/branch/libraryBranch/detail/8aa9646575074db0a99c641a5f029ddb?branchId=3e47ccfc8da94afea87f97e66f0e566e'],
+  },
+  'plis-6795e066a4aada80de3b': [{
+    name: '2 樓期刊閱報區', kind: 'reading', seats: 36, slots: null, access: null, equipment: {},
+    sources: ['https://www.library.ntpc.gov.tw/branch/libraryBranch/detail/8aa9646575074db0a99c641a5f029ddb?branchId=98439f27b16c43298a0f0c1a55373dde'],
+  }, {
+    name: '3 樓書庫區', kind: 'reading', seats: 31, slots: null, access: null, equipment: {},
+    sources: ['https://www.library.ntpc.gov.tw/branch/libraryBranch/detail/8aa9646575074db0a99c641a5f029ddb?branchId=98439f27b16c43298a0f0c1a55373dde'],
+  }],
+  'plis-905b4e6153cd14ee8ad5': [{
+    name: '4 樓閱覽室', kind: 'reading', seats: 44, slots: null, access: null, equipment: {},
+    entryNote: '此室也供講座、研習及場地租借。',
+    sources: ['https://www.library.ntpc.gov.tw/branch/libraryBranch/detail/8aa9646575074db0a99c641a5f029ddb?branchId=0d4af45bd6114740b224eceee40d4daf'],
+  }, {
+    name: '4 樓樂齡學習資源區', kind: 'reading', seats: 10, slots: null, access: null, equipment: {},
+    sources: ['https://www.library.ntpc.gov.tw/branch/libraryBranch/detail/8aa9646575074db0a99c641a5f029ddb?branchId=0d4af45bd6114740b224eceee40d4daf'],
+  }, {
+    name: '4 樓觀海區', kind: 'reading', seats: 14, slots: null, access: null, equipment: {},
+    sources: ['https://www.library.ntpc.gov.tw/branch/libraryBranch/detail/8aa9646575074db0a99c641a5f029ddb?branchId=0d4af45bd6114740b224eceee40d4daf'],
+  }],
   'plis-bb7748d0af74c7cc9180': {
     name: '4、5 樓閱覽區', kind: 'reading', slots: null, access: null, equipment: {},
     closures: [{ from: '2026-12-04', until: '2026-12-07', reason: '閱覽區因公安改善工程暫停開放。', url: fuyingConstruction }],
