@@ -10,6 +10,14 @@ const hsinchuLate: WeeklyRange[] = [['2345', '09:00', '21:00'], ['06', '09:00', 
 
 // 館舍詳情明列的專室時段。各範圍以 0 至 6 代表週日至週六。
 const studyHours: Record<string, StudyHours | undefined> = {
+  'plis-3832d23bbe5146a74169': {
+    name: '地下 1 樓自修閱覽室', ranges: [['23456', '08:00', '21:00'], ['01', '08:00', '17:00']],
+    url: 'https://plisnet.nlpi.edu.tw/Frontend/LibraryFamily/LibraryDetail?LIID=Lib0000194',
+  },
+  'plis-ae310f74e5c07b98a13a': {
+    name: '4 樓讀者自修室', ranges: [['23456', '09:00', '21:00'], ['0', '09:00', '17:00']],
+    url: 'https://plisnet.nlpi.edu.tw/Frontend/LibraryFamily/LibraryDetail?LIID=Lib0000195',
+  },
   'plis-8dca4ce01e0cbd22d089': {
     name: '3 樓閱覽自修區', ranges: [],
     url: 'https://www.library.ntpc.gov.tw/branch/libraryBranch/detail/8aa9646575074db0a99c641a5f029ddb?branchId=bf4bb431f2664f10bae45978b4832954',
