@@ -23,6 +23,11 @@ test('國資圖中興分館依專室時段及全館 Wi-Fi 公告建檔', () => {
   const detail = JSON.parse(readFileSync(new URL('library-details.json', root), 'utf8')).libraries[library.id];
   const enriched = withLibraryDetail(library, detail);
   const area = enriched.areas.find(({ kind }) => kind === 'study')!;
+  assert(coversCalendarYear(enriched, 2027));
+  const query = { kind: 'study' as const, date: '2027-02-08', start: minutes('15:00'), duration: 60, required: [] };
+  assert.equal(evaluate(enriched, area, query).status, 'no');
+  assert.equal(evaluate(enriched, area, { ...query, date: '2027-02-09', start: minutes('17:00') }).status, 'no');
+  assert.equal(evaluate(enriched, area, { ...query, date: '2027-02-10' }).closure, undefined);
   assert.equal(area.name, '地下 1 樓自修室');
   assert.deepEqual(area.slots?.map(({ day, end }) => [day, end]), [
     [0, minutes('17:00')], ...[2, 3, 4, 5, 6].map((day) => [day, minutes('21:00')]),

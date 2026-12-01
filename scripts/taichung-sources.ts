@@ -173,7 +173,18 @@ export function nationalCalendar(html: string) {
     if (!date) continue;
     const key = dateKey(Number(date[1]) + 1911, date[2], date[3]);
     const change = clean($(row).find('td[data-type="休館類型："]').text());
-    if (change === '調整開館') adjustedDates.push(key);
+    if (change === '調整開館') {
+      adjustedDates.push(key);
+      const note = clean($(row).find('td[data-type="說明："]').text());
+      const hours = note.match(/^開放時間[：:]\s*(\d{2}:\d{2})\s*-\s*(\d{2}:\d{2})$/);
+      if (hours) {
+        for (const time of [{ start: 0, end: minutes(hours[1]) }, { start: minutes(hours[2]), end: 24 * 60 }]) {
+          const closure = { from: key, until: key, reason: note, time, url: nlpiCalendar };
+          closures.push(closure);
+          limingClosures.push(closure);
+        }
+      }
+    }
     if (change === '全館休館') {
       const occasion = clean($(row).find('td[data-type="節日名稱："]').text());
       const note = clean($(row).find('td[data-type="說明："]').text());
@@ -185,7 +196,8 @@ export function nationalCalendar(html: string) {
     }
   }
   const closureCounts = new Map<number, number>();
-  for (const { from } of closures) {
+  for (const { from, time } of closures) {
+    if (time) continue;
     const year = Number(from.slice(0, 4));
     closureCounts.set(year, (closureCounts.get(year) ?? 0) + 1);
   }

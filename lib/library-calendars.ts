@@ -239,6 +239,19 @@ const tainanCleaningBranches: Record<string, string | undefined> = {
 const tainanBranchDirectory = 'https://www.tnpl.tn.edu.tw/page/EachPavilionList.aspx';
 
 export function libraryCalendar(library: Library): Pick<Library, 'calendarYears' | 'closures' | 'checkDates'> | undefined {
+  if (['plis-3832d23bbe5146a74169', 'plis-ae310f74e5c07b98a13a', 'plis-47d9eb53677ef9688a15'].includes(library.id)) {
+    const url = 'https://www.nlpi.edu.tw/ServiceMail/feedback/Holiday';
+    const adjusted = ['02-09', '02-10'];
+    return {
+      calendarYears: [2027],
+      closures: [...holidays(2027, url, '02-08', '06-09', '09-15'),
+        ...closureDates(2027, url, adjusted, '春節調整開館時間為 09:00–17:00').flatMap((closure) => [
+          { ...closure, time: { start: 0, end: minutes('09:00') } },
+          { ...closure, time: { start: minutes('17:00'), end: 24 * 60 } },
+        ])],
+      checkDates: adjusted.map((day) => '2027-' + day),
+    };
+  }
   const tainanCleaningBranch = tainanCleaningBranches[library.id];
   if (tainanCleaningBranch) {
     return { closures: monthlyClosures(2027, 5,
