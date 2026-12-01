@@ -252,6 +252,14 @@ export function libraryCalendar(library: Library): Pick<Library, 'calendarYears'
       checkDates: adjusted.map((day) => '2027-' + day),
     };
   }
+  if (library.id === 'plis-0d08a9f889b9abeca093') {
+    const url = 'https://hcplibrary.hchcc.gov.tw/wSite/sp?orgId=006&xdUrl=%2FwSite%2FApBlock%2FLibrary.jsp';
+    return { closures: [
+      ...[2026, 2027].flatMap((year) => monthlyClosures(year, 4, url, '依館方規定，每月最後一個週四全天清館')),
+      ...closureDates(2026, url, ['12-25'], '依館方國定假日規定，行憲紀念日休館'),
+      ...closureDates(2027, url, ['01-01'], '依館方國定假日規定，元旦休館'),
+    ] };
+  }
   if (library.id === 'plis-a84767f448c8fd5408a7') {
     const url = 'https://plisnet.nlpi.edu.tw/Frontend/LibraryFamily/LibraryDetail?LIID=Lib0000285';
     return { closures: [2026, 2027].flatMap((year) => monthlyClosures(year, 5, url, '每月最後一個週五上午清潔休館')
