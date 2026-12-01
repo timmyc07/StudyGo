@@ -1482,11 +1482,14 @@ const localAdditionalAreas: Record<string, Area | Area[] | undefined> = {
     equipment: { laptop: true, wifi: true, outlet: true },
     sources: ['https://www.library.ntpc.gov.tw/branch/libraryBranch/detail/8aa9646575074db0a99c641a5f029ddb?branchId=e57e1d4b92334b029508f25dc38c4a39'],
   },
-  'plis-328bb20a01970d84f947': {
+  'plis-328bb20a01970d84f947': [{
     name: '7 樓筆電區', kind: 'reading', seats: 8, slots: null, access: null,
     equipment: { laptop: true, wifi: true, outlet: true },
     sources: ['https://www.library.ntpc.gov.tw/branch/libraryBranch/detail/8aa9646575074db0a99c641a5f029ddb?branchId=2ba325ce4a9a497faf1090779e598b2f'],
-  },
+  }, {
+    name: '7 樓一般閱讀自修座位', kind: 'reading', seats: 108, slots: null, access: null,
+    equipment: {}, sources: ['https://www.library.ntpc.gov.tw/branch/libraryBranch/detail/8aa9646575074db0a99c641a5f029ddb?branchId=2ba325ce4a9a497faf1090779e598b2f'],
+  }],
   'plis-5b5fc3a61599de8068a6': [{
     name: '吧檯筆電區', kind: 'reading', seats: 14, slots: null, access: null,
     equipment: { laptop: true, wifi: true, outlet: true },
