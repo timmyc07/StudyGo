@@ -1776,6 +1776,11 @@ const keelungExtendedHours = {
   supersedesDirectory: true,
 } as const;
 const localHours: Record<string, { url: string; hours: string; studyRoom?: boolean; supersedesDirectory?: true } | undefined> = {
+  'plis-6d00200944a62fe5325d': {
+    url: 'https://www.library.ntpc.gov.tw/singlehtml/be937c4bcb74427ca3d3c8fd5b4704b9',
+    hours: '週二至週六 08:30–21:00，週日及週一 08:30–17:00。每月最後一個週四及國定假日休館。臨櫃借還書於閉館前 30 分鐘停止。',
+    supersedesDirectory: true,
+  },
   'plis-cceeef12e0bfff59593f': {
     url: 'https://matsucc.gov.tw/文化處馬祖圖書館-山隴分館/',
     hours: '週二至週日開館，每年 5 至 10 月 13:00–21:00，11 月至隔年 4 月 09:00–17:00。週一及國定假日休館。',
