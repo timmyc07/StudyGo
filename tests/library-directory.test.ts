@@ -939,6 +939,12 @@ test('年度休館按館方範圍套用，部分開放與跨年時段各自判�
     assert.equal(evaluate(newTaipei, newTaipei.areas[0], beforeClosing).closure, undefined);
     assert.equal(evaluate(newTaipei, newTaipei.areas[0], { ...beforeClosing, duration: 61 }).closure?.time?.start, minutes('17:00'));
   }
+  for (const [name, closing] of [['三峽分館', '21:00'], ['金山分館', '19:00'], ['土城柑林埤圖書閱覽室', '18:00']]) {
+    const branch = libraries.find(({ name: fullName }) => fullName === '新北市立圖書館' + name)!;
+    const lastHour = { ...taipeiQuery, date: '2027-01-10', start: minutes(closing) - 60, duration: 60 };
+    assert.equal(evaluate(branch, undefined, lastHour).closure, undefined);
+    assert.equal(evaluate(branch, undefined, { ...lastHour, duration: 61 }).closure?.time?.start, minutes(closing));
+  }
   assert(coversCalendarYear(newTaipei, 2027));
   assert(newTaipei.closures.some(({ from }) => from === '2027-02-09'));
   assert(newTaipei.checkDates?.includes('2027-02-10'));
