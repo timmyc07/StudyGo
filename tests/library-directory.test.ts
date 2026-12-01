@@ -920,7 +920,10 @@ test('年度休館按館方範圍套用，部分開放與跨年時段各自判�
     assert.equal(evaluate(newTaipei, newTaipei.areas[0], beforeClosing).closure, undefined);
     assert.equal(evaluate(newTaipei, newTaipei.areas[0], { ...beforeClosing, duration: 61 }).closure?.time?.start, minutes('17:00'));
   }
-  assert.equal(coversCalendarYear(newTaipei, 2027), false);
+  assert(coversCalendarYear(newTaipei, 2027));
+  assert(newTaipei.closures.some(({ from }) => from === '2027-02-09'));
+  assert(newTaipei.checkDates?.includes('2027-02-10'));
+  assert(!coversCalendarYear(libraries.find(({ name }) => name === '新北市立圖書館板橋分館')!, 2027));
   const tamsui = libraries.find(({ id }) => id === 'plis-2f3bedb51e2b23a23a59')!;
   const gongliao = libraries.find(({ id }) => id === 'plis-5700fc946f2296c185af')!;
   const maySunday = { ...taipeiQuery, date: '2026-05-10', start: minutes('20:30'), duration: 30 };

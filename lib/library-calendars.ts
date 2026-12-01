@@ -1,4 +1,5 @@
 import { minutes, type Closure, type Library } from './study.ts';
+import newTaipeiCalendar2027 from './new-taipei-calendar-2027.json' with { type: 'json' };
 import { kaohsiungStudyRoom } from './kaohsiung-study-rules.ts';
 
 const taipeiUrl = 'https://tpml.gov.taipei/cp.aspx?n=141EFA8D46038957&s=839324A30786DF77';
@@ -419,9 +420,18 @@ export function libraryCalendar(library: Library): Pick<Library, 'calendarYears'
         monthlyClosures(year, 1, taipeiUrl, '松山分館臨時服務處每月最後一個星期一休館')) : [])],
     };
   }
-  if (library.name.startsWith('新北市立圖書館') || library.id === 'plis-461c4b474bd0eb749aaa') {
+  const branch2027 = (newTaipeiCalendar2027.branches as Record<string, { branchId: string; schedule: number } | undefined>)[library.id];
+  if (branch2027 || library.name.startsWith('新北市立圖書館') || library.id === 'plis-461c4b474bd0eb749aaa') {
+    const schedule = branch2027 && newTaipeiCalendar2027.schedules[branch2027.schedule];
+    const closures2027 = branch2027 ? closureDates(2027,
+      'https://www.library.ntpc.gov.tw/branch/libraryBranch/detail/8aa9646575074db0a99c641a5f029ddb?branchId=' + branch2027.branchId,
+      newTaipeiCalendar2027.schedules[branch2027.schedule].closed, '分館行事曆公告休館') : newTaipeiCleaning2027;
+    const adjusted2027 = schedule?.adjusted.map((date) => '2027-' + date) ?? [];
+    if (library.id === 'plis-26d68d3595a59b6bd25c') {
+      return { calendarYears: [2027], closures: closures2027, checkDates: adjusted2027 };
+    }
     const early = newTaipeiElectionEve[library.id];
-    const closures = [...(newTaipeiServiceClosures[library.id] ?? []), ...newTaipei2026, ...newTaipeiCleaning2027];
+    const closures = [...(newTaipeiServiceClosures[library.id] ?? []), ...newTaipei2026, ...closures2027];
     const mayClosing = newTaipeiMayClosing[library.id];
     if (mayClosing) {
       closures.push(...closureDates(2026, mayClosing.url, ['05-03', '05-10'], '館方公告當日 ' + mayClosing.time + ' 閉館')
@@ -457,8 +467,8 @@ export function libraryCalendar(library: Library): Pick<Library, 'calendarYears'
         ['11-27'], '圖書盤點休館'));
     }
     return {
-      calendarYears: [2026], closures,
-      checkDates: ['2026-01-04', '2026-01-11', '2026-02-21', '2026-05-03', '2026-05-10', '2026-06-25'],
+      calendarYears: schedule ? [2026, 2027] : [2026], closures,
+      checkDates: ['2026-01-04', '2026-01-11', '2026-02-21', '2026-05-03', '2026-05-10', '2026-06-25', ...adjusted2027],
     };
   }
   if (library.id === 'plis-a094b0d4aa7d7722fd03') {
