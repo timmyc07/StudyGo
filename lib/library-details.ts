@@ -1674,7 +1674,8 @@ const serviceUpdates: Record<string, { url: string; note: string; additionalSour
   },
   'plis-f5672c9a38fabba9eabb': {
     url: 'https://www.library.ntpc.gov.tw/singlehtml/Info?cntId=90269135cd3b46ccac221df193f78e60',
-    note: '2026 年 11 月 16 日起原館停止館藏外借，保留預約取書、還書、辦證及期刊報紙閱覽。',
+    additionalSource: 'https://www.ntpc.gov.tw/ch/home.jsp?dataserno=dba859cdaa5fc6b9a5d2336df1e7302a&id=31',
+    note: '原館已於 2026 年 12 月 1 日閉館。請至樹林區客家藝文館（中洲街 5-2 號），從山佳火車站步行約 600 公尺，或在公車中洲街口站下車步行約 1–2 分鐘。臨時據點電話 02-2675-7321。',
   },
   'plis-f84b77b25e9ffc2013e9': {
     url: 'https://www.tnpl.tn.edu.tw/n15459485893940237436/n1Content',
@@ -1873,9 +1874,14 @@ const localHours: Record<string, { url: string; hours: string; studyRoom?: boole
     hours: '原館自 2026 年 6 月 25 日起閉館整修。復興綜合大樓 1 樓臨時服務據點週二至週六 09:00–21:00，週日及週一 09:00–17:00，國定假日休息。',
     studyRoom: false, supersedesDirectory: true,
   },
+  'plis-f5672c9a38fabba9eabb': {
+    url: 'https://www.library.ntpc.gov.tw/singlehtml/Info?cntId=90269135cd3b46ccac221df193f78e60',
+    hours: '原館已閉館。中洲街臨時據點 08:30–17:00 開放，清館日、國定假日、選舉日及館方公告休館日休息。',
+    supersedesDirectory: true,
+  },
   'plis-851a10bc58bf5f5c6fcb': {
-    url: 'https://www.library.ntpc.gov.tw/singlehtml/Info?cntId=2ac534a25d4f41e292b4db4f43b8197e',
-    hours: '原館自 2026 年 6 月 1 日起閉館重建。文化路一段 18 號 1 樓臨時據點提供預約取書、還書及辦證。',
+    url: 'https://www.library.ntpc.gov.tw/branch/libraryBranch/detail/8aa9646575074db0a99c641a5f029ddb?branchId=ab83d618379346feb2eee38ded6fcd6e',
+    hours: '原館自 2026 年 6 月 1 日起閉館重建。文化路一段 18 號調解委員會 1 樓臨時據點提供預約取書、還書及辦證。週二至週六 08:30–21:00，週日及週一 08:30–17:00，國定假日休息。電話 02-2966-4347。',
     studyRoom: false, supersedesDirectory: true,
   },
   'plis-b7a50b9284256d36bef0': {
