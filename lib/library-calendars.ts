@@ -95,10 +95,6 @@ const newTaipeiServiceClosures: Record<string, Closure[] | undefined> = {
       url: 'https://www.library.ntpc.gov.tw/multiplehtml/Info%3Bjsessionid%3D89DB92A64B859424AE9C82E43ED8E36E?categoryCode=007' },
   ],
 };
-const dongshengClosure: Closure = {
-  from: '2026-12-01', reason: '樹林東昇分館因都更閉館，臨時服務據點設於樹林區客家藝文館（中洲街 5-2 號）。',
-  url: 'https://www.library.ntpc.gov.tw/singlehtml/Info?cntId=90269135cd3b46ccac221df193f78e60',
-};
 const keelungUrl = 'https://kllib.klcg.gov.tw/News_Content.aspx?n=7789&s=16436&sms=12521';
 const taoyuanUrl = 'https://www.typl.gov.tw/zh-tw/News/Content/1067';
 const kaohsiungUrl = 'https://www.ksml.edu.tw/LibNews/Details.aspx?Parser=9,4,33,,,,15495';
@@ -448,7 +444,6 @@ export function libraryCalendar(library: Library): Pick<Library, 'calendarYears'
         reason: '投開票所布置，提前閉館', url: early.url,
       });
     }
-    if (library.id === 'plis-f5672c9a38fabba9eabb') closures.push(dongshengClosure);
     if (library.id === 'plis-9de55bfc56b18ae1f99a') {
       closures.push(...closureDates(2026, 'https://www.library.ntpc.gov.tw/singlehtml/Info?cntId=677c7d169fde41a19734ca3efee0641e',
         ['11-23', '11-24'], '圖書盤點休館'));

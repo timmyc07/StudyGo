@@ -944,7 +944,11 @@ test('年度休館按館方範圍套用，部分開放與跨年時段各自判�
   const luzhou = libraries.find(({ id }) => id === 'plis-4b5e39e13cd44319599f')!;
   assert.equal(luzhou.closures.find(({ from }) => from === '2026-11-27')?.time?.start, minutes('13:00'));
   const dongsheng = libraries.find(({ id }) => id === 'plis-f5672c9a38fabba9eabb')!;
-  assert.match(dongsheng.closures.find(({ from }) => from === '2026-12-01')!.reason, /中洲街 5-2 號/);
+  assert.equal(dongsheng.address, '新北市樹林區中洲街5-2號');
+  assert.deepEqual(dongsheng.coordinates, { latitude: 24.97254, longitude: 121.39698 });
+  assert.match(dongsheng.openingHours!, /08:30–17:00/);
+  assert(!dongsheng.areas.some(({ kind }) => kind === 'study'));
+  assert(!dongsheng.closures.some(({ from, until }) => from === '2026-12-01' && !until));
   const ntl = libraries.find(({ name }) => name === '國立臺灣圖書館')!;
   const ntlStudy = ntl.areas.find(({ kind }) => kind === 'study')!;
   assert.equal(evaluate(ntl, ntlStudy, { ...taipeiQuery, date: '2026-02-20' }).status, 'unknown');

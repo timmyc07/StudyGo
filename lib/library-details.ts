@@ -1992,15 +1992,15 @@ const hengchunFolkLibrary = 'https://www.cna.com.tw/postwrite/chi/374040';
 const announcedLibraries: (Library & { city: string })[] = [
   {
     id: 'local-yunlin-beigang-learning-center', name: '北港鎮立圖書館學習中心', city: '雲林縣', district: '北港鎮',
-    address: '雲林縣北港鎮文仁路10號', types: ['公共圖書館'],
+    address: '雲林縣北港鎮文仁路10號', phone: '05-7822836', types: ['公共圖書館'],
     coordinates: { latitude: 23.57994, longitude: 120.30469 },
     website: 'https://bggov.yunlin.gov.tw/cp.aspx?n=3316',
     sources: ['https://bggov.yunlin.gov.tw/cp.aspx?n=3316',
       'https://lib.ylccb.gov.tw/wSite/sp?ctNode=6218&mp=1&orgId=010&xdUrl=%2FwSite%2FApBlock%2FLibrary.jsp'],
     openingHours: '自修室週二至週五 08:30–21:00、週六及週日 08:30–17:00，週一時段請依館方公告。國定假日休館。',
-    accessNote: '學習中心位於北港分局親民空間，北辰路的圖書館主館另有館舍。',
+    accessNote: '學習中心位於北港分局親民空間。洽詢請撥北港鎮立圖書館服務台，數位學習教室憑借書證使用。',
     studyRoom: true, facilities: ['自修室', '數位學習教室'],
-    areas: [{ name: '學習中心自修室', kind: 'study', slots: null, access: null, equipment: {},
+    areas: [{ name: '學習中心自修室', seats: 90, kind: 'study', slots: null, access: null, equipment: {},
       sources: ['https://lib.ylccb.gov.tw/wSite/sp?ctNode=6218&mp=1&orgId=010&xdUrl=%2FwSite%2FApBlock%2FLibrary.jsp'] }],
     closures: [],
   },
@@ -2140,6 +2140,17 @@ export function withTaichungDirectoryDetails(library: Library, directory: Librar
 }
 
 export function withLibraryDetail<T extends Library>(library: T, detail: LibraryDetail | undefined): T & Library {
+  if (library.id === 'plis-851a10bc58bf5f5c6fcb' && library.address === '新北市板橋區文化路一段18號') {
+    const url = 'https://www.library.ntpc.gov.tw/singlehtml/Info?cntId=2ac534a25d4f41e292b4db4f43b8197e';
+    library = { ...library, coordinates: undefined, fax: undefined, facilities: ['預約取書', '還書', '辦證'] };
+    detail = { address: library.address, url };
+  }
+  if (library.id === 'plis-f5672c9a38fabba9eabb' && library.address === '新北市樹林區中山路二段80號3樓') {
+    const address = '新北市樹林區中洲街5-2號';
+    library = { ...library, address, coordinates: { latitude: 24.97254, longitude: 121.39698 },
+      fax: undefined, sources: [...library.sources, 'https://www.openstreetmap.org/way/339286582'] };
+    detail = { address, url: 'https://www.library.ntpc.gov.tw/singlehtml/Info?cntId=90269135cd3b46ccac221df193f78e60' };
+  }
   if (library.id === 'plis-ae39026bfbebe222706a' && library.address === '屏東縣竹田鄉竹田村公正路35號') {
     library = { ...library, coordinates: { latitude: 22.58186, longitude: 120.54418 } };
   }
@@ -2175,7 +2186,8 @@ export function withLibraryDetail<T extends Library>(library: T, detail: Library
   }
   if (library.id === 'plis-bfff639f154e1c065ad1' && library.address === '嘉義縣鹿草鄉西井村長壽路230號') {
     const address = '嘉義縣鹿草鄉西井村長壽路226巷3號';
-    library = { ...library, address, coordinates: undefined };
+    library = { ...library, address, coordinates: { latitude: 23.411328, longitude: 120.308883 },
+      sources: [...library.sources, 'https://www.chiayicamera.tw/scenes_content.aspx?sid=80'] };
     detail = { ...detail, address, url: 'https://www.cycab.gov.tw/wSite/sp?idPath=5217_5222_5236&mp=1&orgId=016&xdUrl=%2FwSite%2FApBlock%2FLibrary.jsp', facilities: ['自修室'] };
   }
   if (library.id === 'plis-14aad42b37ccee310fd2' && library.address === '南投縣南投市漳興巷51號') {
