@@ -10,6 +10,58 @@ const hsinchuLate: WeeklyRange[] = [['2345', '09:00', '21:00'], ['06', '09:00', 
 
 // 館舍詳情明列的專室時段。各範圍以 0 至 6 代表週日至週六。
 const studyHours: Record<string, StudyHours | undefined> = {
+  'plis-8dca4ce01e0cbd22d089': {
+    name: '3 樓閱覽自修區', ranges: [],
+    url: 'https://www.library.ntpc.gov.tw/branch/libraryBranch/detail/8aa9646575074db0a99c641a5f029ddb?branchId=bf4bb431f2664f10bae45978b4832954',
+  },
+  'plis-8eaae46ec5451900d003': {
+    name: '2 樓閱覽暨自修區', ranges: [],
+    url: 'https://www.library.ntpc.gov.tw/branch/libraryBranch/detail/8aa9646575074db0a99c641a5f029ddb?branchId=69aa68e76c614169aeea5f032dcf5c62',
+  },
+  'plis-8716facbfc53c13918c1': {
+    name: '4 樓閱覽暨自修區', ranges: [],
+    url: 'https://www.library.ntpc.gov.tw/branch/libraryBranch/detail/8aa9646575074db0a99c641a5f029ddb?branchId=1760f0ecd830481aae90dc6cbde7a4c4',
+  },
+  'plis-6d00200944a62fe5325d': {
+    name: '3 樓閱覽暨自修區', ranges: [],
+    url: 'https://www.library.ntpc.gov.tw/branch/libraryBranch/detail/8aa9646575074db0a99c641a5f029ddb?branchId=c9baa76a62c14087b16cd8f8a1e7bba4',
+  },
+  'plis-6ce77ef085504435e7e7': {
+    name: '藝文自修區', ranges: [],
+    url: 'https://www.library.ntpc.gov.tw/branch/libraryBranch/detail/8aa9646575074db0a99c641a5f029ddb?branchId=1c60b08acab0482dafdef8a34ae50281',
+  },
+  'plis-116d6ca137065aaf1b89': {
+    name: '3 樓自修室', ranges: [],
+    url: 'https://www.library.ntpc.gov.tw/branch/libraryBranch/detail/8aa9646575074db0a99c641a5f029ddb?branchId=a889c808b3c0413a88347eeabbecffca',
+  },
+  'plis-5b5fc3a61599de8068a6': {
+    name: '3 樓自修區', ranges: [],
+    url: 'https://www.library.ntpc.gov.tw/branch/libraryBranch/detail/8aa9646575074db0a99c641a5f029ddb?branchId=1096d82768304ebf8d5a14a403a535e0',
+  },
+  'plis-bf49fdd42ce29f518f45': {
+    name: '1 樓自修室（兼供講座、活動使用）', ranges: [],
+    url: 'https://www.library.ntpc.gov.tw/branch/libraryBranch/detail/8aa9646575074db0a99c641a5f029ddb?branchId=5567ce3bc59f4f25bc585e805c4fdcfb',
+  },
+  'plis-6795e066a4aada80de3b': {
+    name: '3 樓自修閱覽區', ranges: [],
+    url: 'https://www.library.ntpc.gov.tw/branch/libraryBranch/detail/8aa9646575074db0a99c641a5f029ddb?branchId=98439f27b16c43298a0f0c1a55373dde',
+  },
+  'plis-980d010f6445faec01ae': {
+    name: '3 樓讀者自修區', ranges: [],
+    url: 'https://www.library.ntpc.gov.tw/branch/libraryBranch/detail/8aa9646575074db0a99c641a5f029ddb?branchId=2cbb91b2f45849a0948f082ecd02d71a',
+  },
+  'plis-85f7a6ce9e0a4091966e': {
+    name: '3 樓自修區', ranges: [],
+    url: 'https://www.library.ntpc.gov.tw/branch/libraryBranch/detail/8aa9646575074db0a99c641a5f029ddb?branchId=6f4d0b6a06ea4e1dab0224428eaf4052',
+  },
+  'plis-461c4b474bd0eb749aaa': {
+    name: '6 樓自修室', ranges: [],
+    url: 'https://www.library.ntpc.gov.tw/branch/libraryBranch/detail/8aa9646575074db0a99c641a5f029ddb?branchId=c8f73b16416c4bf5a00d18b2791b134b',
+  },
+  'plis-52b31760b5c01701738f': {
+    name: '3 樓自修區', ranges: [],
+    url: 'https://www.library.ntpc.gov.tw/branch/libraryBranch/detail/8aa9646575074db0a99c641a5f029ddb?branchId=87666d0966844572bc4bf24c9f706ed4',
+  },
   'plis-1dee29e3f2257c15c1cd': {
     name: '2 樓自修區', ranges: [['23456', '09:00', '21:00'], ['01', '09:00', '17:00']],
     url: 'https://plisnet.nlpi.edu.tw/Frontend/LibraryFamily/LibraryDetail?LIID=Lib0000558',

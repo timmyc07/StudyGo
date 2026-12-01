@@ -2425,6 +2425,7 @@ const newTaipeiStudySeats: Record<string, { branchId: string; seats: number; nam
 };
 
 function localStudyRoom(id: string, area: Area): Area {
+  if (id === 'plis-6795e066a4aada80de3b') return { ...area, seats: 18 };
   if (id === 'plis-a84767f448c8fd5408a7') return { ...area, unconfirmedWeekdays: [0] };
   if (id === 'plis-bfff639f154e1c065ad1') {
     return { ...area, name: '2 樓個人自修室' };
