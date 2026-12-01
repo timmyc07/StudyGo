@@ -252,6 +252,11 @@ export function libraryCalendar(library: Library): Pick<Library, 'calendarYears'
       checkDates: adjusted.map((day) => '2027-' + day),
     };
   }
+  if (library.id === 'plis-a84767f448c8fd5408a7') {
+    const url = 'https://plisnet.nlpi.edu.tw/Frontend/LibraryFamily/LibraryDetail?LIID=Lib0000285';
+    return { closures: [2026, 2027].flatMap((year) => monthlyClosures(year, 5, url, '每月最後一個週五上午清潔休館')
+      .map((closure) => ({ ...closure, time: { start: 0, end: minutes('12:00') } }))) };
+  }
   const tainanCleaningBranch = tainanCleaningBranches[library.id];
   if (tainanCleaningBranch) {
     return { closures: monthlyClosures(2027, 5,

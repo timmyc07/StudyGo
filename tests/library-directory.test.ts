@@ -422,6 +422,8 @@ test('專室時段採館方資料，施工閉館可排除查詢', () => {
   const beigang = supplemented.find(({ id }) => id === 'local-yunlin-beigang-learning-center')!;
   const midday = { kind: 'study' as const, date: '2026-12-02', start: minutes('11:45'), duration: 60, required: [] };
   assert.equal(evaluate(xiluo, xiluo.areas[0], midday).status, 'no');
+  const cleaningDay = { ...midday, date: '2027-01-29' };
+  assert.equal(evaluate(xiluo, xiluo.areas[0], { ...cleaningDay, start: minutes('10:00') }).closure?.time?.end, minutes('12:00'));
   assert.equal(evaluate(xiluo, xiluo.areas[0], { ...midday, date: '2026-12-06' }).status, 'unknown');
   assert.equal(evaluate(beigang, beigang.areas[0], { ...midday, date: '2026-12-07' }).status, 'unknown');
   assert(!evaluate(beigang, beigang.areas[0], midday).reasons.includes('空間時段待確認'));
