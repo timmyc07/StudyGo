@@ -934,7 +934,7 @@ test('年度休館按館方範圍套用，部分開放與跨年時段各自判�
   const newTaipei = libraries.find(({ name }) => name === '新北市立圖書館三峽分館')!;
   assert.equal(evaluate(newTaipei, newTaipei.areas[0], { ...taipeiQuery, date: '2026-11-28' }).status, 'no');
   assert.equal(evaluate(newTaipei, newTaipei.areas[0], { ...taipeiQuery, date: '2026-06-25' }).status, 'unknown');
-  for (const date of ['2026-02-21', '2026-06-25']) {
+  for (const date of ['2026-02-21', '2026-06-25', '2027-02-10', '2027-06-24']) {
     const beforeClosing = { ...taipeiQuery, date, start: minutes('16:00'), duration: 60 };
     assert.equal(evaluate(newTaipei, newTaipei.areas[0], beforeClosing).closure, undefined);
     assert.equal(evaluate(newTaipei, newTaipei.areas[0], { ...beforeClosing, duration: 61 }).closure?.time?.start, minutes('17:00'));

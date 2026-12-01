@@ -450,7 +450,12 @@ export function libraryCalendar(library: Library): Pick<Library, 'calendarYears'
     const schedule = branch2027 && newTaipeiCalendar2027.schedules[branch2027.schedule];
     const closures2027 = branch2027 ? closureDates(2027,
       'https://www.library.ntpc.gov.tw/branch/libraryBranch/detail/8aa9646575074db0a99c641a5f029ddb?branchId=' + branch2027.branchId,
-      newTaipeiCalendar2027.schedules[branch2027.schedule].closed, '分館行事曆公告休館') : newTaipeiCleaning2027;
+      newTaipeiCalendar2027.schedules[branch2027.schedule].closed, '分館行事曆公告休館') : [...newTaipeiCleaning2027];
+    const earlyDates = schedule?.adjusted.filter((day) => day === '02-10' || day === '06-24') ?? [];
+    closures2027.push(...closureDates(2027, 'https://www.library.ntpc.gov.tw/download/8594abcb99e74b7eaff9898f0d7866ed',
+      earlyDates, '年度行事曆調整開放至 17:00').map((closure) => ({
+        ...closure, time: { start: minutes('17:00'), end: 24 * 60 },
+      })));
     const adjusted2027 = schedule?.adjusted.map((date) => '2027-' + date) ?? [];
     if (library.id === 'plis-26d68d3595a59b6bd25c') {
       return { calendarYears: [2027], closures: closures2027, checkDates: adjusted2027 };
