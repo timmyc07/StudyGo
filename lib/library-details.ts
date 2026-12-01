@@ -1044,6 +1044,18 @@ const yuliLibrary = 'https://www.hlyl.gov.tw/cl.aspx?n=20261';
 const yuliReadingRules = 'https://www.hlyl.gov.tw/cl.aspx?n=21246';
 const fuyingConstruction = 'https://www.library.ntpc.gov.tw/singlehtml/Info?cntId=1da385d409b34035a99acb2ca0a6237a';
 const localAdditionalAreas: Record<string, Area | Area[] | undefined> = {
+  'plis-a40a9a0b96d74b54147e': {
+    name: '3 樓筆電區', kind: 'reading', slots: null, access: null, equipment: { laptop: true },
+    sources: ['https://www.library.ntpc.gov.tw/branch/libraryBranch/detail/8aa9646575074db0a99c641a5f029ddb?branchId=3b882237569f42d3a610b8ccca388ae1'],
+  },
+  'plis-45e2769173fd5cf565ff': {
+    name: '5 樓筆電區', kind: 'reading', slots: null, access: null, equipment: { laptop: true },
+    sources: ['https://www.library.ntpc.gov.tw/branch/libraryBranch/detail/8aa9646575074db0a99c641a5f029ddb?branchId=4165559dd5364dd597f393274d303ea1'],
+  },
+  'plis-e560724330a3485ec121': {
+    name: '2 樓筆電區', kind: 'reading', slots: null, access: null, equipment: { laptop: true },
+    sources: ['https://www.library.ntpc.gov.tw/branch/libraryBranch/detail/8aa9646575074db0a99c641a5f029ddb?branchId=7ab6eefb8a0542c591c242c79fb36989'],
+  },
   'plis-c488aeda8f5a5cec86b1': {
     name: '2 樓閱覽區', kind: 'reading', seats: 22, slots: null, access: null, equipment: {},
     sources: ['https://www.library.ntpc.gov.tw/branch/libraryBranch/detail/8aa9646575074db0a99c641a5f029ddb?branchId=60713de7e75a4a6dbdd45deaf4d5c44e'],
@@ -2470,10 +2482,10 @@ const taoyuanWalkInStudyRooms = new Set([
 
 const newTaipeiStudySeats: Record<string, { branchId: string; seats: number; name?: string } | undefined> = {
   'plis-8616f8eb019058a7080c': { branchId: '7ce26c583dfd45f896e4f02548c888f5', seats: 48, name: '2 樓自修閱覽區' },
-  'plis-7f3cdf1da9a944e5be08': { branchId: '0770f83e977c4c0997b0b467783e314c', seats: 52 },
+  'plis-7f3cdf1da9a944e5be08': { branchId: '0770f83e977c4c0997b0b467783e314c', seats: 52, name: '3 樓自修室' },
   'plis-2f3bedb51e2b23a23a59': { branchId: 'f421a1684d454905b28688325bf5815f', seats: 38, name: '自修區' },
-  'plis-058be989d22b992c5b8a': { branchId: '099812be491c45e59238adcaf69d3443', seats: 16 },
-  'plis-aadc3dc00e5a64262aae': { branchId: '74b66aa193f04492b1b9732e5a1b733b', seats: 78 },
+  'plis-058be989d22b992c5b8a': { branchId: '099812be491c45e59238adcaf69d3443', seats: 16, name: '1 樓自修室' },
+  'plis-aadc3dc00e5a64262aae': { branchId: '74b66aa193f04492b1b9732e5a1b733b', seats: 78, name: '1 樓自修室' },
   'plis-328bb20a01970d84f947': { branchId: '2ba325ce4a9a497faf1090779e598b2f', seats: 28, name: '7 樓個人 K 書座位' },
   'plis-150e321d181fa2d97261': { branchId: 'a3b061cbb80f4cbb92a2d75c60741d88', seats: 45, name: '3 樓自修室' },
 };
