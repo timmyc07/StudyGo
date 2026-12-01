@@ -189,7 +189,7 @@ test('專室時段採館方資料，施工閉館可排除查詢', () => {
   assert.match(banqiao.openingHours!, /臨時據點/);
   const gongliao = libraries.find(({ id }) => id === 'plis-5700fc946f2296c185af')!;
   assert(gongliao.closures.some(({ from, until }) => from === '2026-08-27' && until === '2027-01-06'));
-  assert.equal(scheduled.length, 159);
+  assert.equal(scheduled.length, 160);
   for (const [id, seats] of [
     ['plis-d4a372e3044256cc569b', 4], ['plis-235cf5117c19f3df0087', undefined],
   ] as const) {
@@ -809,7 +809,18 @@ test('雙北入座規則依館別保留證件與登記要求', () => {
   assert.equal(dongshi.studyRoom, true);
   assert.equal(dongshiStudy.name, '2 樓自修區');
   assert.equal(dongshiStudy.seats, 140);
-  assert.equal(dongshiStudy.slots, null);
+  assert.deepEqual(dongshiStudy.slots?.map(({ day, start, end }) => [day, start, end]),
+    Array.from({ length: 7 }, (_, day) => [day, minutes('09:00'), minutes(day < 2 ? '17:00' : '21:00')]));
+  const jixian = get('新北市立圖書館蘆洲集賢分館');
+  const december8 = { ...request, date: '2026-12-08' };
+  assert.equal(evaluate(jixian, jixian.areas[0], december8).closure?.until, '2026-12-09');
+  assert.equal(evaluate(jixian, undefined, december8).closure, undefined);
+  const december5 = { ...request, date: '2026-12-05' };
+  const fuyingBranch = get('新北市立圖書館新莊福營分館');
+  assert.equal(evaluate(fuyingBranch, fuyingBranch.areas.find(({ kind }) => kind === 'reading'),
+    { ...december5, kind: 'reading' }).closure?.until, '2026-12-07');
+  assert.equal(evaluate(get('新北市立圖書館新莊分館'), undefined, december5).closure?.until, '2026-12-07');
+  assert.equal(evaluate(get('新北市立圖書館新莊福營分館'), fuying, december5).closure, undefined);
   assert.match(dongshiStudy.entryNote!, /約 130 席/);
   const linkou = get('新北市立圖書館林口分館');
   assert.equal(evaluate(linkou, linkou.areas[0], { ...request, date: '2026-11-14' }).closure?.until, '2026-11-14');

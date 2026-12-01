@@ -1042,7 +1042,13 @@ const kaohsiungMainReadingRules = 'https://www.ksml.edu.tw/form/Details.aspx?Par
 const jinshanLibrary = 'https://www.library.ntpc.gov.tw/branch/libraryBranch/detail/8aa9646575074db0a99c641a5f029ddb?branchId=099812be491c45e59238adcaf69d3443';
 const yuliLibrary = 'https://www.hlyl.gov.tw/cl.aspx?n=20261';
 const yuliReadingRules = 'https://www.hlyl.gov.tw/cl.aspx?n=21246';
+const fuyingConstruction = 'https://www.library.ntpc.gov.tw/singlehtml/Info?cntId=1da385d409b34035a99acb2ca0a6237a';
 const localAdditionalAreas: Record<string, Area | Area[] | undefined> = {
+  'plis-bb7748d0af74c7cc9180': {
+    name: '4、5 樓閱覽區', kind: 'reading', slots: null, access: null, equipment: {},
+    closures: [{ from: '2026-12-04', until: '2026-12-07', reason: '閱覽區因公安改善工程暫停開放。', url: fuyingConstruction }],
+    sources: [fuyingConstruction],
+  },
   'plis-6178fec7a54e55fdd3ff': {
     name: '5 樓開架閱覽區', kind: 'reading', slots: null, access: null, equipment: { outlet: true, wifi: true },
     entryNote: '開架閱覽區有可使用插座的座位，館內提供免費 Wi-Fi。',
@@ -1639,6 +1645,10 @@ const serviceUpdates: Record<string, { url: string; note: string; additionalSour
   'plis-50a85fd5bd2678f089ba': {
     url: 'https://www.cultural.pthg.gov.tw/library/cp.aspx?n=CDFE6D1C65C796B9&s=E90637FFE06B2379',
     note: '縣府館舍頁列有 1 樓自修室，約 64 席。國家圖書館館別統計列為無自修室，使用時段請洽館方。',
+  },
+  'plis-bb7748d0af74c7cc9180': {
+    url: fuyingConstruction,
+    note: '2026 年 12 月 4 至 7 日，4、5 樓閱覽區施工，3 樓自修室照常開放。5 樓電梯廳提供還書、辦證及預約取書。',
   },
   'plis-38c1c05b0d447cb39563': {
     url: 'https://www.library.ntpc.gov.tw/Kids/singlehtml/2282e79138184d328d2e70de42f23318?cntId=-1534781038',

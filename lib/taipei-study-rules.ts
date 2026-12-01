@@ -22,6 +22,13 @@ const taipeiStudyWifi = new Set([
 const newTaipeiRule = 'https://www.library.ntpc.gov.tw/singlehtml/e81f432c17614ea4b732e114c365e29b?cntId=26b1530a3e724f44892b6cb0c7c7c5ed';
 const newTaipeiReadingRule = 'https://www.library.ntpc.gov.tw/singlehtml/e81f432c17614ea4b732e114c365e29b?cntId=d52799f735b74dafbb11ecb8b87a4360';
 const studyConstruction: Record<string, { name: string; closure: Closure; sources?: string[] } | undefined> = {
+  'plis-5e3e0d107165abbc64e5': {
+    name: '4 樓自修室',
+    closure: {
+      from: '2026-12-07', until: '2026-12-09', reason: '自修室粉刷牆面及更換天花板，暫停開放。',
+      url: 'https://www.library.ntpc.gov.tw/singlehtml/Info?cntId=4e075273001549649a986f56e159343d',
+    },
+  },
   'plis-e560724330a3485ec121': {
     name: '3 樓自修室',
     closure: {
@@ -122,7 +129,7 @@ const branchSeats: Record<string, { count?: number; name?: string; note?: string
   'plis-45e2769173fd5cf565ff': { count: 40, url: 'https://www.library.ntpc.gov.tw/branch/libraryBranch/detail/8aa9646575074db0a99c641a5f029ddb?branchId=4165559dd5364dd597f393274d303ea1' },
   'plis-49a9a08d63a7140714e4': { count: 48, poweredSeats: '部分座位設有筆電插座。',
     url: 'https://www.library.ntpc.gov.tw/branch/libraryBranch/detail/8aa9646575074db0a99c641a5f029ddb?branchId=b1ae93fdc1244b80b9af364596b2b581' },
-  'plis-bb7748d0af74c7cc9180': { count: 117, poweredSeats: '3 樓前方筆電區有 28 席及插座，後方有 89 席一般自修座位。',
+  'plis-bb7748d0af74c7cc9180': { name: '3 樓自修室', count: 117, poweredSeats: '3 樓前方筆電區有 28 席及插座，後方有 89 席一般自修座位。',
     url: 'https://www.library.ntpc.gov.tw/branch/libraryBranch/detail/8aa9646575074db0a99c641a5f029ddb?branchId=aba549eae1a442e6a92fa8a13bd41110' },
   'plis-fc879c8531bf43aae2ef': { count: 87, poweredSeats: '5 樓自修室有 37 席附插座的筆電專用席。',
     url: 'https://www.library.ntpc.gov.tw/branch/libraryBranch/detail/8aa9646575074db0a99c641a5f029ddb?branchId=72c906c3d3d442fc97e106b9ed55317b' },
