@@ -130,6 +130,7 @@ const electionClosureRules: Record<string, string> = {
   'plis-12a529595d2715dda629': yuanlinLibraryRules,
   'plis-016c903b9ad9d1b886d6': yuanlinLibraryRules,
   'plis-06504d756c4ec047d449': 'https://lib.bocach.gov.tw/cp.aspx?n=1218',
+  'plis-5c096392579b74bd371a': 'https://jiaosi.e-land.gov.tw/cp.aspx?n=7777',
   'plis-9bee8536cf45c910547b': 'https://www.sanshing.gov.tw/cp.aspx?n=5799&s=2587',
   'plis-e2293e37a8a158591761': 'https://lib.bocach.gov.tw/cp.aspx?n=1206',
   'plis-674920ab9a5621eaf6cf': 'https://culture.taitung.gov.tw/news/【休館公告】11-28-日休館一日',
@@ -209,10 +210,21 @@ const kaohsiung2026 = [
   ...closureDates(2026, kaohsiungUrl, ['11-28'], '選舉日休館'),
 ];
 
-function monthlyClosures(year: number, weekday: number | null, url: string, reason: string) {
+const yilanCleaningRules: Record<string, { weekday: number | null | 'tue-fri'; url: string } | undefined> = {
+  'plis-24c304d8d8fc5bc58ab9': { weekday: null, url: 'https://www.suao.gov.tw/cp.aspx?n=12220' },
+  'plis-33c14cb2f0c42fefc60d': { weekday: null, url: 'https://www.nanao.e-land.gov.tw/cp.aspx?n=13437' },
+  'plis-5c096392579b74bd371a': { weekday: null, url: 'https://jiaosi.e-land.gov.tw/cp.aspx?n=7777' },
+  'plis-9bee8536cf45c910547b': { weekday: 5, url: 'https://www.sanshing.gov.tw/cp.aspx?n=5799&s=2587' },
+  'plis-4b6847d140ab7464db3f': { weekday: 5, url: 'https://plisnet.nlpi.edu.tw/Frontend/LibraryFamily/LibraryDetail?LIID=Lib0000484' },
+  'plis-0f495639312343ec173e': { weekday: 'tue-fri', url: 'https://www.jw.gov.tw/cp.aspx?n=15005' },
+};
+
+function monthlyClosures(year: number, weekday: number | null | 'tue-fri', url: string, reason: string) {
   const dates = Array.from({ length: 12 }, (_, month) => {
     const last = new Date(Date.UTC(year, month + 1, 0));
-    if (weekday !== null) last.setUTCDate(last.getUTCDate() - (last.getUTCDay() + 7 - weekday) % 7);
+    const day = last.getUTCDay();
+    const target = weekday === 'tue-fri' ? (day >= 2 && day <= 5 ? day : 5) : weekday;
+    if (target !== null) last.setUTCDate(last.getUTCDate() - (day + 7 - target) % 7);
     return last.toISOString().slice(5, 10);
   });
   return closureDates(year, url, dates, reason);
@@ -283,6 +295,17 @@ export function libraryCalendar(library: Library): Pick<Library, 'calendarYears'
           ...monthlyClosures(year, 5, tainanTuchengUrl, reason)];
       }),
     };
+  }
+  const cleaning = yilanCleaningRules[library.id];
+  if (cleaning) {
+    const { url, weekday } = cleaning;
+    const reason = weekday === 'tue-fri' ? '月底清館，遇週六、週日或週一提前至週五'
+      : weekday === 5 ? '每月最後一個週五清館' : '每月最後一天清館';
+    const election = electionClosureRules[library.id];
+    return { closures: [
+      ...[2026, 2027].flatMap((year) => monthlyClosures(year, weekday, url, reason)),
+      ...(election ? closureDates(2026, election, ['11-28'], '依館方選舉日休館規定休館') : []),
+    ] };
   }
   if (['plis-c45011eb98a75a2b9c10', 'plis-cc40d48dc090e913387c', 'plis-462b4877085902245ddb'].includes(library.id)) {
     const url = 'https://www.lotong.gov.tw/cp.aspx?n=17720';

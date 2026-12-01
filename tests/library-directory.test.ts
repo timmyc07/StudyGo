@@ -886,6 +886,13 @@ test('年度休館按館方範圍套用，部分開放與跨年時段各自判�
     date: '2027-02-09', start: minutes('14:00'), duration: 120,
     kind: 'study' as const, required: [],
   };
+  const zhuangwei = libraries.find(({ id }) => id === 'plis-0f495639312343ec173e')!;
+  const suao = libraries.find(({ id }) => id === 'plis-24c304d8d8fc5bc58ab9')!;
+  for (const [lastDay, cleaningDay] of [['01-31', '01-29'], ['05-31', '05-28'], ['07-31', '07-30'], ['08-31', '08-31']]) {
+    assert(zhuangwei.closures.some(({ from }) => from === '2027-' + cleaningDay));
+    assert.equal(zhuangwei.closures.some(({ from }) => from === '2027-' + lastDay), cleaningDay === lastDay);
+    assert(suao.closures.some(({ from }) => from === '2027-' + lastDay));
+  }
   const taipei = libraries.find(({ name }) => name === '臺北市立圖書館稻香分館')!;
   const baoshan = libraries.find(({ id }) => id === 'plis-d31d9ccdab3c7bcf9ff3')!;
   assert.equal(evaluate(baoshan, undefined, { ...taipeiQuery, date: '2026-11-28' }).closure?.reason, '選舉日休館');
