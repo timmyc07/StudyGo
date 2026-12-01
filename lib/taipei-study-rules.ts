@@ -133,7 +133,7 @@ const branchSeats: Record<string, { count?: number; name?: string; note?: string
     url: 'https://www.library.ntpc.gov.tw/branch/libraryBranch/detail/8aa9646575074db0a99c641a5f029ddb?branchId=aba549eae1a442e6a92fa8a13bd41110' },
   'plis-fc879c8531bf43aae2ef': { count: 87, poweredSeats: '5 樓自修室有 37 席附插座的筆電專用席。',
     url: 'https://www.library.ntpc.gov.tw/branch/libraryBranch/detail/8aa9646575074db0a99c641a5f029ddb?branchId=72c906c3d3d442fc97e106b9ed55317b' },
-  'plis-e752f17584f7d20990de': { count: 160, url: 'https://www.library.ntpc.gov.tw/branch/libraryBranch/detail/8aa9646575074db0a99c641a5f029ddb?branchId=92d029aa58d74f8d9501e8fcef484253' },
+  'plis-e752f17584f7d20990de': { name: '2 樓自修室', note: '館舍介紹列 160 席，樓層表列 168 席，確切席數待館方確認。', url: 'https://www.library.ntpc.gov.tw/branch/libraryBranch/detail/8aa9646575074db0a99c641a5f029ddb?branchId=92d029aa58d74f8d9501e8fcef484253' },
   'plis-11aa3de99bcc8b6d545d': { count: 200, url: 'https://www.library.ntpc.gov.tw/branch/libraryBranch/detail/8aa9646575074db0a99c641a5f029ddb?branchId=9f0519c89e75453a824b949308a1ed03' },
   'plis-b5da9bcc084818ab9965': { count: 52, url: 'https://www.library.ntpc.gov.tw/branch/libraryBranch/detail/8aa9646575074db0a99c641a5f029ddb?branchId=f97aa14cccf645d29276a969bc9d8c53' },
   'plis-ebb42497618c005f1223': { count: 159, url: 'https://www.library.ntpc.gov.tw/branch/libraryBranch/detail/8aa9646575074db0a99c641a5f029ddb?branchId=dc88121272914791be0c19deef10053b' },

@@ -1044,6 +1044,29 @@ const yuliLibrary = 'https://www.hlyl.gov.tw/cl.aspx?n=20261';
 const yuliReadingRules = 'https://www.hlyl.gov.tw/cl.aspx?n=21246';
 const fuyingConstruction = 'https://www.library.ntpc.gov.tw/singlehtml/Info?cntId=1da385d409b34035a99acb2ca0a6237a';
 const localAdditionalAreas: Record<string, Area | Area[] | undefined> = {
+  'plis-c488aeda8f5a5cec86b1': {
+    name: '2 樓閱覽區', kind: 'reading', seats: 22, slots: null, access: null, equipment: {},
+    sources: ['https://www.library.ntpc.gov.tw/branch/libraryBranch/detail/8aa9646575074db0a99c641a5f029ddb?branchId=60713de7e75a4a6dbdd45deaf4d5c44e'],
+  },
+  'plis-c770870780f2e3994cd2': [{
+    name: '7 樓筆電區', kind: 'reading', seats: 10, slots: null, access: null, equipment: { laptop: true },
+    sources: ['https://www.library.ntpc.gov.tw/branch/libraryBranch/detail/8aa9646575074db0a99c641a5f029ddb?branchId=5cbaf24850354822b32b7907ef7945b3'],
+  }, {
+    name: '8 樓筆電區', kind: 'reading', seats: 15, slots: null, access: null, equipment: { laptop: true },
+    sources: ['https://www.library.ntpc.gov.tw/branch/libraryBranch/detail/8aa9646575074db0a99c641a5f029ddb?branchId=5cbaf24850354822b32b7907ef7945b3'],
+  }],
+  'plis-8c917529e3822d3a0ece': {
+    name: '4 樓筆電優先區', kind: 'reading', seats: 4, slots: null, access: null, equipment: { laptop: true },
+    sources: ['https://www.library.ntpc.gov.tw/branch/libraryBranch/detail/8aa9646575074db0a99c641a5f029ddb?branchId=dea0fa5bfa8c4196b7f594c5419f135a'],
+  },
+  'plis-c919871190687b80121b': {
+    name: '5 樓筆電優先區', kind: 'reading', seats: 10, slots: null, access: null, equipment: { laptop: true },
+    sources: ['https://www.library.ntpc.gov.tw/branch/libraryBranch/detail/8aa9646575074db0a99c641a5f029ddb?branchId=c5ce4004327d4cc6b186029af9f34309'],
+  },
+  'plis-5e3e0d107165abbc64e5': {
+    name: '4 樓筆電優先區', kind: 'reading', seats: 6, slots: null, access: null, equipment: { laptop: true, wifi: true },
+    sources: ['https://www.library.ntpc.gov.tw/branch/libraryBranch/detail/8aa9646575074db0a99c641a5f029ddb?branchId=bfc1b820203c4aae9ea7cf4d99827c87'],
+  },
   'plis-86ecd986295f288ae207': {
     name: '3 樓閱覽區', kind: 'reading', seats: 34, slots: null, access: null, equipment: {},
     sources: ['https://www.library.ntpc.gov.tw/branch/libraryBranch/detail/8aa9646575074db0a99c641a5f029ddb?branchId=3b471135eea9495cb54e933a109758dc'],
@@ -1452,12 +1475,16 @@ const localAdditionalAreas: Record<string, Area | Area[] | undefined> = {
     equipment: { laptop: true, wifi: true, outlet: true },
     sources: ['https://www.library.ntpc.gov.tw/branch/libraryBranch/detail/8aa9646575074db0a99c641a5f029ddb?branchId=2ba325ce4a9a497faf1090779e598b2f'],
   },
-  'plis-5b5fc3a61599de8068a6': {
+  'plis-5b5fc3a61599de8068a6': [{
     name: '吧檯筆電區', kind: 'reading', seats: 14, slots: null, access: null,
     equipment: { laptop: true, wifi: true, outlet: true },
     sources: ['https://www.library.ntpc.gov.tw/branch/libraryBranch/detail/8aa9646575074db0a99c641a5f029ddb?branchId=1096d82768304ebf8d5a14a403a535e0'],
-  },
+  }, {
+    name: '2 樓咖啡書香區', kind: 'reading', seats: 10, slots: null, access: null, equipment: {},
+    sources: ['https://www.library.ntpc.gov.tw/branch/libraryBranch/detail/8aa9646575074db0a99c641a5f029ddb?branchId=1096d82768304ebf8d5a14a403a535e0'],
+  }],
   'plis-058be989d22b992c5b8a': [
+    { name: '1 樓心靈處方閱讀專區', kind: 'reading', seats: 2, slots: null, access: null, equipment: {}, sources: [jinshanLibrary] },
     { name: '1 樓閱覽區', kind: 'reading', seats: 56, slots: null, access: null, equipment: {}, sources: [jinshanLibrary] },
     { name: '1 樓資訊檢索與數位資源區筆電席', kind: 'reading', seats: 8, slots: null, access: null,
       equipment: { laptop: true, outlet: true }, sources: [jinshanLibrary] },
