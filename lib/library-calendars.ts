@@ -352,6 +352,13 @@ export function libraryCalendar(library: Library): Pick<Library, 'calendarYears'
     return { closures: closureDates(2027, 'https://cabkc.kinmen.gov.tw/information?pid=23&uid=9',
       ['01-01'], '依館方規定元旦休館') };
   }
+  if (library.id === 'plis-e94c48945a092b5818d8') {
+    return { closures: [
+      ...closureDates(2026, electionClosureRules[library.id], ['11-28'], '依館方選舉日休館規定休館'),
+      { from: '2026-12-21', reason: '縣政九路館轉型為兒少主題圖書館，館內閱覽及自修空間暫停開放。',
+        url: 'https://hcplibrary.hchcc.gov.tw/wSite/ct?ctNode=4293&mp=1&xItem=11089' },
+    ] };
+  }
   const electionClosureRule = electionClosureRules[library.id];
   const newYearRule = ['plis-fe9c622fb1bdd5279ec1', 'plis-0f447bbe2c470b97e41a'].includes(library.id)
     ? electionClosureRule

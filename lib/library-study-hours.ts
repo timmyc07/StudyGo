@@ -27,7 +27,7 @@ const studyHours: Record<string, StudyHours | undefined> = {
     url: 'https://plisnet.nlpi.edu.tw/Frontend/LibraryFamily/LibraryDetail?LIID=Lib0000458',
   },
   'plis-a84767f448c8fd5408a7': {
-    name: '3 樓自習及閱報區', ranges: [],
+    name: '3 樓自習及閱報區', ranges: [['2345', '08:30', '12:00'], ['2345', '13:30', '21:00'], ['6', '08:30', '21:00']],
     url: 'https://plisnet.nlpi.edu.tw/Frontend/LibraryFamily/LibraryDetail?LIID=Lib0000285',
   },
   'plis-271e4d234a01bec2a0b0': {

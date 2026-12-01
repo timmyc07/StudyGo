@@ -1693,7 +1693,8 @@ const serviceUpdates: Record<string, { url: string; note: string; additionalSour
   },
   'plis-e94c48945a092b5818d8': {
     url: 'https://hcplibrary.hchcc.gov.tw/wSite/ct?ctNode=4293&mp=1&xItem=11048',
-    note: '縣政九路館各樓層已恢復開放。自 9 月 12 日起暫停館內調閱、超商借書、贈書及好書交換，自 10 月 20 日起暫停受理指定本館為取書館的新預約。',
+    additionalSource: 'https://hcplibrary.hchcc.gov.tw/wSite/ct?ctNode=4293&mp=1&xItem=11089',
+    note: '縣政九路館自 2026 年 12 月 21 日起閉館轉型，包含自修室。臨櫃領取預約書、還書及還書箱服務至 2027 年 1 月 31 日。2 月 1 日起，原指定文化局取書的預約書改至新總圖領取。',
   },
   'plis-e3c1d8e816d9e6061a7d': {
     url: 'https://www.kinmen.gov.tw/News_Content2.aspx?n=98E3CA7358C89100&s=8C8634E4C3DC0AFA&sms=BF7D6D478B935644',
@@ -1982,6 +1983,7 @@ const hsinchuHoursOverride = {
 const comparableAddress = (value: string) => value.normalize('NFKC').replaceAll('台', '臺')
   .trim().replace(/^\d{3,6}(?=\s*\D)/, '').replace(/\s/g, '');
 
+const hsinchuMainReopening = 'https://hcplibrary.hchcc.gov.tw/wSite/ct?ctNode=4293&mp=1&xItem=11085';
 const hsinchuOpening = 'https://www.hclibraryopening.com.tw/';
 const hsinchuFloorGuide = 'https://www.hclibraryopening.com.tw/%E8%AA%8D%E8%AD%98%E7%B8%BD%E5%9C%96';
 const stellarSpace = 'https://www.ftvnews.com.tw/news/detail/2026B12W0750';
@@ -2010,8 +2012,12 @@ const announcedLibraries: (Library & { city: string })[] = [
     openingHours: '自修室週二至週五 08:30–21:00、週六及週日 08:30–17:00，週一時段請依館方公告。國定假日休館。',
     accessNote: '學習中心位於北港分局親民空間。洽詢請撥北港鎮立圖書館服務台，數位學習教室憑借書證使用。',
     studyRoom: true, facilities: ['自修室', '數位學習教室'],
-    areas: [{ name: '學習中心自修室', seats: 90, kind: 'study', slots: null, access: null, equipment: {},
-      sources: ['https://lib.ylccb.gov.tw/wSite/sp?ctNode=6218&mp=1&orgId=010&xdUrl=%2FwSite%2FApBlock%2FLibrary.jsp'] }],
+    areas: [{ name: '學習中心自修室', seats: 90, kind: 'study', access: null, equipment: {},
+      unconfirmedWeekdays: [1], slots: [0, 2, 3, 4, 5, 6].map((day) => ({
+        day, start: minutes('08:30'), end: minutes(day === 0 || day === 6 ? '17:00' : '21:00'),
+      })),
+      sources: ['https://plisnet.nlpi.edu.tw/Frontend/LibraryFamily/LibraryDetail?LIID=Lib0000287',
+        'https://lib.ylccb.gov.tw/wSite/sp?ctNode=6218&mp=1&orgId=010&xdUrl=%2FwSite%2FApBlock%2FLibrary.jsp'] }],
     closures: [],
   },
   {
@@ -2068,16 +2074,19 @@ const announcedLibraries: (Library & { city: string })[] = [
     address: '新竹縣竹北市自強三路155號', types: ['公共圖書館'],
     coordinates: { latitude: 24.81503, longitude: 121.01758 },
     phone: '03-658-8139',
-    website: hsinchuOpening, sources: [hsinchuOpening, hsinchuFloorGuide,
+    website: hsinchuOpening, sources: [hsinchuOpening, hsinchuMainReopening, hsinchuFloorGuide,
       'https://hcplibrary.hchcc.gov.tw/wSite/ct?ctNode=4293&mp=1&xItem=11074', 'https://www.openstreetmap.org/relation/17509614'],
-    openingHours: '試營運至 2026 年 11 月 15 日，週二至週日 09:00–21:00。12 月 18 日預定正式開館，常態開放時間為週二至週日 09:00–21:00，週一休館。',
+    openingHours: '試營運至 2026 年 11 月 15 日，週二至週日 09:00–21:00。12 月 18 日 14:00 正式開館，常態開放時間為週二至週日 09:00–21:00，週一休館。',
     studyRoom: true,
     facilities: ['地下 1 樓自修室', '閱報區', '兒童閱覽區', '視障服務區', '資訊檢索區', '討論小間', '汽機車停車場'],
     areas: [{ name: '地下 1 樓自修室', kind: 'study', slots: null, access: 'walk-in',
       entryNote: '依新竹縣公共圖書館使用規定自由入座，不得預占。離座逾 1 小時未歸，館方得取消座位使用權。',
       equipment: {}, sources: [hsinchuFloorGuide, hsinchuCountyRules] }],
-    closures: [{ from: '2026-11-16', until: '2026-12-17', reason: '試營運結束，12 月 18 日預定正式開館',
-      url: hsinchuOpening }],
+    closures: [
+      { from: '2026-11-16', until: '2026-12-17', reason: '試營運結束，進行正式開館準備。', url: hsinchuMainReopening },
+      { from: '2026-12-18', until: '2026-12-18', time: { start: 0, end: minutes('14:00') },
+        reason: '正式開館當日 14:00 起開放。', url: hsinchuMainReopening },
+    ],
   },
   {
     id: 'local-zhubei-stellar', name: '竹北星際圖書館', city: '新竹縣', district: '竹北市',
@@ -2416,6 +2425,7 @@ const newTaipeiStudySeats: Record<string, { branchId: string; seats: number; nam
 };
 
 function localStudyRoom(id: string, area: Area): Area {
+  if (id === 'plis-a84767f448c8fd5408a7') return { ...area, unconfirmedWeekdays: [0] };
   if (id === 'plis-bfff639f154e1c065ad1') {
     return { ...area, name: '2 樓個人自修室' };
   }

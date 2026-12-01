@@ -39,7 +39,8 @@ export function auditRows(libraries: Library[], reviews: FieldReview[] = []) {
       const fields = [row('outlet', area.name, area.equipment.outlet === true ? '可充電' :
         area.equipment.outlet === false ? '未提供座位插座' : null, area.sources)];
       if (area.kind === 'study') {
-        const hours = area.slots?.length ? formatSlots(area.slots) : null;
+        const hours = area.slots?.length ? [formatSlots(area.slots),
+          ...(area.unconfirmedWeekdays ?? []).map((day) => '週' + weekdays[day] + '時段待確認')].join('；') : null;
         const value = hours && area.slotPeriod ? hours + '（' + area.slotPeriod.from + ' 至 ' + area.slotPeriod.until + '）' : hours;
         fields.unshift(row('studyHours', area.name, value, area.sources));
       }

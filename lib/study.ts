@@ -19,6 +19,7 @@ export type Area = {
   name: string;
   kind: 'study' | 'quiet' | 'reading';
   slots: Slot[] | null;
+  unconfirmedWeekdays?: number[];
   slotPeriod?: { from: string; until: string };
   limitedOpening?: { from: string; until: string; name: string; entryNote?: string };
   access: 'walk-in' | 'card' | 'restricted' | 'conditional' | null;
@@ -139,9 +140,9 @@ export function evaluate(library: Library, area: Area | undefined, query: Query)
   else {
     if (query.kind && area.kind !== query.kind) failed.push('空間類型不符');
     const outsidePeriod = area.slotPeriod && (query.date < area.slotPeriod.from || query.date > area.slotPeriod.until);
-    if (!area.slots || outsidePeriod) missing.push('空間時段待確認');
+    const day = new Date(query.date + 'T00:00:00Z').getUTCDay();
+    if (!area.slots || outsidePeriod || area.unconfirmedWeekdays?.includes(day)) missing.push('空間時段待確認');
     else if (!changed) {
-      const day = new Date(query.date + 'T00:00:00Z').getUTCDay();
       for (const slot of area.slots) {
         if (slot.day === day && slot.start <= query.start && slot.end >= end) {
           openUntil = Math.max(openUntil ?? 0, slot.end);
@@ -198,7 +199,7 @@ export function coverageGaps(library: Library) {
   if (!areas && typeof library.studyRoom !== 'boolean') gaps.push('閱覽空間資料');
   if (areas && !library.calendarYear && !library.calendarYears?.length) gaps.push('年度休館公告');
   for (const area of library.areas) {
-    if (!area.slots) gaps.push(area.name + '時段');
+    if (!area.slots || area.unconfirmedWeekdays?.length) gaps.push(area.name + '時段');
     if (!area.access || area.access === 'conditional') gaps.push(area.name + '入場資格');
     for (const key of Object.keys(facilities) as Facility[]) {
       if (typeof area.equipment[key] !== 'boolean') gaps.push(area.name + ' ' + facilities[key]);

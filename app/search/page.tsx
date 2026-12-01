@@ -320,6 +320,7 @@ function LibraryCard({ library, area, documents = entryDocumentRequirement(area)
           <section className="library-section library-hours">
             <h3><Clock className="action-icon" size={18} aria-hidden="true" />每週開放</h3>
             {area?.slots?.length ? <HoursList slots={area.slots} /> : <p>空間時段待確認</p>}
+            {area?.unconfirmedWeekdays?.map((day) => <p key={day}>週{weekdays[day]}的空間時段待確認</p>)}
             {!area?.slots?.length && library.schedule?.length ? <>
               <h4>館舍開放時間</h4><HoursList slots={library.schedule} />
             </> : null}

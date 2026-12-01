@@ -194,7 +194,7 @@ test('專室時段採館方資料，施工閉館可排除查詢', () => {
   assert.match(banqiao.openingHours!, /臨時據點/);
   const gongliao = libraries.find(({ id }) => id === 'plis-5700fc946f2296c185af')!;
   assert(gongliao.closures.some(({ from, until }) => from === '2026-08-27' && until === '2027-01-06'));
-  assert.equal(scheduled.length, 160);
+  assert.equal(scheduled.length, 161);
   for (const [id, seats] of [
     ['plis-d4a372e3044256cc569b', 4], ['plis-235cf5117c19f3df0087', undefined],
   ] as const) {
@@ -418,6 +418,14 @@ test('專室時段採館方資料，施工閉館可排除查詢', () => {
   const stellar = supplemented.find(({ name }) => name === '竹北星際圖書館')!;
   assert.deepEqual(stellar.coordinates, { latitude: 24.8396572, longitude: 121.0036135 });
   assert.equal(supplemented.find(({ id }) => id === 'local-hsinchu-city-nanda')?.areas[0].seats, 100);
+  const xiluo = libraries.find(({ id }) => id === 'plis-a84767f448c8fd5408a7')!;
+  const beigang = supplemented.find(({ id }) => id === 'local-yunlin-beigang-learning-center')!;
+  const midday = { kind: 'study' as const, date: '2026-12-02', start: minutes('11:45'), duration: 60, required: [] };
+  assert.equal(evaluate(xiluo, xiluo.areas[0], midday).status, 'no');
+  assert.equal(evaluate(xiluo, xiluo.areas[0], { ...midday, date: '2026-12-06' }).status, 'unknown');
+  assert.equal(evaluate(beigang, beigang.areas[0], { ...midday, date: '2026-12-07' }).status, 'unknown');
+  assert(!evaluate(beigang, beigang.areas[0], midday).reasons.includes('空間時段待確認'));
+  assert.equal(evaluate(beigang, beigang.areas[0], { ...midday, start: minutes('20:30') }).status, 'no');
   const fude = libraries.find(({ id }) => id === 'plis-e2c2e5a82e7e92aa1179')!;
   assert.match(fude.name, /福德分館/);
   assert.match(fude.openingHours!, /09:00–20:30/);
@@ -425,7 +433,11 @@ test('專室時段採館方資料，施工閉館可排除查詢', () => {
   assert.equal(withAnnouncedLibraries([...directory.libraries, { ...main, id: 'plis-from-directory' }])
     .filter(({ address }) => address === main.address).length, 1);
   const oldHsinchuCounty = libraries.find(({ id }) => id === 'plis-e94c48945a092b5818d8')!;
-  assert.match(oldHsinchuCounty.accessNote!, /各樓層已恢復開放/);
+  assert.match(oldHsinchuCounty.accessNote!, /2027 年 1 月 31 日/);
+  assert.equal(evaluate(oldHsinchuCounty, oldHsinchuCounty.areas[0], { ...midday, date: '2026-12-21' }).closure?.from, '2026-12-21');
+  const openingDay = { ...midday, date: '2026-12-18' };
+  assert.equal(evaluate(main, main.areas[0], { ...openingDay, start: minutes('13:59') }).closure?.time?.end, minutes('14:00'));
+  assert.equal(evaluate(main, main.areas[0], { ...openingDay, start: minutes('14:00') }).closure, undefined);
   assert.equal(oldHsinchuCounty.areas[0].access, 'walk-in');
   assert.equal(oldHsinchuCounty.areas[0].seats, 141);
   assert(oldHsinchuCounty.closures.some(({ from }) => from === '2026-11-28'));
