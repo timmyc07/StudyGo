@@ -124,6 +124,7 @@ export const yuanlinLibraryRules = 'https://files.chcg.gov.tw/files/58_202501241
 const miaoliLibraryHours = 'https://opendata.miaoli.gov.tw/OpenDataDetail.aspx?n=9404&s=1811';
 export const sanwanLibraryHours = 'https://www.sanwan.gov.tw/News_Content.aspx?n=9906&s=785817';
 const electionClosureRules: Record<string, string> = {
+  'plis-11572b8b7a161948f5fb': 'https://www.mlvillage.gov.tw/latestevent/Details.aspx?Parser=9,3,23,,,,9406',
   'plis-703e62be51f0cd3f7e93': 'https://plisnet.nlpi.edu.tw/Frontend/LibraryFamily/LibraryDetail?LIID=Lib0000174',
   'plis-eaf18916c54c8e1fffc3': miaoliLibraryHours,
   'plis-5214bc11151c1cde5bf4': miaoliLibraryHours,
@@ -395,6 +396,15 @@ export function libraryCalendar(library: Library): Pick<Library, 'calendarYears'
           .map(closure => ({ ...closure, time: { start: 0, end: minutes('12:00') } })));
       }
     }
+    if (library.id === 'plis-11572b8b7a161948f5fb' || library.id === 'plis-3d9a951164210abf4cb8') {
+      const holiday = closures.find(closure => closure.from === '2026-12-25');
+      if (holiday) {
+        holiday.reason = '行憲紀念日休館';
+        holiday.url = library.id === 'plis-3d9a951164210abf4cb8'
+          ? 'https://www.mlvillage.gov.tw/content/index.aspx?Parser=1,4,153,31'
+          : 'https://www.mlvillage.gov.tw/latestevent/Details.aspx?Parser=9,3,23,,,,9408';
+      }
+    }
     const cleaning = yilanCleaningRules[library.id];
     if (cleaning) {
       const { weekday, url } = cleaning;
@@ -422,18 +432,6 @@ export function libraryCalendar(library: Library): Pick<Library, 'calendarYears'
       ...closureDates(2026, yearEndHolidayRule, ['12-25'], '依館方國定假日休館規定，行憲紀念日休館'),
       ...closureDates(2027, yearEndHolidayRule, ['01-01'], '依館方國定假日休館規定，開國紀念日休館'),
     ] };
-  }
-  if (library.id === 'plis-11572b8b7a161948f5fb') {
-    return { closures: [
-      ...closureDates(2026, 'https://www.mlvillage.gov.tw/latestevent/Details.aspx?Parser=9,3,23,,,,9406',
-        ['11-28'], '選舉日休館'),
-      ...closureDates(2026, 'https://www.mlvillage.gov.tw/latestevent/Details.aspx?Parser=9,3,23,,,,9408',
-        ['12-25'], '行憲紀念日休館'),
-    ] };
-  }
-  if (library.id === 'plis-3d9a951164210abf4cb8') {
-    return { closures: closureDates(2026, 'https://www.mlvillage.gov.tw/content/index.aspx?Parser=1,4,153,31',
-      ['12-25'], '依分館國定假日休館規定，行憲紀念日休館') };
   }
   if (library.id === 'plis-f3080ccd8c34dad70222') {
     return { closures: [{ from: '2026-04-04', until: '2026-04-05', reason: '兒童節及清明節全館休館',
