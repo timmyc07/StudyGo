@@ -162,6 +162,7 @@ const electionClosureRules: Record<string, string> = {
   'plis-34ea4e3647b8191ffef9': 'https://plisnet.nlpi.edu.tw/Frontend/LibraryFamily/LibraryDetail?LIID=Lib0000307',
 };
 const yearEndHolidayRules: Record<string, string | undefined> = {
+  'plis-3d9a951164210abf4cb8': 'https://www.mlvillage.gov.tw/content/index.aspx?Parser=1,4,153,31',
   'plis-3fb94b86e4de966ba65a': 'https://lib.ylccb.gov.tw/wSite/ct?ctNode=5240&mp=1&xItem=11513',
   'plis-d4bafe538b622515b304': 'https://plisnet.nlpi.edu.tw/Frontend/LibraryFamily/LibraryDetail?LIID=Lib0000255',
   'plis-65e63bfdbf5ce145d999': 'https://plisnet.nlpi.edu.tw/Frontend/LibraryFamily/LibraryDetail?LIID=Lib0000256',
@@ -396,13 +397,11 @@ export function libraryCalendar(library: Library): Pick<Library, 'calendarYears'
           .map(closure => ({ ...closure, time: { start: 0, end: minutes('12:00') } })));
       }
     }
-    if (library.id === 'plis-11572b8b7a161948f5fb' || library.id === 'plis-3d9a951164210abf4cb8') {
+    if (library.id === 'plis-11572b8b7a161948f5fb') {
       const holiday = closures.find(closure => closure.from === '2026-12-25');
       if (holiday) {
         holiday.reason = '行憲紀念日休館';
-        holiday.url = library.id === 'plis-3d9a951164210abf4cb8'
-          ? 'https://www.mlvillage.gov.tw/content/index.aspx?Parser=1,4,153,31'
-          : 'https://www.mlvillage.gov.tw/latestevent/Details.aspx?Parser=9,3,23,,,,9408';
+        holiday.url = 'https://www.mlvillage.gov.tw/latestevent/Details.aspx?Parser=9,3,23,,,,9408';
       }
     }
     const cleaning = yilanCleaningRules[library.id];

@@ -678,6 +678,9 @@ test('專室時段採館方資料，施工閉館可排除查詢', () => {
   assert.equal(xiyu.closures.find(({ from }) => from === '2026-10-25')?.reason, '光復節休館');
   const qiaotou = libraries.find(({ id }) => id === 'plis-3d9a951164210abf4cb8')!;
   assert.equal(qiaotou.areas.find(({ kind }) => kind === 'reading')?.seats, 18);
+  assert(!qiaotou.calendarYears?.includes(2026));
+  assert(!qiaotou.closures.some(c => c.from === '2026-12-31'));
+  assert(qiaotou.closures.some(c => c.from === '2026-12-25'));
   assert.equal(qiaotou.areas.find(({ kind }) => kind === 'study')?.seats, undefined);
   const pingzhen = libraries.find(({ id }) => id === 'plis-07c47313a8f5b473d2bf')!;
   assert.deepEqual(pingzhen.areas[0].slots?.find(({ day }) => day === 0),
