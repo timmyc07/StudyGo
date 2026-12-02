@@ -23,6 +23,9 @@ test('國資圖中興分館依專室時段及全館 Wi-Fi 公告建檔', () => {
   const detail = JSON.parse(readFileSync(new URL('library-details.json', root), 'utf8')).libraries[library.id];
   const enriched = withLibraryDetail(library, detail);
   const area = enriched.areas.find(({ kind }) => kind === 'study')!;
+  assert(coversCalendarYear(enriched, 2026));
+  assert(enriched.closures.some(({ from }) => from === '2026-12-25'));
+  assert(!enriched.closures.some(({ from, until }) => from <= '2026-06-17' && (!until || until >= '2026-06-17')));
   assert(coversCalendarYear(enriched, 2027));
   const query = { kind: 'study' as const, date: '2027-02-08', start: minutes('15:00'), duration: 60, required: [] };
   assert.equal(evaluate(enriched, area, query).status, 'no');
