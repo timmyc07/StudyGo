@@ -124,5 +124,6 @@
   "plis-fe9c622fb1bdd5279ec1": {"address": "連江縣莒光鄉青帆村73之1號", "code": "L5053000", "studyRoom": true},
   "plis-1d6597e85cc64095d63e": {"address": "新北市三峽區學成路396號3-4樓", "code": "L4999017", "studyRoom": false},
   "plis-a2efc5dfbc94ad322d3d": {"address": "新北市新店區中正路275巷17-1號", "code": "L5087000", "studyRoom": false},
-  "plis-c67d288ae7bc24b7b25c": {"address": "新北市樹林區中和街38號1樓", "code": "L4999010", "studyRoom": false}
+  "plis-c67d288ae7bc24b7b25c": {"address": "新北市樹林區中和街38號1樓", "code": "L4999010", "studyRoom": false},
+  "plis-d18f1f50681abea8ac93": {"address": "桃園市觀音區觀音里文化路2號4樓", "code": "L5198000", "studyRoom": true}
 }

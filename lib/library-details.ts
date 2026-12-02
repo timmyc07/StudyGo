@@ -2676,6 +2676,11 @@ export function withLibraryDetail<T extends Library>(library: T, detail: Library
     name: study?.name ?? '自修室', kind: 'study', slots: study?.slots ?? null, access: null, equipment: {},
     sources: [study?.url ?? (local?.studyRoom ? local.url : listed ? detail.url : nclSource ?? detail.url)],
   };
+  if (nclReport?.studyRoom && !area.slots
+      && ['plis-d18f1f50681abea8ac93', 'plis-917334d7cea0e59828e0', 'plis-4f772c9702962d95b0f8', 'plis-615695682c2a6a0ee9d1'].includes(library.id)) {
+    area.slots = taoyuanReadingSlots('21:00');
+    area.sources.push(taoyuanReadingRules);
+  }
   const taipeiArea = taipeiStudyRoom(library, area, listed);
   const tainanArea = tainanStudyRoom(library.id, area);
   const kaohsiungArea = kaohsiungStudyRoom(library.id);
