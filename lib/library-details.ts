@@ -2698,14 +2698,17 @@ function localStudyRoom(id: string, area: Area): Area {
       sources: [...area.sources, 'https://plisnet.nlpi.edu.tw/Frontend/LibraryFamily/LibraryDetail?LIID=Lib0000262'] };
   }
   if (id === 'plis-949d8708d5597baaf12e') {
-    return { ...area, entryNote: '開放一般民眾閱覽及自習，請勿預占座位，離座達 30 分鐘視同放棄座位。',
+    return { ...area, access: 'walk-in', entryNote: '開放一般民眾閱覽及自習，請勿預占座位，離座達 30 分鐘視同放棄座位。',
       sources: [...area.sources, 'https://www.taimali.gov.tw/home/index.php/2020-04-16-07-15-03/category/31-2020-06-15-03-43-34.html?download=18%3A2020-06-15-03-50-18'] };
   }
   if (id === 'plis-8258ecedb33967785152') {
     const url = 'https://www.tch.gov.tw/News_Content.aspx?n=10075&s=1005364';
-    return { ...area, closures: [...(area.closures ?? []), {
+    return { ...area, access: 'walk-in', equipment: { ...area.equipment, outlet: false },
+      entryNote: '信東路自修室閉館前採現場依序入座，開館前視人數發號碼牌，離座以一小時為限。室內無充電插座。',
+      closures: [...(area.closures ?? []), {
       from: '2026-10-16', reason: '信東路 90 號自修室因耐震評估未通過，自 2026 年 10 月 16 日起閉館。館方規劃於新館提供自修服務。', url,
-    }], sources: [...area.sources, url] };
+    }], sources: [...area.sources, url,
+      'https://webws.miaoli.gov.tw/Download.ashx?n=6aCt5Lu95biC56uL5ZyW5pu46aSo6Ieq5L%2Bu56CU57%2BS5a6k5L2%2F55So6KaP5YmHLnBkZg%3D%3D&u=LzAwMS9VcGxvYWQvNDU1L3JlbGZpbGUvMTEzNDMvNjY5MjM2Lzc3YmMyODdjLTUwNTMtNDA1Yy04ZWQ5LTY2YTUwMDQzOWQ2NS5wZGY%3D'] };
   }
   if (id === 'plis-9bee8536cf45c910547b') {
     return { ...area, entryNote: '研習教室供自修及研習課程使用。' };
