@@ -84,6 +84,11 @@ const studyHours: Record<string, StudyHours | undefined> = {
     name: '2 樓閱覽暨自修區', ranges: newTaipeiEvening,
     url: 'https://www.library.ntpc.gov.tw/branch/libraryBranch/detail/8aa9646575074db0a99c641a5f029ddb?branchId=69aa68e76c614169aeea5f032dcf5c62',
   },
+  'plis-f4c982bf00e091bcc667': { name: '2 樓自修室', ranges: newTaipeiEvening, url: newTaipeiHoursUrl },
+  'plis-5f86e9631601d52f3f76': { name: '2 樓自修室', ranges: newTaipeiEvening, url: newTaipeiHoursUrl },
+  'plis-7f3cdf1da9a944e5be08': { name: '3 樓自修室', ranges: newTaipeiEvening, url: newTaipeiHoursUrl },
+  'plis-b3c324c71459423ffadb': { name: '2 樓自修室', ranges: [['03456', '08:30', '17:00']], url: newTaipeiHoursUrl },
+  'plis-4d0d0cfbe3a9cd856174': { name: '3 樓自修室', ranges: [['03456', '08:30', '17:00']], url: newTaipeiHoursUrl },
   'plis-8716facbfc53c13918c1': {
     name: '4 樓閱覽暨自修區', ranges: newTaipeiEvening,
     url: 'https://www.library.ntpc.gov.tw/branch/libraryBranch/detail/8aa9646575074db0a99c641a5f029ddb?branchId=1760f0ecd830481aae90dc6cbde7a4c4',
