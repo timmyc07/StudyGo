@@ -296,6 +296,15 @@ export function libraryCalendar(library: Library): Pick<Library, 'calendarYears'
       checkDates: adjusted,
     };
   }
+  if (library.id === 'plis-12cb176cd411e9d41770') {
+    const url = 'https://plisnet.nlpi.edu.tw/Frontend/LibraryFamily/LibraryDetail?LIID=Lib0000169';
+    return { closures: [
+      ...[2026, 2027].flatMap(year => monthlyClosures(year, 5, url, '依每月最後一個星期五清館規定休館')),
+      ...closureDates(2026, 'https://hcplibrary.hchcc.gov.tw/wSite/sp?orgId=012&xdUrl=%2FwSite%2FApBlock%2FLibrary.jsp',
+        ['11-28'], '依館方選舉日休館規定休館'),
+      ...closureDates(2027, url, ['01-01'], '依館方國定假日規定，元旦休館'),
+    ] };
+  }
   if (library.id === 'plis-0d08a9f889b9abeca093') {
     const url = 'https://hcplibrary.hchcc.gov.tw/wSite/sp?orgId=006&xdUrl=%2FwSite%2FApBlock%2FLibrary.jsp';
     return { closures: [
