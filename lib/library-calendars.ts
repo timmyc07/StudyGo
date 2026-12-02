@@ -161,6 +161,8 @@ const electionClosureRules: Record<string, string> = {
   'plis-34ea4e3647b8191ffef9': 'https://plisnet.nlpi.edu.tw/Frontend/LibraryFamily/LibraryDetail?LIID=Lib0000307',
 };
 const yearEndHolidayRules: Record<string, string | undefined> = {
+  'plis-3fb94b86e4de966ba65a': 'https://lib.ylccb.gov.tw/wSite/ct?ctNode=5240&mp=1&xItem=11513',
+  'plis-2b02ed1b0f6becce4c06': 'https://gukeng.yunlin.gov.tw/cp.aspx?n=14413',
   'plis-d4bafe538b622515b304': 'https://plisnet.nlpi.edu.tw/Frontend/LibraryFamily/LibraryDetail?LIID=Lib0000255',
   'plis-65e63bfdbf5ce145d999': 'https://plisnet.nlpi.edu.tw/Frontend/LibraryFamily/LibraryDetail?LIID=Lib0000256',
   'plis-73fa3d8c3a6527be6a48': 'https://plisnet.nlpi.edu.tw/Frontend/LibraryFamily/LibraryDetail?LIID=Lib0000260',

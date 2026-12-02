@@ -1191,9 +1191,9 @@ const localAdditionalAreas: Record<string, Area | Area[] | undefined> = {
       'https://dsh.yunlin.gov.tw/News_Content.aspx?n=7063&s=281670'],
   },
   'plis-2b02ed1b0f6becce4c06': ['1 樓書報雜誌閱覽室', '2 樓兒童閱覽室', '3 樓開放式閱覽室'].map((name) => ({
-    name, kind: 'reading', access: null, equipment: { laptop: true, outlet: false },
+    name, kind: 'reading', access: 'walk-in', equipment: { laptop: true, outlet: false },
     slots: [0, 2, 3, 4, 5, 6].map((day) => ({ day, start: minutes('08:00'), end: minutes('17:30') })),
-    entryNote: '筆電須自備電池，使用時請勿影響他人。未滿 6 歲兒童須由家長陪同；離席超過 1 小時，館方可釋出座位。',
+    entryNote: '個人可現場閱覽，未滿 6 歲須由家長陪同，團體參觀須預約。離席超過 1 小時，座位可釋出。館內有免費 Wi-Fi，筆電須自備電池，避免影響其他讀者。',
     sources: ['https://gukeng.yunlin.gov.tw/cp.aspx?n=14413',
       'https://ws.yunlin.gov.tw/Download.ashx?n=MTExMDMzMeeZvOaWh1%2Fkv67mraPjgIzpm7LmnpfnuKPlj6TlnZHphInnq4vlnJbmm7jppKjplrHopr3opo%2FlrprjgI3pg6jliIbopo%2FlrpoucGRm&u=LzAwMS9VcGxvYWQvNTE4L3JlbGZpbGUvMTQ3NzkvMzgzNTkyL2VhYjY2YTdkLTU2MGItNDM4Ny04ZTNhLWNjNWNhNjE1M2I1NS5wZGY%3D'],
   })),
