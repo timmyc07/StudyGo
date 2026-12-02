@@ -217,7 +217,7 @@ test('專室時段採館方資料，施工閉館可排除查詢', () => {
   assert.equal(gukeng.studyRoom, false);
   assert.equal(gukeng.areas.length, 3);
   assert(gukeng.areas.every(({ kind, slots, equipment }) => kind === 'reading' && slots?.length === 6 && equipment.outlet === false));
-  assert.equal(scheduled.length, 330);
+  assert.equal(scheduled.length, 333);
   const ligang = libraries.find(({ id }) => id === 'plis-b8bd9cf1d6684cef5d51')!;
   assert(ligang.areas[0].closures?.some(({ from, url }) => from === '2026-12-02' && url.includes('A801D599')));
   assert.equal(ligang.areas[0].slots, null);
