@@ -1087,6 +1087,10 @@ const taimaliRules = 'https://www.taimali.gov.tw/home/index.php/2020-04-16-07-15
 const taimaliReadingSlots = libraryStudyHours('plis-949d8708d5597baaf12e')!.slots;
 const taoyuanCultureWifi = 'https://culture.tycg.gov.tw/News_Content.aspx?n=11129&s=1470563';
 const localAdditionalAreas: Record<string, Area | Area[] | undefined> = {
+  'plis-16f42e8535b3da2a2fd2': {
+    name: '1 樓期刊閱報區', kind: 'reading', access: null, slots: null, equipment: { wifi: true },
+    sources: ['https://lib.ylccb.gov.tw/wSite/sp?ctNode=6218&mp=1&orgId=014&xdUrl=%2FwSite%2FApBlock%2FLibrary.jsp'],
+  },
   'plis-b087f747f24f38293e86': {
     name: '2 樓閱讀區', kind: 'reading', access: null, slots: null, equipment: { wifi: true, outlet: true },
     entryNote: '各樓層提供免費 Wi-Fi。館方開放在閱覽或電腦使用區充電，閱覽區內禁止飲食。',
@@ -1927,6 +1931,14 @@ const keelungExtendedHours = {
   supersedesDirectory: true,
 } as const;
 const localHours: Record<string, { url: string; hours: string; studyRoom?: boolean; supersedesDirectory?: true } | undefined> = {
+  'plis-16f42e8535b3da2a2fd2': {
+    url: 'https://ehlg.yunlin.gov.tw/cp.aspx?n=21967', supersedesDirectory: true,
+    hours: '週二至週五 08:00–12:00、13:30–17:30；週六、日 09:00–17:00。週一及國定假日休館。',
+  },
+  'plis-d2f540e1da835233d9a9': {
+    url: 'https://tuku.yunlin.gov.tw/cp.aspx?n=8438', supersedesDirectory: true,
+    hours: '週二至週日 08:00–12:00、13:30–17:30。週一及國定假日休館。',
+  },
   'plis-cbce401033404caad835': {
     url: jinhuHoursUrl, hours: '週一至週日 08:00–21:30，中午不休館。國定假日及民俗節日休館。',
     supersedesDirectory: true,
