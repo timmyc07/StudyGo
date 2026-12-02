@@ -1770,6 +1770,12 @@ const newTaipeiEquipmentWork = {
   url: 'https://www.library.ntpc.gov.tw/singlehtml/Info?cntId=1543977c02c848e185486a90c2104f2d',
   note: '2026 年 11 月 17 日至 12 月 9 日進行公共安全設備汰換，施工期間可能有噪音及異味。',
 };
+const chiayiTemporaryReadingRooms = {
+  url: 'https://www.ncyu.edu.tw/ncyu/Subject/Detail/239895?nodeId=835',
+  note: '臨時閱覽室：湖內里活動中心 A 棟 2 樓（湖子內路 172 號）週二至週日 09:00–17:00。嘉義大學林森校區 E 棟 1 樓 E103、E105（林森東路 151 號）週二至週六 09:00–20:00、週日 09:00–17:00。兩處週一及國定假日休息。',
+  additionalSource: 'https://www.cna.com.tw/postwrite/chi/425420',
+};
+
 const serviceUpdates: Record<string, { url: string; note: string; additionalSource?: string } | undefined> = {
   'plis-7b95877ab74c89a1e379': {
     url: 'https://www.puli.gov.tw/Tag/PostDoc?AspxAutoDetectCookieSupport=1&ID=10017',
@@ -2002,10 +2008,8 @@ const serviceUpdates: Record<string, { url: string; note: string; additionalSour
     url: 'https://plisnet.nlpi.edu.tw/Frontend/LibraryFamily/LibraryDetail?LIID=Lib0000450',
     note: '原館拆除重建期間，請前往箕湖臨時圖書館（民眾路 39-1 號）。臨時館自 2026 年 1 月 3 日起營運。',
   },
-  'plis-645a77676fc64f962dcf': {
-    url: 'https://www.ncyu.edu.tw/ncyu/Subject/Detail/239895?nodeId=835',
-    note: '臨時閱覽室：湖內里活動中心 A 棟 2 樓（湖子內路 172 號）週二至週日 09:00–17:00。嘉義大學林森校區 E 棟 1 樓 E103、E105（林森東路 151 號）週二至週六 09:00–20:00、週日 09:00–17:00。兩處週一及國定假日休息。',
-  },
+  'plis-645a77676fc64f962dcf': chiayiTemporaryReadingRooms,
+  'plis-eb5cc227330385ea9b00': chiayiTemporaryReadingRooms,
   'plis-66fa0a939c2eddc2cbeb': {
     url: 'https://web.tainan.gov.tw/ysdo/News_Content.aspx?n=8385&s=8846323&sms=11449',
     note: '2026 年 11 月 17 日至 20 日搬遷期間全館暫停服務，11 月 21 日回到月津路 14 之 1 號原館。',
