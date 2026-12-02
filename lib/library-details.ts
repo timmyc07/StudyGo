@@ -1668,11 +1668,14 @@ const localAdditionalAreas: Record<string, Area | Area[] | undefined> = {
     sources: [hsinchuCountyRules, 'https://plisnet.nlpi.edu.tw/Frontend/LibraryFamily/LibraryDetail?LIID=Lib0000161', 'https://hcplibrary.hchcc.gov.tw/wSite/sp?idPath=4292_4295&mp=1&orgId=010&xdUrl=%2FwSite%2FApBlock%2FLibrary.jsp'],
   },
   'plis-898020f5dd3a533a9ee3': {
-    name: '臨時館閱覽區', kind: 'reading', seats: 50, access: null, equipment: {},
+    name: '臨時館閱覽區', kind: 'reading', seats: 50, access: 'walk-in', equipment: { laptop: true },
+    entryNote: '個人可入館閱覽，六歲以下兒童須由成年人陪同，團體須事先申請。使用筆電或平板請保持安靜。離座超過兩小時，館方可釋出座位。',
     slots: [0, 2, 3, 4, 5, 6].map(day => ({
       day, start: minutes('09:00'), end: minutes(day === 0 || day === 6 ? '18:00' : '20:00'),
     })),
-    sources: ['https://plisnet.nlpi.edu.tw/Frontend/LibraryFamily/LibraryDetail?LIID=Lib0000491', 'https://library.hccc.gov.tw/ct.asp?ctNode=1051&mp=20&xItem=7450'],
+    sources: ['https://plisnet.nlpi.edu.tw/Frontend/LibraryFamily/LibraryDetail?LIID=Lib0000491',
+      'https://library.hccc.gov.tw/ct.asp?ctNode=1051&mp=20&xItem=7450',
+      'https://csa.hl.gov.tw/hlnews/News_Content.aspx?n=23197&s=210329&sms=21548'],
   },
   'plis-efe674464e6fce8f380e': {
     name: '兒童館閱覽座位', kind: 'reading', seats: 90, access: null, equipment: {},
