@@ -1041,7 +1041,7 @@ const nationalTaiwanWifi = 'https://www.ntl.edu.tw/wSite/ct?ctNode=3233&mp=1&xIt
 const nationalTaiwanLaptopSeats: Area = {
   name: '各樓層筆電專用座位', kind: 'reading', seats: 101, slots: null, access: 'walk-in',
   equipment: { laptop: true, outlet: true, wifi: true },
-  entryNote: '館方公布一樓 21 席、二樓 44 席、三樓 10 席、五樓 16 席、六樓 10 席。各區依樓層開放時間使用。',
+  entryNote: '館方公布一樓 21 席、二樓 44 席（書庫區 28 席）、三樓 10 席（閱覽區 4 席、青少年悅讀區 6 席）、五樓 16 席、六樓 10 席。各區依樓層開放時間使用。',
   sources: ['https://www.ntl.edu.tw/wSite/ct?ctNode=3193&mp=1&xItem=49384', nationalTaiwanWifi],
 };
 function taoyuanReadingSlots(tuesdayToSaturdayEnd: string) {
@@ -2863,9 +2863,10 @@ function localStudyRoom(id: string, area: Area): Area {
   if (id === 'plis-a094b0d4aa7d7722fd03') {
     return { ...area, name: '3 樓自修室', seats: 178, access: 'card', regionalCard: 'nationalTaiwan',
       equipment: { ...area.equipment, wifi: true, laptop: true },
-      entryNote: '自修席分為現場刷卡登記 92 席及線上預約 86 席，請持本人國立臺灣圖書館借閱證或悠遊卡借閱證辦理。筆電限室內 12 席指定座位。',
+      entryNote: '自修席分為現場刷卡登記 92 席及線上預約 86 席，請持本人國立臺灣圖書館借閱證或悠遊卡借閱證辦理。一般座位中有 12 席可使用筆電。另有 2 席博愛座，供肢體障礙讀者現場登記。',
       reservation: 'https://ireserve.ntl.edu.tw/sm/home_web.do',
       sources: [...area.sources, 'https://www.ntl.edu.tw/wSite/ct?ctNode=1746&mp=1&xItem=87059',
+        'https://www.ntl.edu.tw/wSite/ct?ctNode=2870&mp=1&xItem=87057',
         'https://www.ntl.edu.tw/wSite/ct?ctNode=3193&mp=1&xItem=49384', nationalTaiwanWifi] };
   }
   if (id === 'plis-aa077d31f651076b59ef') {
