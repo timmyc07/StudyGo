@@ -2472,6 +2472,7 @@ const announcedLibraries: (Library & { city: string })[] = [
 ];
 
 const taoyuanReadingRules = 'https://www.typl.gov.tw/zh-tw/Reader/RegulationContent/20';
+const taoyuanReadingCardFaq = 'https://www.fuxing.tycg.gov.tw/News_Content.aspx?n=7118&s=1469549';
 const taoyuanReadingSeatNote = '每人限一席，請勿佔位。館方可於開館前發放號碼牌，請依序領牌入座。各館以現場公告為準。';
 // These branches distinguish a laptop zone or publish separate study-room rules.
 const taoyuanStudyRulesToVerify = new Set([
@@ -2492,11 +2493,13 @@ export function withAnnouncedLibraries(libraries: (Library & { city: string })[]
       const ordinarySeat = area.access === null && !area.entryNote && !area.reservation
         && (area.kind === 'study' || /閱覽|閱報/.test(area.name))
         && library.id !== 'plis-b208b8b3efcd2c80cbaa';
+      const publicReadingSeat = ordinarySeat && area.kind === 'reading';
       if (!allowsLaptop && !ordinarySeat) return area;
       return { ...area,
+        access: publicReadingSeat ? 'walk-in' : area.access,
         equipment: allowsLaptop ? { ...area.equipment, laptop: true } : area.equipment,
         entryNote: ordinarySeat ? taoyuanReadingSeatNote : area.entryNote,
-        sources: [...new Set([...area.sources, taoyuanReadingRules])] };
+        sources: [...new Set([...area.sources, taoyuanReadingRules, ...(publicReadingSeat ? [taoyuanReadingCardFaq] : [])])] };
     });
     if (areas.every((area, index) => area === library.areas[index])) return library;
     return { ...library, areas,
