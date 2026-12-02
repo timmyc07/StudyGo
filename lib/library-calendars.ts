@@ -683,6 +683,9 @@ export function libraryCalendar(library: Library): Pick<Library, 'calendarYears'
       ...closureDates(2026, notice + '9e44f84d-aaf5-4764-bc6a-d7f49b6bd3e1', ['10-23'], '薔琵颱風休館'),
       ...closureDates(2026, 'https://tkcc.tnc.gov.tw/ActivityInfoDetailC002100.aspx?Cond=a6b19fec-3a2a-4f47-b4c1-81a93d742595',
         ['11-28'], '選舉日休館'),
+      ...[2026, 2027].flatMap(year => monthlyClosures(year, 5, 'https://tkcc.tnc.gov.tw/Visit/OpenTime.htm',
+        '依圖書館每月最後一個週五清潔規定休館')).filter(({ from }) => !['2026-06-26', '2026-09-25'].includes(from)),
+      ...closureDates(2027, 'https://www.tnpl.tn.edu.tw/u5697377046225581127/a1', ['01-01'], '依館方國定假日規定，元旦休館'),
     ] };
   }
   if (library.id === 'plis-f84b77b25e9ffc2013e9') {

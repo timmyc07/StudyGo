@@ -2088,6 +2088,10 @@ const keelungExtendedHours = {
   supersedesDirectory: true,
 } as const;
 const localHours: Record<string, { url: string; hours: string; studyRoom?: boolean; supersedesDirectory?: true } | undefined> = {
+  'plis-f69821d5ca7dbea81296': {
+    url: 'https://tkcc.tnc.gov.tw/Visit/OpenTime.htm', supersedesDirectory: true,
+    hours: '週三至週五 09:00–19:00，週六、日 09:00–17:00。週一、週二、國定假日及每月最後一個週五清潔日休館。',
+  },
   'plis-c4b5b81b4108ecfd45e8': {
     url: 'https://www.tnpl.tn.edu.tw/Page/EachPavilionIndex.aspx?id=u5156939124489355833', supersedesDirectory: true,
     hours: '週二至週五 08:00–19:30，週六、日 08:00–17:00。中午照常開放，閉館前 15 分鐘進行閉館作業。週一、國定假日及每月最後一個週五休館。',
