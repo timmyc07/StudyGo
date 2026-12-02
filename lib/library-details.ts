@@ -2844,9 +2844,11 @@ function localStudyRoom(id: string, area: Area): Area {
       sources: [...area.sources, 'https://www.chcg.gov.tw/TSO/getFile.aspx?did=4133&dir=xihu&file=1&file_id=542807&type=3'] };
   }
   if (id === 'plis-e3c1d8e816d9e6061a7d') {
-    return { ...area, closures: [...(area.closures ?? []), ...kinmenStudyClosures],
-      entryNote: '週一及國定假日休館。請勿以物品佔位，離座超過 30 分鐘，館方得將物品移至置物區。',
-      sources: [...new Set([...area.sources, kinmenStudyHoursUrl, 'https://cabkc.kinmen.gov.tw/information?pid=1566&uid=9'])] };
+    return { ...area, access: 'walk-in', equipment: { ...area.equipment, laptop: true },
+      closures: [...(area.closures ?? []), ...kinmenStudyClosures],
+      entryNote: '週一及國定假日休館。自由入座，使用筆電請輕聲打字。請勿以物品佔位，離座超過 30 分鐘，館方得將物品移至置物區。',
+      sources: [...new Set([...area.sources, kinmenStudyHoursUrl, 'https://cabkc.kinmen.gov.tw/information?pid=1566&uid=9',
+        'https://isp.ncl.edu.tw/files/file_pool/1/0O065604694336632784/金門縣公共圖書館作業管理手冊.pdf#page=43'])] };
   }
   if (['plis-995a90f8387d2668be41', 'plis-2065ea3c3619a2597356',
     'plis-d5b8a42994a660f05102', 'plis-65dcee6860c52419f419',
