@@ -1552,6 +1552,15 @@ const localAdditionalAreas: Record<string, Area | Area[] | undefined> = {
     access: null, equipment: {},
     sources: ['https://lib.bocach.gov.tw/cp.aspx?n=1218'],
   },
+  'plis-6f3ad22dfc7825bfbbe5': {
+    name: '2 樓閱讀區', kind: 'reading', access: 'walk-in', equipment: {},
+    slots: [0, 2, 3, 4, 5, 6].map((day) => ({
+      day, start: minutes(day === 0 || day === 6 ? '09:00' : '08:00'), end: minutes('17:00'),
+    })),
+    entryNote: hsinchuReadingSeatNote,
+    sources: [hsinchuCountyRules, 'https://hcplibrary.hchcc.gov.tw/wSite/sp?idPath=4292_4295&mp=1&orgId=011&xdUrl=%2FwSite%2FApBlock%2FLibrary.jsp',
+      'https://plisnet.nlpi.edu.tw/Frontend/LibraryFamily/LibraryDetail?LIID=Lib0000170'],
+  },
   'plis-946f82daf9ca97d241ba': {
     name: '地下室閱覽區', kind: 'reading', seats: 40, access: 'walk-in', equipment: {},
     slots: [2, 3, 4, 5].map((day) => ({ day, start: minutes('08:00'), end: minutes('17:00') })),
