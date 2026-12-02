@@ -881,7 +881,9 @@ test('雙北入座規則依館別保留證件與登記要求', () => {
   const sanxia = get('新北市立圖書館三峽分館').areas[0];
   assert.equal(sanxia.access, 'walk-in');
   assert.equal(sanxia.equipment.outlet, false);
-  assert.equal(get('新北市立圖書館三重東區分館').areas[0].equipment.outlet, undefined);
+  const sanchongEast = get('新北市立圖書館三重東區分館').areas[0];
+  assert.equal(sanchongEast.equipment.outlet, true);
+  assert.match(sanchongEast.entryNote!, /靠窗/);
   const fuying = get('新北市立圖書館新莊福營分館').areas[0];
   assert.equal(fuying.seats, 117);
   assert.equal(fuying.equipment.outlet, true);
@@ -899,6 +901,8 @@ test('雙北入座規則依館別保留證件與登記要求', () => {
     kind: 'study' as const, required: [] };
   const zhonggang = get('新北市立圖書館新莊中港分館');
   const zhonggangStudy = zhonggang.areas.find(({ kind }) => kind === 'study')!;
+  assert.equal(zhonggangStudy.equipment.outlet, true);
+  assert.equal(zhonggangStudy.equipment.laptop, true);
   for (const date of ['2026-11-02', '2026-11-14']) {
     const result = evaluate(zhonggang, zhonggangStudy, { ...request, date });
     assert.equal(result.closure, undefined);
@@ -906,7 +910,7 @@ test('雙北入座規則依館別保留證件與登記要求', () => {
     assert.equal(result.area?.equipment.outlet, undefined);
     assert.match(result.area?.entryNote ?? '', /鋁桌區施工/);
   }
-  assert.equal(evaluate(zhonggang, zhonggangStudy, { ...request, date: '2026-11-15' }).area?.seats, 266);
+  assert.equal(evaluate(zhonggang, zhonggangStudy, { ...request, date: '2026-11-15' }).area?.seats, 235);
   assert.equal(taishan.areas[0].seats, 170);
   assert.equal(evaluate(taishan, taishan.areas[0], request).closure?.until, '2026-12-10');
   assert.equal(evaluate(taishan, undefined, { ...request, kind: 'reading' }).closure, undefined);

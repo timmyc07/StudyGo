@@ -127,12 +127,12 @@ const branchSeats: Record<string, { count?: number; name?: string; note?: string
   'plis-3c8e68ee422733123905': { count: 82, url: 'https://tpml.gov.taipei/News_Content.aspx?n=4F66F55F388033A7&s=FB486AC6B571E022&sms=CFFFC938B352678A' },
   'plis-5ca7b8662f3ee724afdb': { name: '3 樓自修室', count: 160, url: 'https://www.library.ntpc.gov.tw/branch/libraryBranch/detail/8aa9646575074db0a99c641a5f029ddb?branchId=dc82ae43841f4a7580a7da987fe9635a' },
   'plis-2f2978ce3cdb2b79f6ef': { name: '3 樓自修室', count: 60, url: 'https://www.library.ntpc.gov.tw/branch/libraryBranch/detail/8aa9646575074db0a99c641a5f029ddb?branchId=87f7f5405b8a4695beea62e6c03d26bd' },
-  'plis-4d33d19b31ac419fb05c': { count: 266, note: '木桌區內兩間筆電專區共 17 席，設有插座。館方未說明這 17 席是否計入 266 席自修席位。',
+  'plis-4d33d19b31ac419fb05c': { count: 235, poweredSeats: '木桌區內兩間筆電專區共 17 席，設有插座。',
     url: 'https://www.library.ntpc.gov.tw/branch/libraryBranch/detail/8aa9646575074db0a99c641a5f029ddb?branchId=1b67994e4e43456aa83d84350bc3301e' },
   'plis-c919871190687b80121b': { name: '5 樓自修室', count: 90, url: 'https://www.library.ntpc.gov.tw/branch/libraryBranch/detail/8aa9646575074db0a99c641a5f029ddb?branchId=c5ce4004327d4cc6b186029af9f34309' },
   'plis-bd1ae9a8fe9b769cd7e7': { name: '2 樓自修閱覽室', count: 30, poweredSeats: '自修閱覽區設有筆電區、插座及無線網路。', wifi: true,
     url: 'https://www.library.ntpc.gov.tw/branch/libraryBranch/detail/8aa9646575074db0a99c641a5f029ddb?branchId=a0aa6231771f4746b8523c02ee652977' },
-  'plis-2a4837295385011e4ddd': { name: '3 樓自修室', count: 200, url: 'https://www.library.ntpc.gov.tw/branch/libraryBranch/detail/8aa9646575074db0a99c641a5f029ddb?branchId=745e63896b6b47ff8d4890d3e6712fdc' },
+  'plis-2a4837295385011e4ddd': { name: '3 樓自修室', count: 200, poweredSeats: '兩側靠窗座位提供插座，可使用筆電、平板或手機。', url: 'https://www.library.ntpc.gov.tw/branch/libraryBranch/detail/8aa9646575074db0a99c641a5f029ddb?branchId=745e63896b6b47ff8d4890d3e6712fdc' },
   'plis-cb68ee849f5f2568cdd2': { count: 46, url: 'https://www.library.ntpc.gov.tw/branch/libraryBranch/detail/8aa9646575074db0a99c641a5f029ddb?branchId=ca791bf6b31b4387a33de24302dab1ca' },
   'plis-45e2769173fd5cf565ff': { name: '5 樓自修室', count: 40, url: 'https://www.library.ntpc.gov.tw/branch/libraryBranch/detail/8aa9646575074db0a99c641a5f029ddb?branchId=4165559dd5364dd597f393274d303ea1' },
   'plis-49a9a08d63a7140714e4': { name: '3 樓自修區', count: 48, poweredSeats: '部分座位設有筆電插座。',
@@ -210,18 +210,16 @@ export function taipeiStudyRoom(library: Library, area: Area, listed: boolean): 
     };
   }
   if (((listed || seats) && library.name.startsWith('新北市立圖書館')) || library.id === 'plis-461c4b474bd0eb749aaa') {
-    const conflictingOutlet = library.id === 'plis-2a4837295385011e4ddd';
     const construction = studyConstruction[library.id];
     return {
       ...withSeats, access: 'walk-in',
       ...(construction ? { name: construction.name, closures: [construction.closure] } : {}),
       equipment: { ...withSeats.equipment,
         ...(seats?.poweredSeats || seats?.laptopSeats ? { laptop: true } : {}),
-        ...(conflictingOutlet ? {} : { outlet: Boolean(seats?.poweredSeats) }) },
+        outlet: Boolean(seats?.poweredSeats) },
       entryNote: '現場入座，每人限一席，請勿預佔。館方得於開館前發放號碼牌，請依序領牌入座。'
         + '暫離以 1 小時為限，館方會巡查，首次發現會放置巡查單，第二次巡查得清空座位。'
-        + (conflictingOutlet ? '分館介紹與自修室管理要點的充電資訊不同，請向館方確認。'
-          : seats?.poweredSeats ?? seats?.laptopSeats ?? seats?.note ?? ''),
+        + (seats?.poweredSeats ?? seats?.laptopSeats ?? seats?.note ?? ''),
       sources: [...withSeats.sources, newTaipeiRule, newTaipeiReadingRule,
         ...(construction ? [construction.closure.url, ...(construction.sources ?? [])] : [])],
     };
