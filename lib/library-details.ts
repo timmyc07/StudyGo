@@ -1662,13 +1662,13 @@ const localAdditionalAreas: Record<string, Area | Area[] | undefined> = {
   },
   'plis-e9169e5ae78a7cac791b': {
     name: '3 樓一般閱覽區', kind: 'reading', seats: 49, slots: taipeiStandardSlots, access: 'walk-in',
-    equipment: {}, entryNote: '同樓層另有期刊區 24 席、兒童室 21 席。',
-    sources: [taipeiReadingHours, 'https://tpml.gov.taipei/News_Content.aspx?n=4F66F55F388033A7&s=E00BDD309B7F8D33&sms=CFFFC938B352678A'],
+    equipment: { wifi: true }, entryNote: '同樓層另有期刊區 24 席、兒童室 21 席。',
+    sources: [taipeiWifiSource, taipeiReadingHours, 'https://tpml.gov.taipei/News_Content.aspx?n=4F66F55F388033A7&s=E00BDD309B7F8D33&sms=CFFFC938B352678A'],
   },
   'plis-372455894f315cbbad48': {
     name: '5 樓一般閱覽區', kind: 'reading', seats: 80, slots: taipeiStandardSlots, access: 'walk-in',
-    equipment: {}, entryNote: '4 樓兒童閱覽區另有 39 席。',
-    sources: [taipeiReadingHours, 'https://tpml.gov.taipei/News_Content.aspx?n=4F66F55F388033A7&s=6B2D15D39F90119B&sms=CFFFC938B352678A'],
+    equipment: { wifi: true }, entryNote: '4 樓兒童閱覽區另有 39 席。',
+    sources: [taipeiWifiSource, taipeiReadingHours, 'https://tpml.gov.taipei/News_Content.aspx?n=4F66F55F388033A7&s=6B2D15D39F90119B&sms=CFFFC938B352678A'],
   },
   'plis-52b31760b5c01701738f': {
     name: '3 樓一般閱覽區', kind: 'reading', seats: 94, slots: newTaipeiReadingSlots('21:00'), access: null,
