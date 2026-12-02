@@ -1280,9 +1280,10 @@ const localAdditionalAreas: Record<string, Area | Area[] | undefined> = {
     sources: [newTaipeiReadingRule, 'https://www.library.ntpc.gov.tw/branch/libraryBranch/detail/8aa9646575074db0a99c641a5f029ddb?branchId=0d4af45bd6114740b224eceee40d4daf'],
   }],
   'plis-bb7748d0af74c7cc9180': {
-    name: '4、5 樓閱覽區', kind: 'reading', slots: newTaipeiReadingSlots('21:00'), access: null, equipment: { laptop: true },
+    name: '4、5 樓閱覽區', kind: 'reading', slots: newTaipeiReadingSlots('21:00'), access: 'walk-in', equipment: { laptop: true },
     closures: [{ from: '2026-12-04', until: '2026-12-07', reason: '閱覽區因公安改善工程暫停開放。', url: fuyingConstruction }],
-    sources: [newTaipeiReadingRule, newTaipeiHoursSource, fuyingConstruction],
+    sources: [newTaipeiReadingRule, newTaipeiHoursSource, fuyingConstruction,
+      'https://www.library.ntpc.gov.tw/branch/libraryBranch/detail/8aa9646575074db0a99c641a5f029ddb?branchId=aba549eae1a442e6a92fa8a13bd41110'],
   },
   'plis-6178fec7a54e55fdd3ff': {
     name: '5 樓開架閱覽區', kind: 'reading', slots: newTaipeiReadingSlots('21:00'), access: 'walk-in', equipment: { laptop: true, outlet: true, wifi: true },
@@ -1413,7 +1414,7 @@ const localAdditionalAreas: Record<string, Area | Area[] | undefined> = {
     sources: ['https://www.shlin.gov.tw/cp.aspx?n=40784'],
   },
   'plis-8616f8eb019058a7080c': {
-    name: '2 樓書庫閱覽區', kind: 'reading', seats: 14, slots: newTaipeiReadingSlots('21:00'), access: null, equipment: { laptop: true },
+    name: '2 樓書庫閱覽區', kind: 'reading', seats: 14, slots: newTaipeiReadingSlots('21:00'), access: 'walk-in', equipment: { laptop: true },
     sources: [newTaipeiReadingRule, newTaipeiHoursSource, 'https://www.library.ntpc.gov.tw/branch/libraryBranch/detail/8aa9646575074db0a99c641a5f029ddb?branchId=7ce26c583dfd45f896e4f02548c888f5'],
   },
   'plis-3f6ed064ed62a36e4b9b': {
