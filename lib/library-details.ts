@@ -2661,6 +2661,13 @@ export function withLibraryDetail<T extends Library>(library: T, detail: Library
     { ...localArea, name: '4 樓自修室筆電區', seats: 16,
       equipment: { ...localArea.equipment, laptop: true, outlet: true, wifi: true } },
   ] : [localArea];
+  if (library.id === 'plis-0ea807d14456081b105f') {
+    const sources = [...localArea.sources, 'https://seat.tpml.edu.tw/'];
+    studyAreas[0] = { ...localArea, name: '9 樓圖書自修區', seats: 52, sources };
+    studyAreas.push({ ...localArea, name: '9 樓圖書筆電自修區', seats: 41,
+      equipment: { ...localArea.equipment, laptop: true, outlet: true },
+      sources: [...sources, taipeiReadingRules] });
+  }
   const studyRoom = Boolean(study || local?.studyRoom || listed || taipeiArea || tainanArea || kaohsiungArea || nclReport?.studyRoom);
   const calendar = libraryCalendar(library);
   const serviceUpdate = serviceUpdates[library.id];

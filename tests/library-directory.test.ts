@@ -212,7 +212,7 @@ test('專室時段採館方資料，施工閉館可排除查詢', () => {
   assert.equal(gukeng.studyRoom, false);
   assert.equal(gukeng.areas.length, 3);
   assert(gukeng.areas.every(({ kind, slots, equipment }) => kind === 'reading' && slots?.length === 6 && equipment.outlet === false));
-  assert.equal(scheduled.length, 303);
+  assert.equal(scheduled.length, 304);
   const shanhua = libraries.find(({ id }) => id === 'plis-9cc6fe4291e642996d87')!;
   assert(shanhua.closures.some(({ from, until }) => from === '2026-09-29' && until === '2026-12-31'));
   const newTaipeiMain = libraries.find(({ id }) => id === 'plis-ebb42497618c005f1223')!;
@@ -838,7 +838,9 @@ test('雙北入座規則依館別保留證件與登記要求', () => {
   };
   const daoxiang = get('臺北市立圖書館稻香分館');
   const area = daoxiang.areas[0];
-  assert.equal(area.seats, 93);
+  assert.deepEqual(daoxiang.areas.map(({ seats }) => seats), [52, 41]);
+  assert.equal(daoxiang.areas[1].access, 'card');
+  assert.deepEqual(daoxiang.areas[1].equipment, { wifi: true, laptop: true, outlet: true });
   assert.equal(area.equipment.wifi, true);
   assert.equal(area.equipment.outlet, undefined);
   assert.equal(get('臺北市立圖書館葫蘆堵分館').areas[0].equipment.wifi, undefined);
