@@ -12,6 +12,10 @@ const hsinchuLate: WeeklyRange[] = [['2345', '09:00', '21:00'], ['06', '09:00', 
 
 // 館舍詳情明列的專室時段。各範圍以 0 至 6 代表週日至週六。
 const studyHours: Record<string, StudyHours | undefined> = {
+  'plis-524fbb8d8cdb1804a640': {
+    name: '地下 1 樓自修室', ranges: [['023456', '08:00', '17:00']],
+    url: 'https://w3fs.tainan.gov.tw/Download.ashx?n=TElOSzIucGRm&u=LzAwMS9VcGxvYWQvNTUvcmVsZmlsZS8xMDk4Ny80MjI3NTAwLzM5ZmE4MGU0LTExOGEtNGM1Yi04MDFiLTVmNDhiZDZiODcxNS5wZGY%3D',
+  },
   'plis-e236f05575016f72b791': { name: '3 樓自修區', ranges: newTaipeiEvening, url: newTaipeiHoursUrl },
   'plis-f6701d622c9bbfa1dd39': { name: '2 樓自修區', ranges: newTaipeiEvening, url: newTaipeiHoursUrl },
   'plis-e2ead3dfd0dc3c336fa2': { name: '2 樓自修室', ranges: newTaipeiEvening, url: newTaipeiHoursUrl },

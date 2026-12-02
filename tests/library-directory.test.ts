@@ -217,7 +217,7 @@ test('專室時段採館方資料，施工閉館可排除查詢', () => {
   assert.equal(gukeng.studyRoom, false);
   assert.equal(gukeng.areas.length, 3);
   assert(gukeng.areas.every(({ kind, slots, equipment }) => kind === 'reading' && slots?.length === 6 && equipment.outlet === false));
-  assert.equal(scheduled.length, 337);
+  assert.equal(scheduled.length, 338);
   const anle = libraries.find(({ id }) => id === 'plis-2065ea3c3619a2597356')!.areas[0];
   assert.deepEqual(anle.unconfirmedWeekdays, [6]);
   assert.equal(anle.slots?.find(({ day }) => day === 5)?.end, minutes('21:00'));
@@ -760,7 +760,7 @@ test('臺南溫書窩採專室入場及設備規則，其他館舍的入座方�
   assert.equal(get('臺南市東區裕文圖書館').areas[0].access, 'walk-in');
   const anding = get('臺南市安定區圖書館').areas.find(({ kind }) => kind === 'study')!;
   assert.equal(anding.name, '地下 1 樓自修室');
-  assert.equal(anding.slots, null);
+  assert.deepEqual(anding.slots, [0, 2, 3, 4, 5, 6].map(day => ({ day, start: 480, end: 1020 })));
   const guanmiao = get('臺南市關廟區圖書館').areas.find(({ kind }) => kind === 'study')!;
   assert.match(guanmiao.entryNote!, /2 樓一般閱覽區.*請向館方確認/);
   assert.equal(guanmiao.slots, null);
