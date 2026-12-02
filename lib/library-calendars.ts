@@ -1,4 +1,5 @@
 import { minutes, type Closure, type Library } from './study.ts';
+import chiayiCountyCalendar2026 from './chiayi-county-calendar-2026.json' with { type: 'json' };
 import yilanCalendar2026 from './yilan-calendar-2026.json' with { type: 'json' };
 import newTaipeiCalendar2027 from './new-taipei-calendar-2027.json' with { type: 'json' };
 import { kaohsiungStudyRoom } from './kaohsiung-study-rules.ts';
@@ -355,14 +356,24 @@ export function libraryCalendar(library: Library): Pick<Library, 'calendarYears'
       }),
     };
   }
-  const yilan = (yilanCalendar2026 as Record<string, { department: string; months: number[][] } | undefined>)[library.id];
-  if (yilan) {
-    const url = 'https://library.e-land.gov.tw/wSite/sp?xdUrl=/wSite/ApBlock/Library.jsp&mp=1&orgId=' + yilan.department;
-    const closures = yilan.months.flatMap((days, index) => {
+  const chiayi = Object.hasOwn(chiayiCountyCalendar2026, library.id);
+  const monthlyCalendars: Record<string, { department: string; months: number[][] } | undefined> =
+    chiayi ? chiayiCountyCalendar2026 : yilanCalendar2026;
+  const published = monthlyCalendars[library.id];
+  if (published) {
+    const site = chiayi ? 'https://www.cycab.gov.tw' : 'https://library.e-land.gov.tw';
+    const url = site + '/wSite/sp?xdUrl=/wSite/ApBlock/Library.jsp&mp=1&orgId=' + published.department;
+    const closures = published.months.flatMap((days, index) => {
       const month = index + 1;
       const dates = days.map(day => String(month).padStart(2, '0') + '-' + String(day).padStart(2, '0'));
       return closureDates(2026, url, dates, '縣圖公布的分館行事曆休館日');
     });
+    const election = electionClosureRules[library.id];
+    const electionDay = closures.find(closure => closure.from === '2026-11-28');
+    if (election && electionDay) {
+      electionDay.reason = '依館方選舉日休館規定休館';
+      electionDay.url = election;
+    }
     const cleaning = yilanCleaningRules[library.id];
     if (cleaning) {
       const { weekday, url } = cleaning;
