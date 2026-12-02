@@ -53,6 +53,7 @@ const studyConstruction: Record<string, { name: string; closure: Closure; source
     sources: ['https://www.library.ntpc.gov.tw/singlehtml/Info?cntId=8a5229ac1d3f453a8d50b87469c3fba8'],
   },
 };
+export const taipeiSeatPortal = 'https://seat.tpml.edu.tw/sm/home_web.do';
 const taipeiReservation = new Set([
   'plis-b4f11997a2a0f56cc70b', 'plis-e3287dc94a64c9288833', 'plis-c21ff2a6d5f510b7fccd',
   'plis-7decf0dff68a9e8b198d', 'plis-0ea807d14456081b105f', 'plis-d14f3a24d79c22efd2da',
@@ -106,7 +107,7 @@ const branchSeats: Record<string, { count?: number; name?: string; note?: string
   'plis-5ecb8740b96ead296d21': { count: 60, url: 'https://tpml.gov.taipei/News_Content.aspx?n=4F66F55F388033A7&s=30079DE895A0CE6A' },
   'plis-c5ebd4287161428dd45e': { count: 90, url: 'https://tpml.gov.taipei/News_Content.aspx?n=4F66F55F388033A7&s=F0D10AC6B9A2034F' },
   'plis-8630492d73ce2487cd52': { count: 50, url: 'https://tpml.gov.taipei/News_Content.aspx?n=4F66F55F388033A7&s=9705A783EC7DAA93' },
-  'plis-c21ff2a6d5f510b7fccd': { count: 194, url: 'https://tpml.gov.taipei/News_Content.aspx?n=4F66F55F388033A7&s=DF81EFDE49CD311A' },
+  'plis-c21ff2a6d5f510b7fccd': { count: 194, name: '9 樓自修室', poweredSeats: '左區 102 席，右區 92 席提供筆電電源插座。', url: 'https://tpml.gov.taipei/News_Content.aspx?n=4F66F55F388033A7&s=DF81EFDE49CD311A' },
   'plis-556af005b3614de06ca7': { count: 100, url: 'https://tpml.gov.taipei/News_Content.aspx?n=4F66F55F388033A7&s=C6F658AB460A6821' },
   'plis-4a5392763b505085c4b0': { name: '8 樓自修室', count: 82, url: 'https://tpml.gov.taipei/News_Content.aspx?n=4F66F55F388033A7&s=9D5E05FD2EDBBA72' },
   'plis-0978ad84e2f92b807a42': { count: 24, url: 'https://tpml.gov.taipei/News_Content.aspx?n=4F66F55F388033A7&s=1DAF842352008AB0' },
@@ -181,10 +182,11 @@ export function taipeiStudyRoom(library: Library, area: Area, listed: boolean): 
   if (taipeiReservation.has(library.id)) {
     return {
       ...withSeats, access: 'card', regionalCard: 'taipei',
-      reservation: 'https://seat.tpml.edu.tw/sm/home_web.do#',
-      entryNote: '持臺北市圖個人借閱證。當日席現場登記，次日起 7 日內可線上預約。國定假日及每月第一個星期四休館。',
+      reservation: taipeiSeatPortal,
+      equipment: seats?.poweredSeats ? { ...withSeats.equipment, laptop: true, outlet: true } : withSeats.equipment,
+      entryNote: '持臺北市圖個人借閱證。當日席現場登記，次日起 7 日內可線上預約。國定假日及每月第一個星期四休館。' + (seats?.poweredSeats ?? ''),
       slots: standardSlots,
-      sources: [...withSeats.sources, taipeiRule],
+      sources: [...withSeats.sources, taipeiRule, taipeiSeatPortal],
     };
   }
   const taipeiListed = ['plis-2795b0ebc2c7f0ecfff2', 'plis-edeec13b64c0ca4d0965',

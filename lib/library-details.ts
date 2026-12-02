@@ -4,7 +4,7 @@ import { chiayiCountyReadingRules, kinmenStudyClosures, kinmenStudyHoursUrl, lib
   tainanTuchengUrl, yuanlinLibraryRules } from './library-calendars.ts';
 import { kaohsiungHoursSource, kaohsiungStudyRoom } from './kaohsiung-study-rules.ts';
 import { tainanMainServices, tainanStudyRoom } from './tainan-study-rules.ts';
-import { linkouFifthFloorClosure, newTaipeiReadingRule, taipeiStandardSlots, taipeiStudyRoom, taipeiWifiSource } from './taipei-study-rules.ts';
+import { linkouFifthFloorClosure, newTaipeiReadingRule, taipeiStandardSlots, taipeiStudyRoom, taipeiWifiSource, taipeiSeatPortal } from './taipei-study-rules.ts';
 import nclStudyRooms from './ncl-study-rooms.json' with { type: 'json' };
 
 export type LibraryDetail = { url: string; address: string; hours?: string; facilities?: string[] };
@@ -1108,7 +1108,7 @@ const taimaliReadingSlots = libraryStudyHours('plis-949d8708d5597baaf12e')!.slot
 const taoyuanCultureWifi = 'https://culture.tycg.gov.tw/News_Content.aspx?n=11129&s=1470563';
 const localAdditionalAreas: Record<string, Area | Area[] | undefined> = {
   'plis-c815a0be3c424a669f14': {
-    name: '9 樓筆記型電腦區', kind: 'reading', slots: null, access: null, equipment: { laptop: true, outlet: true },
+    name: '9 樓筆記型電腦區', kind: 'reading', slots: null, access: 'walk-in', entryDocuments: 'unknown', equipment: { laptop: true, outlet: true },
     sources: ['https://tpml.gov.taipei/News_Content.aspx?n=4F66F55F388033A7&s=4EEDC7CB3FB6C19E', taipeiReadingRules],
   },
   'plis-65e63bfdbf5ce145d999': {
@@ -1194,7 +1194,7 @@ const localAdditionalAreas: Record<string, Area | Area[] | undefined> = {
     sources: [shixianBranch, chiayiSeatManual, shixianSeatPortal],
   },
   'plis-89ca1a138e029a9ff0be': {
-    name: '3 樓筆記型電腦區', kind: 'reading', slots: null, access: null,
+    name: '3 樓筆記型電腦區', kind: 'reading', slots: null, access: 'walk-in', entryDocuments: 'unknown',
     equipment: { laptop: true, outlet: true, wifi: true },
     sources: ['https://tpml.gov.taipei/News_Content.aspx?n=4F66F55F388033A7&s=868FFBF7DB389D6E',
       'https://tpml.gov.taipei/cp.aspx?n=107BEFF4F9BA20D4&s=25CDEF581F472F13'],
@@ -1307,7 +1307,7 @@ const localAdditionalAreas: Record<string, Area | Area[] | undefined> = {
     sources: [taipeiReadingRules, taipeiReadingHours, 'https://tpml.gov.taipei/News_Content.aspx?n=4F66F55F388033A7&s=84CAF73F014CA323&sms=CFFFC938B352678A'],
   },
   'plis-9f8e62981180e7c9a7d3': {
-    name: '2 樓筆記型電腦區', kind: 'reading', seats: 24, slots: null, access: null,
+    name: '2 樓筆記型電腦區', kind: 'reading', seats: 24, slots: null, access: 'walk-in', entryDocuments: 'unknown',
     equipment: { laptop: true, outlet: true, wifi: true },
     entryNote: '區內插座供閱讀、學習及資料查詢使用，每個插座限接一台設備，禁止使用延長線或多插頭。',
     sources: [taipeiWifiSource, 'https://tpml.gov.taipei/News_Content.aspx?n=4F66F55F388033A7&s=6CE4E65B3438B4F7&sms=CFFFC938B352678A',
@@ -1411,7 +1411,7 @@ const localAdditionalAreas: Record<string, Area | Area[] | undefined> = {
   'plis-7371f9f4c01f228d896e': [
     { name: '一般閱覽區', kind: 'reading', seats: 88, slots: taipeiStandardSlots, access: 'walk-in', equipment: { laptop: true }, sources: [taipeiReadingRules, taipeiReadingHours, lanzhouLibrary] },
     { name: '兒童閱覽區', kind: 'reading', seats: 24, slots: taipeiStandardSlots, access: 'walk-in', equipment: { laptop: true }, entryNote: '6 歲以下兒童須由家長陪同。', sources: [taipeiReadingRules, taipeiReadingHours, lanzhouLibrary] },
-    { name: '筆記型電腦區', kind: 'reading', seats: 7, slots: null, access: null,
+    { name: '筆記型電腦區', kind: 'reading', seats: 7, slots: null, access: 'walk-in', entryDocuments: 'unknown',
       equipment: { laptop: true, outlet: true }, sources: [lanzhouLibrary,
         'https://tpml.gov.taipei/News_toggle.aspx?n=B64082F5678B94B1&sms=D0034AF4F8239B65'] },
   ],
@@ -1435,7 +1435,7 @@ const localAdditionalAreas: Record<string, Area | Area[] | undefined> = {
       'https://tpml.gov.taipei/News_toggle.aspx?n=B64082F5678B94B1&sms=D0034AF4F8239B65'],
   },
   'plis-c1eecc7328938e1f8113': {
-    name: '3 樓筆記型電腦區', kind: 'reading', seats: 14, slots: null, access: null,
+    name: '3 樓筆記型電腦區', kind: 'reading', seats: 14, slots: null, access: 'walk-in', entryDocuments: 'unknown',
     equipment: { laptop: true, outlet: true, wifi: true },
     sources: [taipeiWifiSource, 'https://tpml.gov.taipei/News_Content.aspx?n=4F66F55F388033A7&s=C74FF235C1C51515',
       'https://tpml.gov.taipei/News_toggle.aspx?n=B64082F5678B94B1&sms=D0034AF4F8239B65'],
@@ -1446,25 +1446,25 @@ const localAdditionalAreas: Record<string, Area | Area[] | undefined> = {
     sources: [newTaipeiHoursSource, 'https://www.library.ntpc.gov.tw/branch/libraryBranch/detail/8aa9646575074db0a99c641a5f029ddb?branchId=7e7d8fa65cfe45a2bef8f2d135f9e432'],
   },
   'plis-556af005b3614de06ca7': {
-    name: '6 樓筆記型電腦區', kind: 'reading', seats: 7, slots: null, access: null,
+    name: '6 樓筆記型電腦區', kind: 'reading', seats: 7, slots: null, access: 'walk-in', entryDocuments: 'unknown',
     equipment: { laptop: true, outlet: true },
     entryNote: '插座供筆記型電腦及平板電腦使用。',
     sources: ['https://tpml.gov.taipei/News_Content.aspx?n=4F66F55F388033A7&s=C6F658AB460A6821'],
   },
   'plis-d4a372e3044256cc569b': {
-    name: '4 樓筆記型電腦區', kind: 'reading', seats: 4, slots: null, access: null,
+    name: '4 樓筆記型電腦區', kind: 'reading', seats: 4, slots: null, access: 'walk-in', entryDocuments: 'unknown',
     equipment: { laptop: true, outlet: true },
     sources: ['https://tpml.gov.taipei/News_Content.aspx?n=4F66F55F388033A7&s=11E1368E3BDE143B',
       'https://tpml.gov.taipei/News_toggle.aspx?n=B64082F5678B94B1&sms=D0034AF4F8239B65'],
   },
   'plis-235cf5117c19f3df0087': {
-    name: '2 樓筆記型電腦區', kind: 'reading', seats: 5, slots: null, access: null,
+    name: '2 樓筆記型電腦區', kind: 'reading', seats: 5, slots: null, access: 'walk-in', entryDocuments: 'unknown',
     equipment: { laptop: true, outlet: true },
     sources: ['https://tpml.gov.taipei/News_Content.aspx?n=4F66F55F388033A7&s=5885A582B271E3C7',
       'https://tpml.gov.taipei/News_toggle.aspx?n=B64082F5678B94B1&sms=D0034AF4F8239B65'],
   },
   'plis-8b76b5bd5da364ef7614': {
-    name: '4 樓筆記型電腦區', kind: 'reading', seats: 32, slots: null, access: null,
+    name: '4 樓筆記型電腦區', kind: 'reading', seats: 32, slots: null, access: 'walk-in', entryDocuments: 'unknown',
     equipment: { laptop: true, outlet: true, wifi: true },
     sources: ['https://tpml.gov.taipei/News_Content.aspx?n=4F66F55F388033A7&s=1E9530A402DE3FE4',
       'https://tpml.gov.taipei/News_toggle.aspx?n=B64082F5678B94B1&sms=D0034AF4F8239B65'],
@@ -1522,7 +1522,7 @@ const localAdditionalAreas: Record<string, Area | Area[] | undefined> = {
   'plis-4a5392763b505085c4b0': [
     { name: '8 樓閱覽區', kind: 'reading', seats: 16, slots: taipeiStandardSlots, access: 'walk-in',
       equipment: { laptop: true }, sources: [taipeiReadingRules, taipeiReadingHours, zhongshanLibrary] },
-    { name: '8 樓筆記型電腦區', kind: 'reading', seats: 6, slots: null, access: null,
+    { name: '8 樓筆記型電腦區', kind: 'reading', seats: 6, slots: null, access: 'walk-in', entryDocuments: 'unknown',
       equipment: { laptop: true, outlet: true }, sources: [zhongshanLibrary,
         'https://tpml.gov.taipei/News_toggle.aspx?n=B64082F5678B94B1&sms=D0034AF4F8239B65'] },
     { name: '8 樓報紙閱覽區、期刊區', kind: 'reading', seats: 40, slots: taipeiStandardSlots, access: 'walk-in',
@@ -2739,8 +2739,10 @@ export function withLibraryDetail<T extends Library>(library: T, detail: Library
     .map((area): Area => {
       if (library.name.startsWith('臺北市立圖書館') && area.name.endsWith('筆記型電腦區') && !area.slots) {
         return { ...area, slots: taipeiStandardSlots,
-          entryNote: area.entryNote ?? '請依現場公告入座。人工管理區可自行入座；採座位系統的區域須持個人借閱證登記，並在 15 分鐘內報到。館員查位時可要求出示借閱證。',
-          sources: [...area.sources, taipeiLaptopRule] };
+          entryNote: area.access === 'walk-in'
+            ? (area.entryNote ?? '') + '現場自由入座，離座逾一小時可釋出座位。館員查位時可要求出示借閱證。'
+            : area.entryNote,
+          sources: [...area.sources, taipeiLaptopRule, taipeiSeatPortal] };
       }
       if (!/^高雄市立圖書館.*分館$/.test(library.name) || area.kind !== 'reading' || area.access !== null
           || !/閱覽|閱讀/.test(area.name) || area.entryNote || area.reservation) return area;
