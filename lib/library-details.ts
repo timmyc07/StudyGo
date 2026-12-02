@@ -1085,6 +1085,11 @@ const shanhuaReadingSlots = Array.from({ length: 7 }, (_, day) => {
 const taimaliRules = 'https://www.taimali.gov.tw/home/index.php/2020-04-16-07-15-03/category/31-2020-06-15-03-43-34.html?download=18%3A2020-06-15-03-50-18';
 const taimaliReadingSlots = libraryStudyHours('plis-949d8708d5597baaf12e')!.slots;
 const localAdditionalAreas: Record<string, Area | Area[] | undefined> = {
+  'plis-c67d288ae7bc24b7b25c': {
+    name: '1 樓閱覽室', kind: 'reading', access: 'walk-in', equipment: {},
+    slots: [0, 1, 2, 3, 4, 5, 6].map((day) => ({ day, start: minutes('08:30'), end: minutes('17:00') })),
+    sources: ['https://www.library.ntpc.gov.tw/branch/libraryBranch/detail/8aa9646575074db0a99c641a5f029ddb?branchId=e0e31da1018c4ec581b9a6b9d56eaeaf'],
+  },
   'plis-e1f47e046250c8795b4f': {
     name: '5 樓閱覽區', kind: 'reading', slots: null, access: 'walk-in', equipment: { laptop: true, outlet: true },
     closures: [linkouFifthFloorClosure],
