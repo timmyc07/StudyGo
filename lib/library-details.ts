@@ -4,7 +4,7 @@ import { chiayiCountyReadingRules, kinmenStudyClosures, kinmenStudyHoursUrl, lib
   tainanTuchengUrl, yuanlinLibraryRules } from './library-calendars.ts';
 import { kaohsiungHoursSource, kaohsiungStudyRoom } from './kaohsiung-study-rules.ts';
 import { tainanStudyRoom } from './tainan-study-rules.ts';
-import { taipeiStudyRoom } from './taipei-study-rules.ts';
+import { taipeiStandardSlots, taipeiStudyRoom } from './taipei-study-rules.ts';
 import nclStudyRooms from './ncl-study-rooms.json' with { type: 'json' };
 
 export type LibraryDetail = { url: string; address: string; hours?: string; facilities?: string[] };
@@ -1043,7 +1043,14 @@ const jinshanLibrary = 'https://www.library.ntpc.gov.tw/branch/libraryBranch/det
 const yuliLibrary = 'https://www.hlyl.gov.tw/cl.aspx?n=20261';
 const yuliReadingRules = 'https://www.hlyl.gov.tw/cl.aspx?n=21246';
 const fuyingConstruction = 'https://www.library.ntpc.gov.tw/singlehtml/Info?cntId=1da385d409b34035a99acb2ca0a6237a';
+const taipeiLaptopRule = 'https://www-ws.gov.taipei/001/Upload/430/relfile/37517/7096240/67641781-eb0d-42fc-a498-80f398a77130.pdf';
 const localAdditionalAreas: Record<string, Area | Area[] | undefined> = {
+  'plis-89ca1a138e029a9ff0be': {
+    name: '3 樓筆記型電腦區', kind: 'reading', slots: null, access: null,
+    equipment: { laptop: true, outlet: true, wifi: true },
+    sources: ['https://tpml.gov.taipei/News_Content.aspx?n=4F66F55F388033A7&s=868FFBF7DB389D6E',
+      'https://tpml.gov.taipei/cp.aspx?n=107BEFF4F9BA20D4&s=25CDEF581F472F13'],
+  },
   'plis-a40a9a0b96d74b54147e': {
     name: '3 樓筆電區', kind: 'reading', slots: null, access: null, equipment: { laptop: true },
     sources: ['https://www.library.ntpc.gov.tw/branch/libraryBranch/detail/8aa9646575074db0a99c641a5f029ddb?branchId=3b882237569f42d3a610b8ccca388ae1'],
@@ -2413,6 +2420,9 @@ export function withLibraryDetail<T extends Library>(library: T, detail: Library
   const additionalAreas = [additionalArea, library.id === 'plis-a094b0d4aa7d7722fd03' ? nationalTaiwanLaptopSeats : undefined].flat()
     .filter((area): area is Area => Boolean(area && !library.areas.some(({ name }) => name === area.name)))
     .map((area): Area => {
+      if (library.name.startsWith('臺北市立圖書館') && area.name.endsWith('筆記型電腦區') && !area.slots) {
+        return { ...area, slots: taipeiStandardSlots, sources: [...area.sources, taipeiLaptopRule] };
+      }
       if (!/^高雄市立圖書館.*分館$/.test(library.name) || area.kind !== 'reading' || area.access !== null
           || !/閱覽|閱讀/.test(area.name) || area.entryNote || area.reservation) return area;
       return { ...area, access: 'walk-in',

@@ -85,7 +85,7 @@ const branchSeats: Record<string, { count?: number; name?: string; note?: string
   'plis-aa077d31f651076b59ef': { count: 80, url: 'https://www.library.ntpc.gov.tw/branch/libraryBranch/detail/8aa9646575074db0a99c641a5f029ddb?branchId=04181df4e197467da4590313553f6188' },
   'plis-e3287dc94a64c9288833': { count: 82, url: 'https://tpml.gov.taipei/News_Content.aspx?n=4F66F55F388033A7&s=E9D3E1E398ACCE44' },
   'plis-79c8541a02a760d57156': { count: 24, url: 'https://tpml.gov.taipei/News_Content.aspx?n=4F66F55F388033A7&s=9B5CA23B4B7D3E6E' },
-  'plis-89ca1a138e029a9ff0be': { count: 96, url: 'https://tpml.gov.taipei/News_Content.aspx?n=4F66F55F388033A7&s=868FFBF7DB389D6E' },
+  'plis-89ca1a138e029a9ff0be': { count: 96, name: '3 樓自修室', url: 'https://tpml.gov.taipei/News_Content.aspx?n=4F66F55F388033A7&s=868FFBF7DB389D6E' },
   'plis-686aaa6ffb77e85fd5ad': { count: 72, url: 'https://tpml.gov.taipei/News_Content.aspx?n=4F66F55F388033A7&s=26CFD64C53EF0B8A' },
   'plis-4235a1e69db7bb767466': { count: 93, url: 'https://tpml.gov.taipei/News_Content.aspx?n=4F66F55F388033A7&s=10C7F7FA14863BD4' },
   'plis-f5eea69421838b246a98': { count: 49, url: 'https://tpml.gov.taipei/News_Content.aspx?n=4F66F55F388033A7&s=139B11B3FE27F959' },
@@ -156,6 +156,10 @@ const branchSeats: Record<string, { count?: number; name?: string; note?: string
   'plis-52b31760b5c01701738f': { wifi: true, url: 'https://www.library.ntpc.gov.tw/branch/libraryBranch/detail/8aa9646575074db0a99c641a5f029ddb?branchId=87666d0966844572bc4bf24c9f706ed4' },
 };
 
+export const taipeiStandardSlots = Array.from({ length: 7 }, (_, day) => ({
+  day, start: minutes(day <= 1 ? '09:00' : '08:30'), end: minutes(day <= 1 ? '17:00' : '21:00'),
+}));
+
 export function taipeiStudyRoom(library: Library, area: Area, listed: boolean): Area | undefined {
   const seats = branchSeats[library.id];
   const hotspot = taipeiStudyWifi.has(library.id);
@@ -166,9 +170,7 @@ export function taipeiStudyRoom(library: Library, area: Area, listed: boolean): 
     equipment: hotspot || seats?.wifi ? { ...area.equipment, wifi: true } : area.equipment,
     sources: [...area.sources, ...(seats ? [seats.url] : []), ...(hotspot ? [taipeiWifiSource] : [])],
   };
-  const standardSlots = area.slots ?? Array.from({ length: 7 }, (_, day) => ({
-    day, start: minutes(day <= 1 ? '09:00' : '08:30'), end: minutes(day <= 1 ? '17:00' : '21:00'),
-  }));
+  const standardSlots = area.slots ?? taipeiStandardSlots;
   if (taipeiReservation.has(library.id)) {
     return {
       ...withSeats, access: 'card', regionalCard: 'taipei',
