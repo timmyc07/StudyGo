@@ -204,7 +204,7 @@ test('專室時段採館方資料，施工閉館可排除查詢', () => {
   const neili = libraries.find(({ id }) => id === 'plis-34e3306f3ab833c97a42')!;
   assert.equal(neili.areas.find(({ kind }) => kind === 'reading')?.equipment.laptop, true);
   assert.equal(neili.areas.find(({ kind }) => kind === 'study')?.equipment.laptop, undefined);
-  assert.equal(scheduled.length, 284);
+  assert.equal(scheduled.length, 287);
   const shanhua = libraries.find(({ id }) => id === 'plis-9cc6fe4291e642996d87')!;
   assert(shanhua.closures.some(({ from, until }) => from === '2026-09-29' && until === '2026-12-31'));
   const newTaipeiMain = libraries.find(({ id }) => id === 'plis-ebb42497618c005f1223')!;
@@ -309,6 +309,8 @@ test('專室時段採館方資料，施工閉館可排除查詢', () => {
     assert.match(evaluate(branch, branch.areas[0], morning).closure!.reason, /上午/);
     assert.equal(evaluate(branch, undefined, morning).closure, undefined);
     assert.equal(evaluate(branch, branch.areas[0], { ...morning, start: minutes('14:00') }).closure, undefined);
+    assert.equal(branch.areas[0].slots?.find(({ day }) => day === 1)?.end, minutes('17:00'));
+    assert.equal(branch.areas[0].slots?.find(({ day }) => day === 3)?.end, minutes('21:00'));
   }
   assert.equal(zhonglu.areas[0].seats, 85);
   assert.equal(zhonglu.areas[0].equipment.wifi, true);

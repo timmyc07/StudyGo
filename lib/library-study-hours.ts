@@ -214,10 +214,10 @@ const studyHours: Record<string, StudyHours | undefined> = {
     name: '2 樓自修室', ranges: [], url: 'https://www.guanshan.gov.tw/about/about4',
   },
   'plis-f9aa2d362caa1f76eec4': {
-    name: '3 樓自修室', ranges: [], url: 'https://www.typl.gov.tw/zh-tw/About/Introduce/033',
+    name: '3 樓自修室', ranges: standardTaoyuan, url: 'https://www.typl.gov.tw/zh-tw/About/Introduce/033',
   },
   'plis-68b3417f5a99cefe007d': {
-    name: '1 樓自修室', ranges: [], url: 'https://www.typl.gov.tw/zh-tw/About/Introduce/049',
+    name: '1 樓自修室', ranges: standardTaoyuan, url: 'https://www.typl.gov.tw/zh-tw/About/Introduce/049',
   },
   'plis-942c78ab15d304c768e8': {
     name: '2 樓自修室', ranges: [],
@@ -236,7 +236,7 @@ const studyHours: Record<string, StudyHours | undefined> = {
     url: 'https://www.tnpl.tn.edu.tw/Page/EachPavilionIndex.aspx?id=u5652998376458763182',
   },
   'plis-094ed6f57775956545a2': {
-    name: '3 樓自修室', ranges: [], url: 'https://www.typl.gov.tw/zh-tw/About/Introduce/046',
+    name: '3 樓自修室', ranges: standardTaoyuan, url: 'https://www.typl.gov.tw/zh-tw/About/Introduce/046',
   },
   'plis-7d5f6b4a8aae37204a84': {
     name: '自修室', ranges: [], url: 'https://libstat.ncl.edu.tw/libraryDataDetail/L3457000',
