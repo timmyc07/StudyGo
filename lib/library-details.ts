@@ -2855,6 +2855,11 @@ function localStudyRoom(id: string, area: Area): Area {
       equipment: id === 'plis-62af35b79d7d88c393d7' ? area.equipment : { ...area.equipment, laptop: true },
       sources: [...area.sources, 'https://www.typl.gov.tw/zh-tw/Reader/RegulationContent/20', taoyuanSeatPortal] };
   }
+  if (id === 'plis-942c78ab15d304c768e8') {
+    return { ...area, equipment: { ...area.equipment, laptop: true, outlet: false },
+      entryNote: '筆電請自備電池並保持安靜。自修室禁止交談及飲食；離座超過一小時，館方可釋出座位。',
+      sources: [...area.sources, 'https://ws.yunlin.gov.tw/Download.ashx?icon=.pdf&n=6Zuy5p6X57ij6Ie66KW%2F6YSJ56uL5ZyW5pu46aSo6Zax6Ka96KaP5a6aLnBkZg%3D%3D&u=LzAwMS9VcGxvYWQvNTAxL3VwbG9hZHMvbmV3c2ZpbGUvMzM4MF9nYVlWSTJfZi5wZGY%3D'] };
+  }
   if (id === 'plis-3fb94b86e4de966ba65a') {
     return { ...area, access: 'walk-in', equipment: { ...area.equipment, outlet: true },
       entryNote: '一人限用一席，暫時離席須在 60 分鐘內返回。自修室插座可供充電。',

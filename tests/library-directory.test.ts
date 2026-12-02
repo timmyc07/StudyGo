@@ -287,6 +287,8 @@ test('專室時段採館方資料，施工閉館可排除查詢', () => {
     assert.equal(branch.studyRoom, true);
     assert.equal(branch.areas[0].slots, null);
   }
+  const taixiStudy = libraries.find(({ id }) => id === 'plis-942c78ab15d304c768e8')!.areas[0];
+  assert.deepEqual(taixiStudy.equipment, { laptop: true, outlet: false });
   const baoshan = libraries.find(({ id }) => id === 'plis-d31d9ccdab3c7bcf9ff3')!;
   assert.equal(baoshan.address, '新竹縣寶山鄉雙園路二段283號');
   assert.deepEqual(baoshan.coordinates, { latitude: 24.7665, longitude: 120.993 });
