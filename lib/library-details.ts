@@ -2606,6 +2606,13 @@ const newTaipeiStudySeats: Record<string, { branchId: string; seats: number; nam
 };
 
 function localStudyRoom(id: string, area: Area): Area {
+  if (id === 'plis-0e2e6054759e486c6edf') {
+    return { ...area, name: '自修區', access: 'walk-in', equipment: { ...area.equipment, laptop: true },
+      slots: [0, 2, 3, 4, 5, 6].map((day) => ({ day, start: minutes('09:00'), end: minutes('17:00') })),
+      entryNote: '六歲以下兒童須由成年人陪同。團體使用須事先申請。使用筆電或平板時，請保持安靜。',
+      sources: [...area.sources, 'https://www.sinchen.gov.tw/News_Content.aspx?n=18573&s=73461',
+        'https://www.sinchen.gov.tw/cl.aspx?n=16602'] };
+  }
   if (id === 'plis-34ea4e3647b8191ffef9') {
     return { ...area, name: '2 樓普通閱覽室', seats: 87, access: 'card', reservation: shixianSeatPortal,
       entryNote: '可現場登記或線上預約，持本人借閱證感應入座。',
