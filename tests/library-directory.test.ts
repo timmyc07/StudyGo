@@ -303,6 +303,13 @@ test('專室時段採館方資料，施工閉館可排除查詢', () => {
   assert.equal(houbi.studyRoom, true);
   assert.equal(houbi.areas[0].name, '自修區');
   const zhonglu = libraries.find(({ id }) => id === 'plis-094ed6f57775956545a2')!;
+  const dalin = libraries.find(({ id }) => id === 'plis-68b3417f5a99cefe007d')!;
+  for (const [branch, date] of [[zhonglu, '2026-12-07'], [dalin, '2026-12-09']] as const) {
+    const morning = { kind: 'study' as const, date, start: minutes('09:00'), duration: 60, required: [] };
+    assert.match(evaluate(branch, branch.areas[0], morning).closure!.reason, /上午/);
+    assert.equal(evaluate(branch, undefined, morning).closure, undefined);
+    assert.equal(evaluate(branch, branch.areas[0], { ...morning, start: minutes('14:00') }).closure, undefined);
+  }
   assert.equal(zhonglu.areas[0].seats, 85);
   assert.equal(zhonglu.areas[0].equipment.wifi, true);
   assert.equal(zhonglu.areas[0].equipment.laptop, true);

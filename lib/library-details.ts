@@ -2855,6 +2855,14 @@ function localStudyRoom(id: string, area: Area): Area {
       entryNote: '一人限用一席，暫時離席須在 60 分鐘內返回。自修室插座可供充電。',
       sources: [...area.sources, 'https://lib.ylccb.gov.tw/wSite/ct?ctNode=5240&mp=1&xItem=11513'] };
   }
+  if (id === 'plis-094ed6f57775956545a2' || id === 'plis-68b3417f5a99cefe007d') {
+    const date = id === 'plis-094ed6f57775956545a2' ? '2026-12-07' : '2026-12-09';
+    const url = 'https://www.typl.gov.tw/zh-tw/News/Content/3382';
+    area = { ...area, closures: [...(area.closures ?? []), {
+      from: date, until: date, time: { start: 0, end: minutes('12:00') },
+      reason: '自修室因工程於上午暫停開放，確切恢復時間請洽分館。', url,
+    }], sources: [...area.sources, url] };
+  }
   if (id === 'plis-094ed6f57775956545a2') return { ...area, seats: 85, equipment: { ...area.equipment, wifi: true } };
   if (id === 'plis-016c903b9ad9d1b886d6') {
     return { ...area, name: '地下 1 樓自修室', access: 'walk-in', equipment: { outlet: false, laptop: false },
