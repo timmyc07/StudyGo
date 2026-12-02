@@ -456,6 +456,10 @@ const studyHours: Record<string, StudyHours | undefined> = {
     name: '地下室自修室', ranges: [],
     url: 'https://www.cultural.pthg.gov.tw/library/cp.aspx?n=CDFE6D1C65C796B9&s=A801D599DAF65CA6',
   },
+  'plis-e641450483afbb290910': {
+    name: '2 樓自修閱覽室', ranges: [],
+    url: 'https://www.cultural.pthg.gov.tw/library/cp.aspx?n=CDFE6D1C65C796B9&s=0B1331E5BD08A09E',
+  },
   'plis-1134a5363ae37dec5d31': {
     name: '2 樓自修室', ranges: [],
     url: 'https://www.cultural.pthg.gov.tw/library/cp.aspx?n=CDFE6D1C65C796B9&s=C07B5AD700A95E69',

@@ -2994,8 +2994,12 @@ function localStudyRoom(id: string, area: Area): Area {
       sources: [...area.sources, 'https://www.globgov.com/TW/Pingting/1642868475973140/潮州鎮立圖書館'] };
   }
   if (id === 'plis-b8bd9cf1d6684cef5d51') {
-    return { ...area, entryNote: '縣府館舍頁標示地下室自修室暫不開放，恢復日期請洽館方。',
+    return { ...area, entryNote: '地下室自修區與討論區合計 98 席，備有檯燈。縣府館舍頁標示自修室暫不開放，恢復日期請洽館方。',
       closures: [{ from: '2026-12-02', reason: '縣府館舍頁標示自修室暫不開放。', url: area.sources[0] }] };
+  }
+  if (id === 'plis-01c9a1adc4574a281c5b') {
+    return { ...area, seats: 30,
+      sources: [...area.sources, 'https://www.cultural.pthg.gov.tw/library/cp.aspx?n=CDFE6D1C65C796B9&s=71D10CFA3E40E42C'] };
   }
   if (id === 'plis-9d70717f141dbff4f2b6') return { ...area, seats: 38 };
   const newTaipei = newTaipeiStudySeats[id];
