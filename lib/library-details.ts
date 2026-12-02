@@ -1085,7 +1085,12 @@ const shanhuaReadingSlots = Array.from({ length: 7 }, (_, day) => {
 });
 const taimaliRules = 'https://www.taimali.gov.tw/home/index.php/2020-04-16-07-15-03/category/31-2020-06-15-03-43-34.html?download=18%3A2020-06-15-03-50-18';
 const taimaliReadingSlots = libraryStudyHours('plis-949d8708d5597baaf12e')!.slots;
+const taoyuanCultureWifi = 'https://culture.tycg.gov.tw/News_Content.aspx?n=11129&s=1470563';
 const localAdditionalAreas: Record<string, Area | Area[] | undefined> = {
+  'plis-112e55434de56841e873': {
+    name: '4 樓閱覽室', kind: 'reading', access: null, slots: taoyuanReadingSlots('21:00'), equipment: { wifi: true },
+    sources: ['https://www.typl.gov.tw/zh-tw/About/Introduce/051', taoyuanCultureWifi],
+  },
   'plis-c67d288ae7bc24b7b25c': {
     name: '1 樓閱覽室', kind: 'reading', access: 'walk-in', equipment: {},
     slots: [0, 1, 2, 3, 4, 5, 6].map((day) => ({ day, start: minutes('08:30'), end: minutes('17:00') })),
@@ -2607,7 +2612,7 @@ const localStudyWifi: Record<string, string | undefined> = {
   'plis-62eb0222ac5626717a13': iTaiwanHotspots,
   'plis-eec71326733024bf68f9': iTaiwanHotspots,
   'plis-5929930cfc61bd687f1f': iTaiwanHotspots,
-  'plis-112e55434de56841e873': 'https://culture.tycg.gov.tw/News_Content.aspx?n=11129&s=1470563',
+  'plis-112e55434de56841e873': taoyuanCultureWifi,
   'plis-539f7d3d76b9f2ee658a': iTaiwanHotspots,
   'plis-e94c48945a092b5818d8': 'https://isp.ncl.edu.tw/files/file_pool/1/0N145527299641613348/（六）圖書館工作手冊(12.18修).pdf',
 };

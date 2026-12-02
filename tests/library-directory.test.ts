@@ -197,7 +197,11 @@ test('專室時段採館方資料，施工閉館可排除查詢', () => {
   assert.equal(gongliao.areas.find(({ kind }) => kind === 'study')?.access, 'walk-in');
   const leshan = libraries.find(({ id }) => id === 'plis-c67d288ae7bc24b7b25c')!;
   assert.equal(leshan.areas.find(({ kind }) => kind === 'reading')?.slots?.length, 7);
-  assert.equal(scheduled.length, 280);
+  const cultureReading = libraries.find(({ id }) => id === 'plis-112e55434de56841e873')!
+    .areas.find(({ kind }) => kind === 'reading')!;
+  assert.equal(cultureReading.equipment.wifi, true);
+  assert.equal(cultureReading.slots?.find(({ day }) => day === 2)?.end, minutes('21:00'));
+  assert.equal(scheduled.length, 281);
   const shanhua = libraries.find(({ id }) => id === 'plis-9cc6fe4291e642996d87')!;
   assert(shanhua.closures.some(({ from, until }) => from === '2026-09-29' && until === '2026-12-31'));
   const newTaipeiMain = libraries.find(({ id }) => id === 'plis-ebb42497618c005f1223')!;
