@@ -1028,6 +1028,11 @@ const nationalTaiwanLaptopSeats: Area = {
   entryNote: '館方公布一樓 21 席、二樓 44 席、三樓 10 席、五樓 16 席、六樓 10 席。各區依樓層開放時間使用。',
   sources: ['https://www.ntl.edu.tw/wSite/ct?ctNode=3193&mp=1&xItem=49384', nationalTaiwanWifi],
 };
+function taoyuanReadingSlots(tuesdayToSaturdayEnd: string) {
+  return Array.from({ length: 7 }, (_, day) => ({
+    day, start: minutes('08:30'), end: minutes(day <= 1 ? '17:00' : tuesdayToSaturdayEnd),
+  }));
+}
 const hongmeiLibrary = 'https://www.typl.gov.tw/zh-tw/About/Introduce/018';
 const zhongshanLibrary = 'https://tpml.gov.taipei/News_Content.aspx?n=4F66F55F388033A7&s=9D5E05FD2EDBBA72';
 const dagangLibrary = 'https://www.typl.gov.tw/zh-tw/About/Introduce/030';
@@ -1330,7 +1335,7 @@ const localAdditionalAreas: Record<string, Area | Area[] | undefined> = {
     sources: ['https://www.chcg.gov.tw/TSO/Puxin/07other/main.aspx?main_id=12367'],
   },
   'plis-b4d4a98c101cbfdc3b6d': {
-    name: '期刊閱報區', kind: 'reading', seats: 7, slots: null, access: null, equipment: {},
+    name: '期刊閱報區', kind: 'reading', seats: 7, slots: taoyuanReadingSlots('21:00'), access: null, equipment: {},
     sources: [fugangLibrary],
   },
   'plis-f1eea7fcf8a4cde646ee': {
@@ -1350,9 +1355,9 @@ const localAdditionalAreas: Record<string, Area | Area[] | undefined> = {
     sources: [kaohsiungHoursSource, 'https://www.ksml.edu.tw/lib/content/index.aspx?Parser=1,51,521,515'],
   },
   'plis-9df366887a25b0673ee7': [
-    { name: '閱覽區', kind: 'reading', seats: 59, slots: null, access: null, equipment: {}, sources: [kangzhuangLibrary] },
-    { name: '期刊閱報區', kind: 'reading', seats: 10, slots: null, access: null, equipment: {}, sources: [kangzhuangLibrary] },
-    { name: '筆電區', kind: 'reading', seats: 5, slots: null, access: null, equipment: { laptop: true }, sources: [kangzhuangLibrary] },
+    { name: '閱覽區', kind: 'reading', seats: 59, slots: taoyuanReadingSlots('17:00'), access: null, equipment: {}, sources: [kangzhuangLibrary] },
+    { name: '期刊閱報區', kind: 'reading', seats: 10, slots: taoyuanReadingSlots('17:00'), access: null, equipment: {}, sources: [kangzhuangLibrary] },
+    { name: '筆電區', kind: 'reading', seats: 5, slots: taoyuanReadingSlots('17:00'), access: null, equipment: { laptop: true }, sources: [kangzhuangLibrary] },
   ],
   'plis-2743e51569604910aa7d': {
     name: '閱覽座位', kind: 'reading', seats: 51, slots: kaohsiungReadingSlots([2, 3, 4, 5]), access: null, equipment: {},
@@ -1367,8 +1372,8 @@ const localAdditionalAreas: Record<string, Area | Area[] | undefined> = {
     sources: [kaohsiungHoursSource, mituoSeatDirectory],
   },
   'plis-99799da6e29815c7da11': [
-    { name: '1 樓一般閱覽區', kind: 'reading', seats: 12, slots: null, access: null, equipment: {}, sources: [dagangLibrary] },
-    { name: '2 樓閱報區', kind: 'reading', seats: 8, slots: null, access: null, equipment: {}, sources: [dagangLibrary] },
+    { name: '1 樓一般閱覽區', kind: 'reading', seats: 12, slots: taoyuanReadingSlots('21:00'), access: null, equipment: {}, sources: [dagangLibrary] },
+    { name: '2 樓閱報區', kind: 'reading', seats: 8, slots: taoyuanReadingSlots('21:00'), access: null, equipment: {}, sources: [dagangLibrary] },
   ],
   'plis-4a5392763b505085c4b0': [
     { name: '8 樓閱覽區', kind: 'reading', seats: 16, slots: taipeiStandardSlots, access: 'walk-in',
@@ -1405,9 +1410,9 @@ const localAdditionalAreas: Record<string, Area | Area[] | undefined> = {
     sources: [kaohsiungHoursSource, 'https://www.ksml.edu.tw/lib/content/index.aspx?Parser=1,71,741,735'],
   },
   'plis-b208b8b3efcd2c80cbaa': [
-    { name: '閱覽區', kind: 'reading', seats: 28, slots: null, access: null, equipment: {}, sources: [hongmeiLibrary] },
-    { name: '期刊閱報區', kind: 'reading', seats: 16, slots: null, access: null, equipment: {}, sources: [hongmeiLibrary] },
-    { name: '筆電區', kind: 'reading', seats: 12, slots: null, access: null, equipment: { laptop: true }, sources: [hongmeiLibrary] },
+    { name: '閱覽區', kind: 'reading', seats: 28, slots: taoyuanReadingSlots('21:00'), access: null, equipment: {}, sources: [hongmeiLibrary] },
+    { name: '期刊閱報區', kind: 'reading', seats: 16, slots: taoyuanReadingSlots('21:00'), access: null, equipment: {}, sources: [hongmeiLibrary] },
+    { name: '筆電區', kind: 'reading', seats: 12, slots: taoyuanReadingSlots('21:00'), access: null, equipment: { laptop: true }, sources: [hongmeiLibrary] },
   ],
   'plis-722fa1747d59f1487f9a': {
     name: '書庫閱覽座位', kind: 'reading', seats: 114, slots: kaohsiungReadingSlots([2, 3, 4, 5, 6]), access: null, equipment: {},
@@ -1452,7 +1457,7 @@ const localAdditionalAreas: Record<string, Area | Area[] | undefined> = {
     sources: ['https://library.hccc.gov.tw/sp.asp?ctNode=1025&mp=20&xItem=6890&xdurl=mp200ap%2Fbranch.asp'],
   },
   'plis-4f772c9702962d95b0f8': {
-    name: '閱覽區', kind: 'reading', seats: 32, slots: null, access: null, equipment: {},
+    name: '閱覽區', kind: 'reading', seats: 32, slots: taoyuanReadingSlots('21:00'), access: null, equipment: {},
     sources: ['https://www.typl.gov.tw/zh-tw/About/Introduce/029'],
   },
   'plis-793de43144ebd1a7578c': {
@@ -2191,9 +2196,7 @@ const announcedLibraries: (Library & { city: string })[] = [
     areas: [{ name: '自修閱覽區', kind: 'study', access: 'card', regionalCard: 'taoyuan', seats: 93,
       reservation: taoyuanSeatPortal,
       entryNote: '持桃園市圖個人借閱證或市民卡登記。座位系統列 76 席當日席、17 席預約席。',
-      slots: Array.from({ length: 7 }, (_, day) => ({
-        day, start: minutes('08:30'), end: minutes(day <= 1 ? '17:00' : '21:00'),
-      })),
+      slots: taoyuanReadingSlots('21:00'),
       equipment: {}, sources: [pudingOpening, taoyuanOpeningHours, taoyuanSeatRules, taoyuanSeatPortal] }],
     calendarYears: [2026], closures: pudingClosures,
   },

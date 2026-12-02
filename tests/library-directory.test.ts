@@ -194,7 +194,7 @@ test('專室時段採館方資料，施工閉館可排除查詢', () => {
   assert.match(banqiao.openingHours!, /臨時據點/);
   const gongliao = libraries.find(({ id }) => id === 'plis-5700fc946f2296c185af')!;
   assert(gongliao.closures.some(({ from, until }) => from === '2026-08-27' && until === '2027-01-06'));
-  assert.equal(scheduled.length, 228);
+  assert.equal(scheduled.length, 238);
   const newTaipeiMain = libraries.find(({ id }) => id === 'plis-ebb42497618c005f1223')!;
   assert.match(newTaipeiMain.openingHours!, /閉館後不開放夜讀/);
   assert.equal(newTaipeiMain.areas.find(({ name }) => name === '4 樓自修室')?.slots?.find(({ day }) => day === 0)?.end, minutes('17:00'));
@@ -219,9 +219,9 @@ test('專室時段採館方資料，施工閉館可排除查詢', () => {
   assert.equal(taipeiChenggong.areas.find(({ kind }) => kind === 'study')?.slots, null);
   const dagang = libraries.find(({ id }) => id === 'plis-99799da6e29815c7da11')!;
   assert.deepEqual(dagang.areas.filter(({ kind }) => kind === 'reading')
-    .map(({ name, seats, slots, access }) => [name, seats, slots, access]), [
-    ['1 樓一般閱覽區', 12, null, null],
-    ['2 樓閱報區', 8, null, null],
+    .map(({ name, seats, slots, access }) => [name, seats, slots?.length, access]), [
+    ['1 樓一般閱覽區', 12, 7, null],
+    ['2 樓閱報區', 8, 7, null],
   ]);
   assert.equal(dagang.areas.find(({ kind }) => kind === 'study')?.seats, 90);
   const miaoliCity = libraries.find(({ id }) => id === 'plis-5214bc11151c1cde5bf4')!;
@@ -241,7 +241,7 @@ test('專室時段採館方資料，施工閉館可排除查詢', () => {
   const hongmeiReading = hongmei.areas.filter(({ kind }) => kind === 'reading');
   assert.deepEqual(hongmeiReading.map(({ seats }) => seats), [28, 16, 12]);
   assert.equal(hongmeiReading[2].equipment.laptop, true);
-  assert(hongmeiReading.every(({ access, slots }) => access === null && slots === null));
+  assert(hongmeiReading.every(({ access, slots }) => access === null && slots?.length === 7));
   assert.match(hongmei.accessNote!, /觸控式座位管理系統/);
   for (const [id, seats] of [
     ['plis-898020f5dd3a533a9ee3', 50],
@@ -261,7 +261,7 @@ test('專室時段採館方資料，施工閉館可排除查詢', () => {
   const shande = libraries.find(({ id }) => id === 'plis-4f772c9702962d95b0f8')!;
   const shandeReading = shande.areas.find(({ kind }) => kind === 'reading')!;
   assert.equal(shandeReading.seats, 32);
-  assert.equal(shandeReading.slots, null);
+  assert.equal(shandeReading.slots?.find(({ day }) => day === 6)?.end, minutes('21:00'));
   assert(shande.areas.every(({ kind, seats }) => kind !== 'study' || seats == null));
   const yunlin = libraries.find(({ id }) => id === 'plis-3fb94b86e4de966ba65a')!;
   assert.equal(yunlin.areas[0].access, 'walk-in');
@@ -363,7 +363,7 @@ test('專室時段採館方資料，施工閉館可排除查詢', () => {
   const fugang = libraries.find(({ id }) => id === 'plis-b4d4a98c101cbfdc3b6d')!;
   const fugangReading = fugang.areas.find(({ kind }) => kind === 'reading')!;
   assert.equal(fugangReading.seats, 7);
-  assert.equal(fugangReading.slots, null);
+  assert.equal(fugangReading.slots?.find(({ day }) => day === 1)?.end, minutes('17:00'));
   assert.equal(fugangReading.access, null);
   assert.equal(fugang.areas.find(({ kind }) => kind === 'study')?.seats, 38);
   assert.match(fugang.accessNote!, /兒童閱覽區約 12 席.*9 席/);
@@ -377,6 +377,7 @@ test('專室時段採館方資料，施工閉館可排除查詢', () => {
   const kangzhuangReading = kangzhuang.areas.filter(({ kind }) => kind === 'reading');
   assert.deepEqual(kangzhuangReading.map(({ seats }) => seats), [59, 10, 5]);
   assert.equal(kangzhuangReading[2].equipment.laptop, true);
+  assert(kangzhuangReading.every(({ slots }) => slots?.length === 7 && slots.every(({ end }) => end === minutes('17:00'))));
   assert.equal(libraries.find(({ name }) => name === '桃園市立圖書館大崗分館')!.areas[0].seats, 90);
   const longgang = libraries.find(({ name }) => name === '桃園市立圖書館龍岡分館')!;
   assert.equal(longgang.areas[0].seats, 265);
