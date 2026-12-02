@@ -416,8 +416,14 @@ export function libraryCalendar(library: Library): Pick<Library, 'calendarYears'
     ] };
   }
   if (library.id === 'plis-8edd8ad4e311a6907f92') {
-    return { closures: [{ from: '2026-02-14', until: '2026-02-19', reason: '春節休館',
-      url: 'https://www.phlib.nat.gov.tw/wSite/ct?ctNode=5239&mp=1&xItem=11266' }] };
+    const url = 'https://www.phlib.nat.gov.tw/wSite/sp?ctNode=6224&mp=1&orgId=008&xdUrl=%2FwSite%2FApBlock%2FLibrary.jsp';
+    return { closures: [
+      { from: '2026-02-14', until: '2026-02-19', reason: '春節休館',
+        url: 'https://www.phlib.nat.gov.tw/wSite/ct?ctNode=5239&mp=1&xItem=11266' },
+      ...closureDates(2026, 'https://www.phlib.nat.gov.tw/wSite/ct?ctNode=5239&mp=1&xItem=11405', ['11-28'], '投票日休館'),
+      ...closureDates(2026, url, ['12-25'], '行憲紀念日休館'),
+      ...closureDates(2027, url, ['01-01'], '元旦休館'),
+    ] };
   }
   if (library.id === 'plis-d31d9ccdab3c7bcf9ff3') {
     const url = 'https://hcplibrary.hchcc.gov.tw/wSite/ct?ctNode=4293&mp=1&xItem=11075';

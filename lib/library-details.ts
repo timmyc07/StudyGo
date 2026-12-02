@@ -1434,6 +1434,16 @@ const localAdditionalAreas: Record<string, Area | Area[] | undefined> = {
     slots: [0, 1, 3, 4, 5, 6].map((day) => ({ day, start: minutes('08:00'), end: minutes('17:00') })),
     sources: ['https://www.cycab.gov.tw/wSite/ct?CPType=&ctNode=6276&mp=1&xItem=13397'],
   },
+  'plis-8edd8ad4e311a6907f92': {
+    name: '臨時館一般閱覽', kind: 'reading', access: null, equipment: {},
+    slots: Array.from({ length: 7 }, (_, day) => [
+      { day, start: minutes('08:00'), end: minutes('12:00') },
+      { day, start: minutes('13:30'), end: minutes('17:30') },
+    ]).flat(),
+    entryNote: '臨時館位於東安村 93-3 號，每日中午休息。館址設有 iTaiwan 熱點。',
+    sources: ['https://www.phlib.nat.gov.tw/wSite/sp?ctNode=6224&mp=1&orgId=008&xdUrl=%2FwSite%2FApBlock%2FLibrary.jsp',
+      'https://www.phlib.nat.gov.tw/wSite/ct?ctNode=5239&mp=1&xItem=10956', iTaiwanHotspots],
+  },
   'plis-f17aae2dc318faaa5ad4': {
     name: '2 樓個人閱讀區', kind: 'reading', access: null, equipment: {},
     slots: [0, 2, 3, 4, 5, 6].flatMap((day) => [
