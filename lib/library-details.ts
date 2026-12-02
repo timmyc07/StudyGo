@@ -1699,8 +1699,8 @@ const localAdditionalAreas: Record<string, Area | Area[] | undefined> = {
   'plis-0d08a9f889b9abeca093': {
     name: '2 至 3 樓閱覽區', kind: 'reading', seats: 240,
     slots: [0, 2, 3, 4, 5, 6].map((day) => ({ day, start: minutes('08:00'), end: minutes('17:00') })),
-    access: 'walk-in', equipment: {},
-    entryNote: hsinchuReadingSeatNote, sources: [hsinchuCountyRules, 'https://hcplibrary.hchcc.gov.tw/wSite/sp?orgId=006&xdUrl=%2FwSite%2FApBlock%2FLibrary.jsp'],
+    access: 'walk-in', equipment: { laptop: true, outlet: true },
+    entryNote: hsinchuReadingSeatNote + '需使用電源可選筆電區座位，該區提供插座。', sources: [hsinchuCountyRules, 'https://hcplibrary.hchcc.gov.tw/wSite/sp?orgId=006&xdUrl=%2FwSite%2FApBlock%2FLibrary.jsp'],
   },
   'plis-d14f3a24d79c22efd2da': {
     name: '4 樓一般閱覽區', kind: 'reading', seats: 69, slots: taipeiStandardSlots, access: 'walk-in',
