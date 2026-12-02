@@ -194,7 +194,7 @@ test('專室時段採館方資料，施工閉館可排除查詢', () => {
   assert.match(banqiao.openingHours!, /臨時據點/);
   const gongliao = libraries.find(({ id }) => id === 'plis-5700fc946f2296c185af')!;
   assert(gongliao.closures.some(({ from, until }) => from === '2026-08-27' && until === '2027-01-06'));
-  assert.equal(scheduled.length, 276);
+  assert.equal(scheduled.length, 279);
   const shanhua = libraries.find(({ id }) => id === 'plis-9cc6fe4291e642996d87')!;
   assert(shanhua.closures.some(({ from, until }) => from === '2026-09-29' && until === '2026-12-31'));
   const newTaipeiMain = libraries.find(({ id }) => id === 'plis-ebb42497618c005f1223')!;
@@ -599,7 +599,10 @@ test('專室時段採館方資料，施工閉館可排除查詢', () => {
   const taimaliStudy = taimali.areas.find(({ kind }) => kind === 'study')!;
   assert.equal(taimaliStudy.name, '1 樓閱覽室');
   assert.match(taimaliStudy.entryNote!, /閱覽及自習.*30 分鐘/);
-  assert.equal(taimaliStudy.slots, null);
+  assert.equal(taimaliStudy.slots?.length, 10);
+  assert.deepEqual(taimaliStudy.slots?.filter(({ day }) => day === 0),
+    [{ day: 0, start: 480, end: 720 }, { day: 0, start: 780, end: 1020 }]);
+  assert.equal(taimali.areas.find(({ name }) => name === '1 樓兒童室')?.access, 'restricted');
   const guanshan = libraries.find(({ id }) => id === 'plis-c9c0fe185180d1def859')!;
   assert.match(guanshan.openingHours!, /週二至週日 08:00–12:00、13:00–17:00/);
   assert.equal(guanshan.areas[0].slots, null);

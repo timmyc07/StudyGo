@@ -1082,6 +1082,8 @@ const shanhuaReadingSlots = Array.from({ length: 7 }, (_, day) => {
   const weekend = day === 0 || day === 6;
   return { day, start: minutes(weekend ? '08:30' : '08:00'), end: minutes(weekend ? '17:00' : '20:00') };
 });
+const taimaliRules = 'https://www.taimali.gov.tw/home/index.php/2020-04-16-07-15-03/category/31-2020-06-15-03-43-34.html?download=18%3A2020-06-15-03-50-18';
+const taimaliReadingSlots = libraryStudyHours('plis-949d8708d5597baaf12e')!.slots;
 const localAdditionalAreas: Record<string, Area | Area[] | undefined> = {
   'plis-34ea4e3647b8191ffef9': {
     name: '2 樓期刊室無線上網區', kind: 'reading', seats: 8, access: 'card',
@@ -1224,6 +1226,12 @@ const localAdditionalAreas: Record<string, Area | Area[] | undefined> = {
     slots: [2, 3, 4, 5, 6].map((day) => ({ day, start: minutes('09:00'), end: minutes('17:00') })),
     sources: ['https://kllib.klcg.gov.tw/cp.aspx?n=7936', keelungLibraryPolicy],
   },
+  'plis-949d8708d5597baaf12e': [
+    { name: '1 樓期刊室', kind: 'reading', access: 'walk-in', slots: taimaliReadingSlots, equipment: {},
+      entryNote: '報紙、雜誌與期刊開放館內閱覽。', sources: [taimaliRules] },
+    { name: '1 樓兒童室', kind: 'reading', access: 'restricted', slots: taimaliReadingSlots, equipment: {},
+      entryNote: '限 0 至 12 歲兒童使用，學齡前兒童須由家長陪同。', sources: [taimaliRules] },
+  ],
   'plis-8169499cbbba67f6a2a9': {
     name: '2 樓自修區', kind: 'study', access: null, slots: null, equipment: {},
     sources: ['https://lib.ylccb.gov.tw/wSite/sp?ctNode=6218&mp=1&orgId=005&xdUrl=%2FwSite%2FApBlock%2FLibrary.jsp'],
@@ -2699,7 +2707,7 @@ function localStudyRoom(id: string, area: Area): Area {
   }
   if (id === 'plis-949d8708d5597baaf12e') {
     return { ...area, access: 'walk-in', entryNote: '開放一般民眾閱覽及自習，請勿預占座位，離座達 30 分鐘視同放棄座位。',
-      sources: [...area.sources, 'https://www.taimali.gov.tw/home/index.php/2020-04-16-07-15-03/category/31-2020-06-15-03-43-34.html?download=18%3A2020-06-15-03-50-18'] };
+      sources: [...area.sources, taimaliRules] };
   }
   if (id === 'plis-8258ecedb33967785152') {
     const url = 'https://www.tch.gov.tw/News_Content.aspx?n=10075&s=1005364';

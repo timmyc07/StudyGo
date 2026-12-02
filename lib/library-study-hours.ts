@@ -130,7 +130,7 @@ const studyHours: Record<string, StudyHours | undefined> = {
     url: 'https://lib.bocach.gov.tw/cp.aspx?n=1212',
   },
   'plis-949d8708d5597baaf12e': {
-    name: '1 樓閱覽室', ranges: [],
+    name: '1 樓閱覽室', ranges: [['03456', '08:00', '12:00'], ['03456', '13:00', '17:00']],
     url: 'https://www.taimali.gov.tw/home/index.php/about/2020-04-16-07-53-00.html',
   },
   'plis-96bdb053d7e967f965dc': {
