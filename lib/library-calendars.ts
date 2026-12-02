@@ -240,6 +240,9 @@ const newTaipeiCleaning2027 = monthlyClosures(2027, 4, newTaipeiUrl, '依每月�
 const taoyuanCleaning2027 = monthlyClosures(2027, 4, 'https://www.typl.gov.tw/zh-tw/Closed/Calendar',
   '依每月最後一個星期四清館規定推算休館');
 
+// 埔頂分館於 2026-10-29 舉行開幕，當日不列入例行清館日。
+export const pudingClosures = [...taoyuan2026.filter(({ from }) => from > '2026-10-29'), ...taoyuanCleaning2027];
+
 export const penghuStudyClosures = [
   ...[2026, 2027].flatMap((year) => monthlyClosures(year, 2, penghuMainUrl, '閱覽室每月最後一個星期二清潔休室')),
   ...closureDates(2027, 'https://www.phlib.nat.gov.tw/wSite/mp', ['01-01'], '依閱覽室國定假日規定，元旦休室'),

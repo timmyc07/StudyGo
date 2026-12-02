@@ -1,6 +1,6 @@
 import { minutes, type Area, type Library } from './study.ts';
 import { libraryStudyHours } from './library-study-hours.ts';
-import { chiayiCountyReadingRules, kinmenStudyClosures, kinmenStudyHoursUrl, libraryCalendar, penghuMainUrl, penghuStudyClosures, sanwanLibraryHours,
+import { chiayiCountyReadingRules, kinmenStudyClosures, kinmenStudyHoursUrl, libraryCalendar, penghuMainUrl, penghuStudyClosures, pudingClosures, sanwanLibraryHours,
   tainanTuchengUrl, yuanlinLibraryRules } from './library-calendars.ts';
 import { kaohsiungHoursSource, kaohsiungStudyRoom } from './kaohsiung-study-rules.ts';
 import { tainanMainServices, tainanStudyRoom } from './tainan-study-rules.ts';
@@ -2178,13 +2178,7 @@ const announcedLibraries: (Library & { city: string })[] = [
         day, start: minutes('08:30'), end: minutes(day <= 1 ? '17:00' : '21:00'),
       })),
       equipment: {}, sources: [pudingOpening, taoyuanOpeningHours, taoyuanSeatRules, taoyuanSeatPortal] }],
-    closures: [
-      { from: '2026-11-28', until: '2026-11-28', reason: '地方公職人員選舉日休館',
-        url: 'https://www.typl.gov.tw/zh-tw/Closed/Content/90' },
-      ...['2026-11-26', '2026-12-31'].map((date) => ({
-        from: date, until: date, reason: '圖書整理清館日休館', url: taoyuanOpeningHours,
-      })),
-    ],
+    calendarYears: [2026], closures: pudingClosures,
   },
   {
     id: 'local-hsinchu-county-main', name: '新竹縣立總圖書館', city: '新竹縣', district: '竹北市',
