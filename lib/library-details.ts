@@ -1484,7 +1484,8 @@ const localAdditionalAreas: Record<string, Area | Area[] | undefined> = {
     sources: ['https://www.ksml.edu.tw/lib/content/index.aspx?Parser=1,42,422,416'],
   },
   'plis-3d9a951164210abf4cb8': {
-    name: '期刊區', kind: 'reading', seats: 18, slots: null, access: null,
+    name: '期刊區', kind: 'reading', seats: 18, access: null,
+    slots: [0, 2, 3, 4, 5, 6].map((day) => ({ day, start: minutes('08:00'), end: minutes('17:30') })),
     equipment: {}, entryNote: '期刊區為沙發座位。電腦使用區另有 4 席，幼兒閱覽區可供 30 人以上親子共讀。',
     sources: ['https://www.mlvillage.gov.tw/content/index.aspx?Parser=1,4,153,31'],
   },
