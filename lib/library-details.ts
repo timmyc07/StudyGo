@@ -1256,18 +1256,6 @@ const localAdditionalAreas: Record<string, Area | Area[] | undefined> = {
     slots: [0, 1, 3, 4, 5, 6].map((day) => ({ day, start: minutes('08:00'), end: minutes('17:00') })),
     sources: ['https://www.cycab.gov.tw/wSite/ct?CPType=&ctNode=6276&mp=1&xItem=13397'],
   },
-  'plis-740c2304a9a259e92df2': {
-    name: '2 樓閱覽區', kind: 'reading', access: null, equipment: {},
-    slots: [
-      ...[0, 2, 4, 5, 6].flatMap((day) => [
-        { day, start: minutes('08:00'), end: minutes('12:00') },
-        { day, start: minutes('13:30'), end: minutes('17:30') },
-      ]),
-      { day: 3, start: minutes('08:00'), end: minutes('17:00') },
-    ],
-    sources: ['https://www.fuli.gov.tw/News_Content.aspx?n=1444&s=7484',
-      'https://library.hccc.gov.tw/sp.asp?ctNode=1025&mp=20&xItem=6902&xdurl=mp200ap%2Fbranch.asp'],
-  },
   'plis-f17aae2dc318faaa5ad4': {
     name: '2 樓個人閱讀區', kind: 'reading', access: null, equipment: {},
     slots: [0, 2, 3, 4, 5, 6].flatMap((day) => [
@@ -2611,6 +2599,20 @@ const newTaipeiStudySeats: Record<string, { branchId: string; seats: number; nam
 };
 
 function localStudyRoom(id: string, area: Area): Area {
+  if (id === 'plis-740c2304a9a259e92df2') {
+    return { ...area, name: '2 樓閱覽區（可自修）',
+      slots: [
+        ...[0, 2, 4, 5, 6].flatMap((day) => [
+          { day, start: minutes('08:00'), end: minutes('12:00') },
+          { day, start: minutes('13:30'), end: minutes('17:30') },
+        ]),
+        { day: 3, start: minutes('08:00'), end: minutes('17:00') },
+      ],
+      entryNote: '館方開放一般閱覽區供讀者自修。',
+      sources: [...area.sources, 'https://www.fuli.gov.tw/News_Content.aspx?n=1444&s=7491',
+        'https://www.fuli.gov.tw/News_Content.aspx?n=1444&s=7484',
+        'https://library.hccc.gov.tw/sp.asp?ctNode=1025&mp=20&xItem=6902&xdurl=mp200ap%2Fbranch.asp'] };
+  }
   if (id === 'plis-5f90dc166325a66eef1c') {
     return { ...area, name: '2 樓閱覽室（自修室兼會議室）', access: 'walk-in', equipment: { ...area.equipment, laptop: true },
       unconfirmedWeekdays: [1, 5],
