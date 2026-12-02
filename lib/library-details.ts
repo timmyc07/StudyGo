@@ -1299,8 +1299,8 @@ const localAdditionalAreas: Record<string, Area | Area[] | undefined> = {
     sources: [tainanMainServices, 'https://www.tnpl.tn.edu.tw/n15361206559179021249/n1Content'],
   },
   'plis-2795b0ebc2c7f0ecfff2': {
-    name: '3 樓一般閱覽座位', kind: 'reading', seats: 80, slots: taipeiStandardSlots, access: 'walk-in', equipment: {},
-    sources: [taipeiReadingHours, 'https://tpml.gov.taipei/News_Content.aspx?n=4F66F55F388033A7&s=84CAF73F014CA323&sms=CFFFC938B352678A'],
+    name: '3 樓一般閱覽座位', kind: 'reading', seats: 80, slots: taipeiStandardSlots, access: 'walk-in', equipment: { laptop: true },
+    sources: [taipeiReadingRules, taipeiReadingHours, 'https://tpml.gov.taipei/News_Content.aspx?n=4F66F55F388033A7&s=84CAF73F014CA323&sms=CFFFC938B352678A'],
   },
   'plis-9f8e62981180e7c9a7d3': {
     name: '2 樓筆記型電腦區', kind: 'reading', seats: 24, slots: null, access: null,
@@ -1405,8 +1405,8 @@ const localAdditionalAreas: Record<string, Area | Area[] | undefined> = {
       'https://www.ksml.edu.tw/libnews/Details.aspx?Parser=9,4,33,,,,6888'],
   },
   'plis-7371f9f4c01f228d896e': [
-    { name: '一般閱覽區', kind: 'reading', seats: 88, slots: taipeiStandardSlots, access: 'walk-in', equipment: {}, sources: [taipeiReadingHours, lanzhouLibrary] },
-    { name: '兒童閱覽區', kind: 'reading', seats: 24, slots: taipeiStandardSlots, access: 'walk-in', equipment: {}, entryNote: '6 歲以下兒童須由家長陪同。', sources: [taipeiReadingHours, lanzhouLibrary] },
+    { name: '一般閱覽區', kind: 'reading', seats: 88, slots: taipeiStandardSlots, access: 'walk-in', equipment: { laptop: true }, sources: [taipeiReadingRules, taipeiReadingHours, lanzhouLibrary] },
+    { name: '兒童閱覽區', kind: 'reading', seats: 24, slots: taipeiStandardSlots, access: 'walk-in', equipment: { laptop: true }, entryNote: '6 歲以下兒童須由家長陪同。', sources: [taipeiReadingRules, taipeiReadingHours, lanzhouLibrary] },
     { name: '筆記型電腦區', kind: 'reading', seats: 7, slots: null, access: null,
       equipment: { laptop: true, outlet: true }, sources: [lanzhouLibrary,
         'https://tpml.gov.taipei/News_toggle.aspx?n=B64082F5678B94B1&sms=D0034AF4F8239B65'] },
@@ -1517,12 +1517,12 @@ const localAdditionalAreas: Record<string, Area | Area[] | undefined> = {
   ],
   'plis-4a5392763b505085c4b0': [
     { name: '8 樓閱覽區', kind: 'reading', seats: 16, slots: taipeiStandardSlots, access: 'walk-in',
-      equipment: {}, sources: [taipeiReadingHours, zhongshanLibrary] },
+      equipment: { laptop: true }, sources: [taipeiReadingRules, taipeiReadingHours, zhongshanLibrary] },
     { name: '8 樓筆記型電腦區', kind: 'reading', seats: 6, slots: null, access: null,
       equipment: { laptop: true, outlet: true }, sources: [zhongshanLibrary,
         'https://tpml.gov.taipei/News_toggle.aspx?n=B64082F5678B94B1&sms=D0034AF4F8239B65'] },
     { name: '8 樓報紙閱覽區、期刊區', kind: 'reading', seats: 40, slots: taipeiStandardSlots, access: 'walk-in',
-      equipment: { wifi: true }, sources: [zhongshanLibrary, taipeiReadingHours, taipeiWifiSource] },
+      equipment: { laptop: true, wifi: true }, sources: [taipeiReadingRules, zhongshanLibrary, taipeiReadingHours, taipeiWifiSource] },
   ],
   'plis-f837393150c2835dca29': {
     name: '書刊閱覽座位', kind: 'reading', seats: 95, slots: kaohsiungReadingSlots([2, 3, 4, 5, 6]), access: null, equipment: {},
