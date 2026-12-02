@@ -168,6 +168,16 @@ export const taipeiStandardSlots = Array.from({ length: 7 }, (_, day) => ({
   day, start: minutes(day <= 1 ? '09:00' : '08:30'), end: minutes(day <= 1 ? '17:00' : '21:00'),
 }));
 
+// 這些館舍的官方設備表列有 Wi-Fi，館舍與自修區位於同一個樓層。
+const singleFloorNewTaipeiWifi = new Set([
+  'plis-fbb1ce331b5c4abb48de', 'plis-12e793940725863678f5', 'plis-e236f05575016f72b791',
+  'plis-b3c324c71459423ffadb', 'plis-f4c982bf00e091bcc667', 'plis-8eaae46ec5451900d003',
+  'plis-5f86e9631601d52f3f76', 'plis-6d00200944a62fe5325d', 'plis-8716facbfc53c13918c1',
+  'plis-7f3cdf1da9a944e5be08', 'plis-4d0d0cfbe3a9cd856174', 'plis-6f98b89ad15a79a64dc6',
+  'plis-bf49fdd42ce29f518f45', 'plis-85f7a6ce9e0a4091966e', 'plis-980d010f6445faec01ae',
+  'plis-5700fc946f2296c185af', 'plis-dce1cb93599d11a23eb5', 'plis-c919871190687b80121b',
+]);
+
 export function taipeiStudyRoom(library: Library, area: Area, listed: boolean): Area | undefined {
   const seats = branchSeats[library.id];
   const hotspot = taipeiStudyWifi.has(library.id);
@@ -175,7 +185,8 @@ export function taipeiStudyRoom(library: Library, area: Area, listed: boolean): 
     ...area,
     name: seats?.name ?? area.name,
     ...(seats?.count !== undefined ? { seats: seats.count } : {}),
-    equipment: hotspot || seats?.wifi ? { ...area.equipment, wifi: true } : area.equipment,
+    equipment: hotspot || seats?.wifi || singleFloorNewTaipeiWifi.has(library.id)
+      ? { ...area.equipment, wifi: true } : area.equipment,
     sources: [...area.sources, ...(seats ? [seats.url] : []), ...(hotspot ? [taipeiWifiSource] : [])],
   };
   const standardSlots = area.slots ?? taipeiStandardSlots;
