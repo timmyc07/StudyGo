@@ -1101,6 +1101,13 @@ const taipeiLaptopRule = 'https://www-ws.gov.taipei/001/Upload/430/relfile/37517
 const shixianSeatPortal = 'https://spaceme.chiayi.gov.tw/';
 const chiayiSeatManual = 'https://isp.ncl.edu.tw/files/file_pool/1/0N145569301248677644/嘉義市圖書館工作手冊(11012).pdf';
 const shixianBranch = 'https://library.chiayi.gov.tw/wSite/sp?xdUrl=/wSite/ApBlock/Library.jsp&orgId=003&mp=1&idPath=5217_5222_5236';
+const tainanHotspotSource = 'https://data.tainan.gov.tw/Resource/b7d74d21-a3f7-4629-85d3-6a300107ce8a';
+const tainanLibraryHotspots = new Set([
+  'plis-4fccd7810b59cf2800f5', 'plis-3428641ec78aeb601979', 'plis-d6493c0ee9ea1f948cec',
+  'plis-a3aa908413cf852b7708', 'plis-4c7eecc11f0b0ce70aff', 'plis-524fbb8d8cdb1804a640',
+  'plis-98c2b5ee10d97cd2dcc5', 'plis-d5b370938477485a9b70', 'plis-0c2ace2641b37f2a19ac',
+  'plis-0cbbf1735c46d0a6488b', 'plis-e1e2bc4b4c8213751baa',
+]);
 const tainanReadingFaq = 'https://web.tainan.gov.tw/tnwcdo/News_Content.aspx?n=19955&s=7632769';
 const shanhuaReadingSlots = Array.from({ length: 7 }, (_, day) => {
   const weekend = day === 0 || day === 6;
@@ -2787,8 +2794,10 @@ export function withLibraryDetail<T extends Library>(library: T, detail: Library
   const noStudyRoom = local?.studyRoom === false || readingOnly || library.id === 'plis-02957c7615629150a28b';
   const localFacilities = localFacilityLists[library.id];
   const baseFacilities = library.facilities ?? detail.facilities;
-  const facilities = localFacilities
-    ? [...new Set([...(baseFacilities ?? []), ...localFacilities.facilities])] : baseFacilities;
+  const hasTainanHotspot = tainanLibraryHotspots.has(library.id);
+  const facilities = localFacilities || hasTainanHotspot
+    ? [...new Set([...(baseFacilities ?? []), ...(localFacilities?.facilities ?? []),
+      ...(hasTainanHotspot ? ['Tainan 免費 Wi-Fi 熱點'] : [])])] : baseFacilities;
   const additionalArea = localAdditionalAreas[library.id];
   const additionalAreas = [additionalArea, library.id === 'plis-a094b0d4aa7d7722fd03' ? nationalTaiwanLaptopSeats : undefined].flat()
     .filter((area): area is Area => Boolean(area && !library.areas.some(({ name }) => name === area.name)))
@@ -2824,6 +2833,7 @@ export function withLibraryDetail<T extends Library>(library: T, detail: Library
     sources: [...new Set([...library.sources, detail.url, ...(local ? [local.url] : []),
       ...(serviceUpdate ? [serviceUpdate.url, ...(serviceUpdate.additionalSource ? [serviceUpdate.additionalSource] : [])] : []),
       ...(localFacilities ? [localFacilities.url] : []),
+      ...(hasTainanHotspot ? [tainanHotspotSource] : []),
       ...(nclSource ? [nclSource] : []),
       ...(hoursOverride ? [hoursOverride.url] : []),
       ...(readingOnly ? [hsinchuReadingServices] : []),
