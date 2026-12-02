@@ -3075,7 +3075,9 @@ function localStudyRoom(id: string, area: Area): Area {
       sources: [...area.sources, jinshaReopening] };
   }
   if (id === 'plis-ca5bd98a9d6dcfd1159b') {
-    return { ...area, name: '1 樓自修室', sources: [...area.sources, kinmenCollectionPolicy] };
+    return { ...area, name: '1 樓自修室', equipment: { ...area.equipment, wifi: true },
+      sources: [...area.sources, kinmenCollectionPolicy,
+        'https://ws.kinmen.gov.tw/Download.ashx?icon=..pdf&n=56ysMTHlsYbnrKwwN%2BasoeiHqOaZguacg%2BitsOS6i%2BmMhC5wZGY%3D&u=LzAwMS9VcGxvYWQvMzAyL3JlbGZpbGUvMTAwMTAvNjEyNDQ3L%2BesrDEx5bGG56ysMDfmrKHoh6jmmYLmnIPorbDkuovpjIQucGRm#page=32'] };
   }
   if (id === 'plis-f3080ccd8c34dad70222') {
     return { ...area, name: '2 樓閱覽室（自修室）', access: 'walk-in',
