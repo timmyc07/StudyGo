@@ -25,7 +25,12 @@ export const linkouFifthFloorClosure: Closure = {
   from: '2026-10-12', until: '2026-11-14', reason: '5 樓空調汰換暫停開放，11 月 15 日提前恢復。',
   url: 'https://www.library.ntpc.gov.tw/singlehtml/Info?cntId=b47b17fa993d4cd29cc8d73f72d5d085',
 };
-const studyConstruction: Record<string, { name: string; closure: Closure; sources?: string[] } | undefined> = {
+const studyClosures: Record<string, { name: string; closure: Closure; sources?: string[] } | undefined> = {
+  'plis-2b5fb60dcc3812c8a2a4': {
+    name: '6 樓多功能教室（自修室）',
+    closure: { from: '2026-12-05', until: '2026-12-05', time: { start: minutes('10:00'), end: minutes('12:00') },
+      reason: '多功能教室舉辦兒童英文魔法屋。', url: 'https://atpass.ntpclib.gov.tw/activities/detail?cntId=63d5c426dbc646f79faeb91c719be850&svcId=8e109e8bb57a4b44b21e31c34db87dba' },
+  },
   'plis-5e3e0d107165abbc64e5': {
     name: '4 樓自修室',
     closure: {
@@ -161,7 +166,7 @@ const branchSeats: Record<string, { count?: number; name?: string; note?: string
     url: 'https://www.library.ntpc.gov.tw/branch/libraryBranch/detail/8aa9646575074db0a99c641a5f029ddb?branchId=707cf3fbd7b549aab651bee868612fb1' },
   'plis-5946ac04ea837232b6f2': { name: '4 樓自修室', count: 38, laptopSeats: '4 樓自修室可自備筆電。', url: 'https://www.library.ntpc.gov.tw/branch/libraryBranch/detail/8aa9646575074db0a99c641a5f029ddb?branchId=05bf4bb286764b73a497592be0c58b96' },
   'plis-9de55bfc56b18ae1f99a': { name: '5 樓自修室', count: 53, url: 'https://www.library.ntpc.gov.tw/branch/libraryBranch/detail/8aa9646575074db0a99c641a5f029ddb?branchId=ed45e89a66b64e40aa16299a33c86710' },
-  'plis-2b5fb60dcc3812c8a2a4': { name: '6 樓多功能教室（自修室）', count: 12, url: 'https://www.library.ntpc.gov.tw/branch/libraryBranch/detail/8aa9646575074db0a99c641a5f029ddb?branchId=4baa16dffd7c409db3b920fc352548d0' },
+  'plis-2b5fb60dcc3812c8a2a4': { name: '6 樓多功能教室（自修室）', count: 12, note: '平時開放自修，遇講座或活動時改作活動場地。', url: 'https://www.library.ntpc.gov.tw/branch/libraryBranch/detail/8aa9646575074db0a99c641a5f029ddb?branchId=4baa16dffd7c409db3b920fc352548d0' },
   'plis-039d55a9f83160fc0e08': { name: '4 樓自修室', count: 140, url: 'https://www.library.ntpc.gov.tw/branch/libraryBranch/detail/8aa9646575074db0a99c641a5f029ddb?branchId=e981c14a1847473c8d038b4c19656eab' },
   'plis-52b31760b5c01701738f': { wifi: true, url: 'https://www.library.ntpc.gov.tw/branch/libraryBranch/detail/8aa9646575074db0a99c641a5f029ddb?branchId=87666d0966844572bc4bf24c9f706ed4' },
 };
@@ -230,10 +235,10 @@ export function taipeiStudyRoom(library: Library, area: Area, listed: boolean): 
     };
   }
   if (((listed || seats) && library.name.startsWith('新北市立圖書館')) || library.id === 'plis-461c4b474bd0eb749aaa') {
-    const construction = studyConstruction[library.id];
+    const exception = studyClosures[library.id];
     return {
       ...withSeats, access: 'walk-in',
-      ...(construction ? { name: construction.name, closures: [construction.closure] } : {}),
+      ...(exception ? { name: exception.name, closures: [exception.closure] } : {}),
       equipment: { ...withSeats.equipment,
         ...(seats?.poweredSeats || seats?.laptopSeats ? { laptop: true } : {}),
         outlet: Boolean(seats?.poweredSeats) },
@@ -241,7 +246,7 @@ export function taipeiStudyRoom(library: Library, area: Area, listed: boolean): 
         + '暫離以 1 小時為限，館方會巡查，首次發現會放置巡查單，第二次巡查得清空座位。'
         + (seats?.poweredSeats ?? seats?.laptopSeats ?? seats?.note ?? ''),
       sources: [...withSeats.sources, newTaipeiRule, newTaipeiReadingRule,
-        ...(construction ? [construction.closure.url, ...(construction.sources ?? [])] : [])],
+        ...(exception ? [exception.closure.url, ...(exception.sources ?? [])] : [])],
     };
   }
   if (library.name.startsWith('新北市立圖書館') && area.name !== '自修室' && area.name.includes('自修')) {
