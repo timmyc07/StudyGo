@@ -482,10 +482,23 @@ export function libraryCalendar(library: Library): Pick<Library, 'calendarYears'
   }
   if (library.id === 'plis-34ea4e3647b8191ffef9') {
     const url = 'https://library.chiayi.gov.tw/wSite/sp?xdUrl=/wSite/ApBlock/Library.jsp&orgId=003&mp=1&idPath=5217_5222_5236';
-    return { closures: [
+    return { calendarYears: [2026], closures: [
       ...closureDates(2026, electionClosureRules[library.id], ['11-28'], '選舉日休館'),
-      ...closureDates(2026, url, ['12-07', '12-14', '12-21', '12-28'], '週一休館'),
       ...closureDates(2026, url, ['12-25'], '行憲紀念日休館'),
+      ...closureDates(2026, url, [
+        '01-01', '01-05', '01-12', '01-19', '01-26',
+        '02-02', '02-09', '02-15', '02-16', '02-17', '02-18', '02-19', '02-23', '02-28',
+        '03-02', '03-09', '03-16', '03-23', '03-30',
+        '04-04', '04-05', '04-06', '04-13', '04-20', '04-27',
+        '05-01', '05-04', '05-11', '05-18', '05-25',
+        '06-01', '06-08', '06-15', '06-19', '06-22', '06-29',
+        '07-06', '07-11', '07-13', '07-20', '07-27',
+        '08-03', '08-10', '08-17', '08-24', '08-31',
+        '09-07', '09-14', '09-21', '09-25', '09-28',
+        '10-05', '10-10', '10-12', '10-19', '10-23', '10-25', '10-26',
+        '11-02', '11-09', '11-16', '11-23', '11-30',
+        '12-07', '12-14', '12-21', '12-28'
+      ], '世賢圖書館行事曆休館日'),
     ] };
   }
   const electionClosureRule = electionClosureRules[library.id];
