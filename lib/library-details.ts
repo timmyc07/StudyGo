@@ -1661,6 +1661,12 @@ const localAdditionalAreas: Record<string, Area | Area[] | undefined> = {
     access: 'walk-in', equipment: {},
     entryNote: hsinchuReadingSeatNote, sources: [hsinchuCountyRules, 'https://hcplibrary.hchcc.gov.tw/wSite/sp?orgId=006&xdUrl=%2FwSite%2FApBlock%2FLibrary.jsp'],
   },
+  'plis-d14f3a24d79c22efd2da': {
+    name: '4 樓一般閱覽區', kind: 'reading', seats: 69, slots: taipeiStandardSlots, access: 'walk-in',
+    equipment: { laptop: true, wifi: true },
+    entryNote: '臨窗單人座位 23 席，另有 46 席分設於 2 至 4 人閱覽桌。館方設有臨窗筆電友善座位。',
+    sources: [taipeiReadingRules, taipeiWifiSource, 'https://tpml.gov.taipei/News_Content.aspx?n=4F66F55F388033A7&s=3CC8123A170A9E1A'],
+  },
   'plis-e9169e5ae78a7cac791b': {
     name: '3 樓一般閱覽區', kind: 'reading', seats: 49, slots: taipeiStandardSlots, access: 'walk-in',
     equipment: { laptop: true, wifi: true }, entryNote: '可自備筆電，請勿影響其他讀者。同樓層另有期刊區 24 席、兒童室 21 席。',
