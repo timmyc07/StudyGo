@@ -166,7 +166,7 @@ const localFacilityLists: Record<string, { url: string; facilities: string[] } |
   },
   'plis-f115f1f71be7cccd30e1': {
     url: xinyuanUrl,
-    facilities: ['1 樓流通服務台', '1 樓閱讀及書報區'],
+    facilities: ['1 樓流通服務台', '1 樓閱讀及書報區', '2 樓自修閱讀區', '全館 28 席'],
   },
   'plis-05da96e29ca78b9de81a': {
     url: fuxingLibraryServices,
@@ -219,7 +219,7 @@ const localFacilityLists: Record<string, { url: string; facilities: string[] } |
   },
   'plis-5931f90c2b78f1094592': {
     url: xinyuanUrl,
-    facilities: ['1 樓兒童室', '1 樓期刊報紙區', '2 樓閱讀區', '3 樓圖書區', '3 樓多功能視聽室', '4 樓圖書區', '2 樓公廁', '3 樓公廁'],
+    facilities: ['1 樓書報雜誌區', '1 樓親子閱讀區', '2 樓資訊檢索區', '2 樓一般圖書區（8–9 類）', '3 樓一般圖書區（0–4 類）', '3 樓多功能視聽室', '4 樓一般圖書區（5–7 類）', '全館 110 席'],
   },
   'plis-290186a03e719a9c8bee': {
     url: 'https://gutss.blogspot.com/2024/01/blog-post.html',
@@ -2327,7 +2327,7 @@ const localHours: Record<string, { url: string; hours: string; studyRoom?: boole
   },
   'plis-f115f1f71be7cccd30e1': {
     url: xinyuanUrl,
-    hours: xinyuanHours + ' 縣府館舍頁註明二樓樓梯有安全疑慮，目前只開放一樓，二樓自修閱讀區暫停使用。',
+    hours: xinyuanHours,
     supersedesDirectory: true,
   },
   'plis-674920ab9a5621eaf6cf': {
