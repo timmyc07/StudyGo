@@ -1385,9 +1385,11 @@ const localAdditionalAreas: Record<string, Area | Area[] | undefined> = {
     sources: [kaohsiungHoursSource, 'https://www.ksml.edu.tw/lib/content/index.aspx?Parser=1,38,379,372'],
   },
   'plis-539f7d3d76b9f2ee658a': {
-    name: '全館閱覽座位', kind: 'reading', seats: 250, slots: null, access: null, equipment: {},
+    name: '全館閱覽座位', kind: 'reading', seats: 250, access: null, equipment: {},
+    slots: [0, 2, 3, 4, 5, 6].map((day) => ({ day, start: minutes('09:00'), end: minutes(day === 0 || day === 6 ? '17:00' : '21:00') })),
     entryNote: '全館閱覽席次包含擴館時於 4 至 6 樓新增的 160 席。',
-    sources: ['https://www.cna.com.tw/postwrite/chi/444234'],
+    sources: ['https://www.cna.com.tw/postwrite/chi/444234',
+      'https://plisnet.nlpi.edu.tw/Frontend/LibraryFamily/LibraryDetail?LIID=Lib0000611'],
   },
   'plis-ae1d09fa9a4aa5086830': {
     name: '一般閱覽區', kind: 'reading', seats: 37, slots: kaohsiungReadingSlots([2, 3, 4, 5, 6]), access: null, equipment: {},
