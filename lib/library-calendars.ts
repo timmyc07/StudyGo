@@ -162,7 +162,6 @@ const electionClosureRules: Record<string, string> = {
 };
 const yearEndHolidayRules: Record<string, string | undefined> = {
   'plis-3fb94b86e4de966ba65a': 'https://lib.ylccb.gov.tw/wSite/ct?ctNode=5240&mp=1&xItem=11513',
-  'plis-2b02ed1b0f6becce4c06': 'https://gukeng.yunlin.gov.tw/cp.aspx?n=14413',
   'plis-d4bafe538b622515b304': 'https://plisnet.nlpi.edu.tw/Frontend/LibraryFamily/LibraryDetail?LIID=Lib0000255',
   'plis-65e63bfdbf5ce145d999': 'https://plisnet.nlpi.edu.tw/Frontend/LibraryFamily/LibraryDetail?LIID=Lib0000256',
   'plis-73fa3d8c3a6527be6a48': 'https://plisnet.nlpi.edu.tw/Frontend/LibraryFamily/LibraryDetail?LIID=Lib0000260',
@@ -383,6 +382,9 @@ export function libraryCalendar(library: Library): Pick<Library, 'calendarYears'
       const dates = days.map(day => String(month).padStart(2, '0') + '-' + String(day).padStart(2, '0'));
       return closureDates(2026, url, dates, '縣圖公布的分館行事曆休館日');
     });
+    if (calendars === yunlinCalendar2026) {
+      closures.push(...closureDates(2027, url, ['01-01'], '縣圖公布的元旦休館日'));
+    }
     const election = electionClosureRules[library.id];
     const electionDay = closures.find(closure => closure.from === '2026-11-28');
     if (election && electionDay) {
