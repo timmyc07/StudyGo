@@ -2812,6 +2812,8 @@ const taoyuanSeatSystem: Record<string, { url?: string; seats?: number; name?: s
   'plis-5f74f02b42c06b3fc9d9': { seats: 172, note: '另設 8 席筆電區。' },
 };
 
+const nlpiWifi = 'https://www.nlpi.edu.tw/StaticPage/internet-access';
+
 const localStudyWifi: Record<string, string | undefined> = {
   'plis-00bd1306ca6884693919': iTaiwanHotspots,
   'plis-66e53f44f93b7f476b11': iTaiwanHotspots,
@@ -2825,7 +2827,9 @@ const localStudyWifi: Record<string, string | undefined> = {
   'plis-4f772c9702962d95b0f8': iTaiwanHotspots,
   'plis-76fd541d0ef4efcbb6ab': iTaiwanHotspots,
   'plis-f9aa2d362caa1f76eec4': iTaiwanHotspots,
-  'plis-47d9eb53677ef9688a15': 'https://www.nlpi.edu.tw/StaticPage/internet-access',
+  'plis-3832d23bbe5146a74169': nlpiWifi,
+  'plis-ae310f74e5c07b98a13a': nlpiWifi,
+  'plis-47d9eb53677ef9688a15': nlpiWifi,
   'plis-62eb0222ac5626717a13': iTaiwanHotspots,
   'plis-eec71326733024bf68f9': iTaiwanHotspots,
   'plis-5929930cfc61bd687f1f': iTaiwanHotspots,
