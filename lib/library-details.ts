@@ -861,8 +861,8 @@ const localFacilityLists: Record<string, { url: string; facilities: string[] } |
     facilities: ['期刊室', '親子幼兒區', '喜閱兒童區', '影音視聽區', '一般圖書區', '南投縣文學資料館', '陳千武文庫', '4 樓自由閱讀區'],
   },
   'plis-7b95877ab74c89a1e379': {
-    url: 'https://plisnet.nlpi.edu.tw/Frontend/LibraryFamily/LibraryDetail?LIID=Lib0000242',
-    facilities: ['兒童閱覽區', '視聽簡報室', '報紙閱讀區', '期刊閱讀區', '巫永福文庫', '社區研習教室', '網路資源教室'],
+    url: 'https://www.puli.gov.tw/Tag?AspxAutoDetectCookieSupport=1&ID=27',
+    facilities: ['兒童閱覽區', '視聽簡報室', '報紙閱讀區', '期刊閱讀區', '巫永福文庫', '社區研習教室', '網路資源教室', '館內無線網路'],
   },
   'plis-deb1ef0655457767967c': {
     url: nantouEarlyReading, facilities: ['嬰幼兒閱讀專區／書櫃'],
@@ -1705,6 +1705,10 @@ const newTaipeiEquipmentWork = {
   note: '2026 年 11 月 17 日至 12 月 9 日進行公共安全設備汰換，施工期間可能有噪音及異味。',
 };
 const serviceUpdates: Record<string, { url: string; note: string; additionalSource?: string } | undefined> = {
+  'plis-7b95877ab74c89a1e379': {
+    url: 'https://www.puli.gov.tw/Tag/PostDoc?AspxAutoDetectCookieSupport=1&ID=10017',
+    note: '館內檢索電腦週二至週日 09:00–11:50、13:00–17:50 開放，17:30 後停止受理。每次 30 分鐘，無人等候時可續用 30 分鐘。',
+  },
   'plis-b096b4bf57169ce03390': {
     url: 'https://www.library.ntpc.gov.tw/singlehtml/Info?cntId=15d20d9a4b9a4ab8b2a7012aef0ba6dc',
     note: '2026 年 11 月 30 日至 12 月 11 日館內廁所（含無障礙廁所）施工，請至鄰近單位借用。自修室照常開放，鄰近工區的座位可能有噪音或局部管制。',
