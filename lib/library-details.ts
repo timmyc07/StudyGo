@@ -1777,6 +1777,11 @@ const chiayiTemporaryReadingRooms = {
 };
 
 const serviceUpdates: Record<string, { url: string; note: string; additionalSource?: string } | undefined> = {
+  'plis-8258ecedb33967785152': {
+    url: 'https://www.toufen.gov.tw/News_Content.aspx?n=2914&s=654041',
+    additionalSource: 'https://www.toufen.gov.tw/cp.aspx?n=3043',
+    note: '中華路 1082 號館內提供無線網路，可自備設備連線。2 樓設網路資源區。使用公用電腦須憑本人借閱證或有效身分證件登記，每次 60 分鐘，開館日 09:00–17:00 提供服務，16:30 截止登記。',
+  },
   'plis-7b95877ab74c89a1e379': {
     url: 'https://www.puli.gov.tw/Tag/PostDoc?AspxAutoDetectCookieSupport=1&ID=10017',
     note: '館內檢索電腦週二至週日 09:00–11:50、13:00–17:50 開放，17:30 後停止受理。每次 30 分鐘，無人等候時可續用 30 分鐘。',
