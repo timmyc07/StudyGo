@@ -2449,7 +2449,7 @@ export function withLibraryDetail<T extends Library>(library: T, detail: Library
   }
   if (library.id === 'plis-4f656e6f21c469e566ae' && library.address === '嘉義縣水上鄉柳林村80-1號') {
     const address = '嘉義縣水上鄉水上村正義路141號';
-    library = { ...library, address, coordinates: { latitude: 23.42856, longitude: 120.39819 }, fax: undefined };
+    library = { ...library, address, coordinates: { latitude: 23.42856, longitude: 120.39819 }, studyRoom: false, areas: [], fax: undefined };
     detail = { address, url: 'https://www.cycab.gov.tw/wSite/ct?ctNode=5231&mp=1&xItem=13562',
       hours: '臨時服務點週一至週五 08:00–12:00、13:00–17:00，週末及國定假日休息。' };
   }

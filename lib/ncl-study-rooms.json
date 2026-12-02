@@ -35,7 +35,6 @@
   "plis-48e5de0282ee6831ad5e": {"address": "屏東縣枋寮鄉德興路36號", "code": "L3493000", "studyRoom": true},
   "plis-4a539874367204fb4bd3": {"address": "臺南市南化區南化里227之1號", "code": "L3387000", "studyRoom": true},
   "plis-4b6847d140ab7464db3f": {"address": "宜蘭縣五結鄉五結中路一段500號", "code": "L5169000", "studyRoom": true},
-  "plis-4f656e6f21c469e566ae": {"address": "嘉義縣水上鄉柳林村80之1號", "code": "L3346000", "studyRoom": true},
   "plis-4f772c9702962d95b0f8": {"address": "桃園市龜山區頂興路2巷14號3樓", "code": "L5342000", "studyRoom": true},
   "plis-55b26b9872a4f83c0993": {"address": "臺南市山上區南洲里53號", "code": "L3412000", "studyRoom": true},
   "plis-55fd79be7a9db6bbe14d": {"address": "臺東縣綠島鄉南寮村176號", "code": "L3502000", "studyRoom": true},
@@ -77,6 +76,5 @@
   "plis-fb0648ec4fff7472b345": {"address": "基隆市暖暖區東勢街2號4樓", "code": "L5047000", "studyRoom": true},
   "plis-3428641ec78aeb601979": {"address": "臺南市麻豆區興國路11號3、4樓", "code": "L3394000", "studyRoom": true},
   "plis-e2293e37a8a158591761": {"address": "彰化縣大村鄉大橋村慶安路429巷25號", "code": "L5302000", "studyRoom": true},
-  "plis-4f656e6f21c469e566ae": {"address": "嘉義縣水上鄉柳林村80-1號", "code": "L3346000", "studyRoom": true},
   "plis-7ef01c27698fc303f21c": {"address": "嘉義縣竹崎鄉竹崎村中正路96號", "code": "L3341000", "studyRoom": true}
 }
