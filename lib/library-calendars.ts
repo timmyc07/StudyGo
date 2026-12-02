@@ -1,4 +1,5 @@
 import { minutes, type Closure, type Library } from './study.ts';
+import yilanCalendar2026 from './yilan-calendar-2026.json' with { type: 'json' };
 import newTaipeiCalendar2027 from './new-taipei-calendar-2027.json' with { type: 'json' };
 import { kaohsiungStudyRoom } from './kaohsiung-study-rules.ts';
 
@@ -354,16 +355,22 @@ export function libraryCalendar(library: Library): Pick<Library, 'calendarYears'
       }),
     };
   }
-  const cleaning = yilanCleaningRules[library.id];
-  if (cleaning) {
-    const { url, weekday } = cleaning;
-    const reason = weekday === 'tue-fri' ? '月底清館，遇週六、週日或週一提前至週五'
-      : weekday === 5 ? '每月最後一個週五清館' : '每月最後一天清館';
-    const election = electionClosureRules[library.id];
-    return { closures: [
-      ...[2026, 2027].flatMap((year) => monthlyClosures(year, weekday, url, reason)),
-      ...(election ? closureDates(2026, election, ['11-28'], '依館方選舉日休館規定休館') : []),
-    ] };
+  const yilan = (yilanCalendar2026 as Record<string, { department: string; months: number[][] } | undefined>)[library.id];
+  if (yilan) {
+    const url = 'https://library.e-land.gov.tw/wSite/sp?xdUrl=/wSite/ApBlock/Library.jsp&mp=1&orgId=' + yilan.department;
+    const closures = yilan.months.flatMap((days, index) => {
+      const month = index + 1;
+      const dates = days.map(day => String(month).padStart(2, '0') + '-' + String(day).padStart(2, '0'));
+      return closureDates(2026, url, dates, '縣圖公布的分館行事曆休館日');
+    });
+    const cleaning = yilanCleaningRules[library.id];
+    if (cleaning) {
+      const { weekday, url } = cleaning;
+      const reason = weekday === 'tue-fri' ? '月底清館，遇週六、週日或週一提前至週五'
+        : weekday === 5 ? '每月最後一個週五清館' : '每月最後一天清館';
+      closures.push(...monthlyClosures(2027, weekday, url, reason));
+    }
+    return { calendarYears: [2026], closures };
   }
   if (['plis-c45011eb98a75a2b9c10', 'plis-cc40d48dc090e913387c', 'plis-462b4877085902245ddb'].includes(library.id)) {
     const url = 'https://www.lotong.gov.tw/cp.aspx?n=17720';

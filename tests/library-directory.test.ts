@@ -217,7 +217,7 @@ test('專室時段採館方資料，施工閉館可排除查詢', () => {
   assert.equal(gukeng.studyRoom, false);
   assert.equal(gukeng.areas.length, 3);
   assert(gukeng.areas.every(({ kind, slots, equipment }) => kind === 'reading' && slots?.length === 6 && equipment.outlet === false));
-  assert.equal(scheduled.length, 401);
+  assert.equal(scheduled.length, 402);
   const anle = libraries.find(({ id }) => id === 'plis-2065ea3c3619a2597356')!.areas[0];
   assert.deepEqual(anle.unconfirmedWeekdays, [6]);
   assert.equal(anle.slots?.find(({ day }) => day === 5)?.end, minutes('21:00'));
@@ -408,6 +408,9 @@ test('專室時段採館方資料，施工閉館可排除查詢', () => {
   assert.deepEqual(jiaoxi.areas[0].slots?.find(({ day }) => day === 0),
     { day: 0, start: minutes('09:00'), end: minutes('18:00') });
   const yilanCity = libraries.find(({ id }) => id === 'plis-9f7edd85cf79ea635049')!;
+  assert.deepEqual(wujie.calendarYears, [2026]);
+  assert(wujie.closures.some(({ from }) => from === '2026-07-11'));
+  assert(wujie.closures.some(({ from }) => from === '2027-01-29'));
   assert.deepEqual(yilanCity.areas[0].equipment, { laptop: true, outlet: true });
   const zhuangwei = libraries.find(({ id }) => id === 'plis-0f495639312343ec173e')!;
   assert.match(zhuangwei.openingHours!, /08:30–17:00/);
