@@ -1054,9 +1054,10 @@ function kaohsiungReadingSlots(eveningDays: number[]) {
   }));
 }
 const kaohsiungWirelessSeat = {
+  access: 'walk-in',
   equipment: { laptop: true, wifi: true, outlet: true },
-  entryNote: '供自備筆電等裝置上網使用，請勿占位自修。可用高市圖借閱帳號登入，或至櫃檯登記領取當日帳號。',
-};
+  entryNote: '自由入座，供自備筆電等裝置上網使用，請勿占位自修。可用高市圖借閱帳號登入，或至櫃檯登記領取當日帳號。',
+} satisfies Pick<Area, 'access' | 'equipment' | 'entryNote'>;
 const kaohsiungWirelessRules = 'https://www.ksml.edu.tw/form/Details.aspx?Parser=2,8,52,,,,80';
 const kaohsiungWirelessOutletRules = 'https://www.ksml.edu.tw/faq/index.aspx?Parser=27,8,64,,,,,,,,5';
 const kaohsiungBranchReadingRules = 'https://www.ksml.edu.tw/form/Details.aspx?Parser=2%2C8%2C97%2C50%2C%2C%2C1499';
@@ -1184,16 +1185,16 @@ const localAdditionalAreas: Record<string, Area | Area[] | undefined> = {
     sources: [newTaipeiHoursSource, 'https://www.library.ntpc.gov.tw/branch/libraryBranch/detail/8aa9646575074db0a99c641a5f029ddb?branchId=12a6af39e58141d48e4af250720ba636'],
   },
   'plis-216cea038dcd5ebbfa28': {
-    name: '2 樓無線上網區', kind: 'reading', slots: kaohsiungReadingSlots([2, 3, 4, 5, 6]), access: null, ...kaohsiungWirelessSeat,
-    sources: ['https://www.ksml.edu.tw/lib/content/index.aspx?Parser=1,53,544,537', kaohsiungWirelessOutletRules, kaohsiungWirelessRules],
+    name: '2 樓無線上網區', kind: 'reading', slots: kaohsiungReadingSlots([2, 3, 4, 5, 6]), ...kaohsiungWirelessSeat,
+    sources: ['https://www.ksml.edu.tw/lib/content/index.aspx?Parser=1,53,544,537', kaohsiungWirelessOutletRules, kaohsiungWirelessRules, kaohsiungBranchReadingRules],
   },
   'plis-9f200d6bbcb863c3920a': {
-    name: '3 樓無線上網區', kind: 'reading', slots: kaohsiungReadingSlots([2, 3, 4, 5, 6]), access: null, ...kaohsiungWirelessSeat,
-    sources: ['https://www.ksml.edu.tw/lib/content/index.aspx?Parser=1,65,676,669', kaohsiungWirelessOutletRules, kaohsiungWirelessRules],
+    name: '3 樓無線上網區', kind: 'reading', slots: kaohsiungReadingSlots([2, 3, 4, 5, 6]), ...kaohsiungWirelessSeat,
+    sources: ['https://www.ksml.edu.tw/lib/content/index.aspx?Parser=1,65,676,669', kaohsiungWirelessOutletRules, kaohsiungWirelessRules, kaohsiungBranchReadingRules],
   },
   'plis-3f58876c12dd20557b26': {
-    name: '1 樓無線上網區', kind: 'reading', slots: kaohsiungReadingSlots([2, 3, 4, 5, 6]), access: null, ...kaohsiungWirelessSeat,
-    sources: ['https://www.ksml.edu.tw/lib/content/index.aspx?Parser=1,48,489,482', kaohsiungWirelessOutletRules, kaohsiungWirelessRules],
+    name: '1 樓無線上網區', kind: 'reading', slots: kaohsiungReadingSlots([2, 3, 4, 5, 6]), ...kaohsiungWirelessSeat,
+    sources: ['https://www.ksml.edu.tw/lib/content/index.aspx?Parser=1,48,489,482', kaohsiungWirelessOutletRules, kaohsiungWirelessRules, kaohsiungBranchReadingRules],
   },
   'plis-e7aaecf3515c7452935c': {
     name: '2 樓筆電使用區', kind: 'reading', slots: libraryStudyHours('plis-e7aaecf3515c7452935c')!.slots, access: 'walk-in',
@@ -1275,9 +1276,9 @@ const localAdditionalAreas: Record<string, Area | Area[] | undefined> = {
   'plis-38b264704ba919b0a591': [
     { name: '2 樓閱讀區', kind: 'reading', seats: 30, slots: kaohsiungReadingSlots([2, 3, 4, 5]), access: null, equipment: {},
       sources: [kaohsiungHoursSource, 'https://www.ksml.edu.tw/lib/content/index.aspx?Parser=1,72,753,746'] },
-    { name: '2 樓無線上網區', kind: 'reading', seats: 6, slots: kaohsiungReadingSlots([2, 3, 4, 5]), access: null, ...kaohsiungWirelessSeat,
+    { name: '2 樓無線上網區', kind: 'reading', seats: 6, slots: kaohsiungReadingSlots([2, 3, 4, 5]), ...kaohsiungWirelessSeat,
       sources: ['https://www.ksml.edu.tw/lib/content/index.aspx?Parser=1,72,753,746',
-        kaohsiungWirelessOutletRules, kaohsiungWirelessRules] },
+        kaohsiungWirelessOutletRules, kaohsiungWirelessRules, kaohsiungBranchReadingRules] },
   ],
   'plis-10ddca249245164caff7': {
     name: '4 樓閱覽區', kind: 'reading', seats: 50, slots: kaohsiungReadingSlots([2, 3, 4, 5]), access: null, equipment: {},
@@ -1532,8 +1533,8 @@ const localAdditionalAreas: Record<string, Area | Area[] | undefined> = {
       access: null, equipment: {},
       sources: ['https://www.ksml.edu.tw/lib/content/index.aspx?Parser=1,41,411,405',
         'https://youth.ksml.edu.tw/content/index?Parser=1,4,45,26'] },
-    { name: '4 樓無線上網室', kind: 'reading', slots: kaohsiungReadingSlots([]), access: null, ...kaohsiungWirelessSeat,
-      sources: ['https://www.ksml.edu.tw/lib/content/index.aspx?Parser=1,41,412,405', kaohsiungWirelessOutletRules, kaohsiungWirelessRules] },
+    { name: '4 樓無線上網室', kind: 'reading', slots: kaohsiungReadingSlots([]), ...kaohsiungWirelessSeat,
+      sources: ['https://www.ksml.edu.tw/lib/content/index.aspx?Parser=1,41,412,405', kaohsiungWirelessOutletRules, kaohsiungWirelessRules, kaohsiungBranchReadingRules] },
   ],
   'plis-fe9c622fb1bdd5279ec1': {
     name: '2 樓閱覽區', kind: 'reading', seats: 20,
