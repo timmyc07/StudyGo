@@ -2450,7 +2450,8 @@ const announcedLibraries: (Library & { city: string })[] = [
     facilities: ['嬰幼兒圖書區', '館內閱覽區', '書報區', '安靜自修區', '親子閱讀區'],
     accessNote: '試營運開放館內閱覽，暫停外借、預約、還書、通閱、檢索電腦及視聽設備服務。2026 年 11 月 13 日至 15 日限時 24 小時開放。試營運諮詢可洽竹北市公所總機 03-5515919。',
     studyRoom: true,
-    areas: [{ name: '安靜自修區', kind: 'quiet', slots: null, access: null, equipment: {}, sources: [stellarSpace] }],
+    areas: [{ name: '安靜自修區', kind: 'quiet', slots: null, access: 'walk-in', equipment: {},
+      entryNote: hsinchuReadingSeatNote, sources: [stellarSpace, stellarOpening, hsinchuCountyRules] }],
     closures: [],
   },
 ];
