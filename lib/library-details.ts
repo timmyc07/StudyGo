@@ -1096,6 +1096,11 @@ const taimaliRules = 'https://www.taimali.gov.tw/home/index.php/2020-04-16-07-15
 const taimaliReadingSlots = libraryStudyHours('plis-949d8708d5597baaf12e')!.slots;
 const taoyuanCultureWifi = 'https://culture.tycg.gov.tw/News_Content.aspx?n=11129&s=1470563';
 const localAdditionalAreas: Record<string, Area | Area[] | undefined> = {
+  'plis-12709174f1c9a6d7c4c1': {
+    name: '4 樓大眾閱讀區', kind: 'reading', access: null, equipment: {},
+    slots: [0, 2, 3, 4, 5, 6].map((day) => ({ day, start: minutes('09:00'), end: minutes('17:00') })),
+    sources: ['https://www.nthcc.gov.tw/A7_6/content/210'],
+  },
   'plis-16f42e8535b3da2a2fd2': {
     name: '1 樓期刊閱報區', kind: 'reading', access: null, slots: null, equipment: { wifi: true },
     sources: ['https://lib.ylccb.gov.tw/wSite/sp?ctNode=6218&mp=1&orgId=014&xdUrl=%2FwSite%2FApBlock%2FLibrary.jsp'],
