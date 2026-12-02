@@ -3,6 +3,7 @@ import { minutes, type Slot } from './study.ts';
 type WeeklyRange = [days: string, start: string, end: string];
 type StudyHours = { name: string; ranges: WeeklyRange[]; url?: string };
 
+const newTaipeiEvening: WeeklyRange[] = [['23456', '08:30', '21:00'], ['01', '08:30', '17:00']];
 const standardTaoyuan: WeeklyRange[] = [['23456', '08:30', '21:00'], ['01', '08:30', '17:00']];
 const shortTaoyuan: WeeklyRange[] = [['0123456', '08:30', '17:00']];
 const hsinchuRules = 'https://library.hccg.gov.tw/chhcml/app/data/view?id=18&module=userTerm&serno=b39fff74-7075-46ee-85c5-dee460b6f208';
@@ -46,20 +47,28 @@ const studyHours: Record<string, StudyHours | undefined> = {
     url: 'https://plisnet.nlpi.edu.tw/Frontend/LibraryFamily/LibraryDetail?LIID=Lib0000195',
   },
   'plis-8dca4ce01e0cbd22d089': {
-    name: '3 樓閱覽自修區', ranges: [],
+    name: '3 樓閱覽自修區', ranges: newTaipeiEvening,
     url: 'https://www.library.ntpc.gov.tw/branch/libraryBranch/detail/8aa9646575074db0a99c641a5f029ddb?branchId=bf4bb431f2664f10bae45978b4832954',
   },
   'plis-8eaae46ec5451900d003': {
-    name: '2 樓閱覽暨自修區', ranges: [],
+    name: '2 樓閱覽暨自修區', ranges: newTaipeiEvening,
     url: 'https://www.library.ntpc.gov.tw/branch/libraryBranch/detail/8aa9646575074db0a99c641a5f029ddb?branchId=69aa68e76c614169aeea5f032dcf5c62',
   },
   'plis-8716facbfc53c13918c1': {
-    name: '4 樓閱覽暨自修區', ranges: [],
+    name: '4 樓閱覽暨自修區', ranges: newTaipeiEvening,
     url: 'https://www.library.ntpc.gov.tw/branch/libraryBranch/detail/8aa9646575074db0a99c641a5f029ddb?branchId=1760f0ecd830481aae90dc6cbde7a4c4',
   },
   'plis-6d00200944a62fe5325d': {
-    name: '3 樓閱覽暨自修區', ranges: [],
+    name: '3 樓閱覽暨自修區', ranges: newTaipeiEvening,
     url: 'https://www.library.ntpc.gov.tw/branch/libraryBranch/detail/8aa9646575074db0a99c641a5f029ddb?branchId=c9baa76a62c14087b16cd8f8a1e7bba4',
+  },
+  'plis-bd1ae9a8fe9b769cd7e7': {
+    name: '2 樓自修閱覽室', ranges: newTaipeiEvening,
+    url: 'https://www.library.ntpc.gov.tw/branch/libraryBranch/detail/8aa9646575074db0a99c641a5f029ddb?branchId=a0aa6231771f4746b8523c02ee652977',
+  },
+  'plis-8616f8eb019058a7080c': {
+    name: '2 樓自修閱覽區', ranges: newTaipeiEvening,
+    url: 'https://www.library.ntpc.gov.tw/branch/libraryBranch/detail/8aa9646575074db0a99c641a5f029ddb?branchId=7ce26c583dfd45f896e4f02548c888f5',
   },
   'plis-6ce77ef085504435e7e7': {
     name: '藝文自修區', ranges: [],
@@ -78,7 +87,7 @@ const studyHours: Record<string, StudyHours | undefined> = {
     url: 'https://www.library.ntpc.gov.tw/branch/libraryBranch/detail/8aa9646575074db0a99c641a5f029ddb?branchId=5567ce3bc59f4f25bc585e805c4fdcfb',
   },
   'plis-6795e066a4aada80de3b': {
-    name: '3 樓自修閱覽區', ranges: [],
+    name: '3 樓自修閱覽區', ranges: [['0123456', '08:30', '17:00']],
     url: 'https://www.library.ntpc.gov.tw/branch/libraryBranch/detail/8aa9646575074db0a99c641a5f029ddb?branchId=98439f27b16c43298a0f0c1a55373dde',
   },
   'plis-980d010f6445faec01ae': {
