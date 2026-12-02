@@ -255,7 +255,7 @@ const studyHours: Record<string, StudyHours | undefined> = {
     name: '自修室', ranges: [], url: 'https://libstat.ncl.edu.tw/libraryDataDetail/L3457000',
   },
   'plis-50a85fd5bd2678f089ba': {
-    name: '1 樓自修室', ranges: [],
+    name: '1 樓自修室', ranges: [['0123456', '08:00', '22:00']],
     url: 'https://www.cultural.pthg.gov.tw/library/cp.aspx?n=CDFE6D1C65C796B9&s=E90637FFE06B2379',
   },
   'plis-097a437159f6a1d10c32': {
@@ -436,8 +436,22 @@ const studyHours: Record<string, StudyHours | undefined> = {
     name: 'B1 溫書窩', ranges: [['23456', '08:30', '21:00'], ['0', '08:30', '17:30']],
     url: 'https://www.tnpl.tn.edu.tw/n14721285094990013329/n1Content',
   },
-  'plis-421acf277000ebf61419': { name: '自修室', ranges: [['23456', '08:00', '22:00'], ['0', '08:00', '17:00']] },
-  'plis-b8bd9cf1d6684cef5d51': { name: '自修室', ranges: [['023456', '09:00', '20:00']] },
+  'plis-421acf277000ebf61419': {
+    name: '2 樓自修室', ranges: [['23456', '08:00', '22:00'], ['0', '08:00', '17:00']],
+    url: 'https://www.cultural.pthg.gov.tw/library/cp.aspx?n=CDFE6D1C65C796B9&s=7529937011532AE6',
+  },
+  'plis-e60fc801b70b3694e168': {
+    name: '2 樓自修室', ranges: [['23456', '08:00', '21:45'], ['0', '08:00', '17:00']],
+    url: 'https://www.cultural.pthg.gov.tw/library/cp.aspx?n=CDFE6D1C65C796B9&s=8FBA4D4E79115A99',
+  },
+  'plis-b8bd9cf1d6684cef5d51': {
+    name: '地下室自修室', ranges: [],
+    url: 'https://www.cultural.pthg.gov.tw/library/cp.aspx?n=CDFE6D1C65C796B9&s=A801D599DAF65CA6',
+  },
+  'plis-1134a5363ae37dec5d31': {
+    name: '2 樓自修室', ranges: [],
+    url: 'https://www.cultural.pthg.gov.tw/library/cp.aspx?n=CDFE6D1C65C796B9&s=C07B5AD700A95E69',
+  },
   'plis-387900bcde6ccbe06570': { name: '3 樓閱讀自習室', ranges: [] },
   'plis-3dc026b916c043fe287e': {
     name: '1 樓閱覽區（整修期間）', ranges: [['023456', '08:00', '17:00']],

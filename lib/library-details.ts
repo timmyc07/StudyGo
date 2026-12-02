@@ -1997,7 +1997,7 @@ const serviceUpdates: Record<string, { url: string; note: string; additionalSour
   },
   'plis-50a85fd5bd2678f089ba': {
     url: 'https://www.cultural.pthg.gov.tw/library/cp.aspx?n=CDFE6D1C65C796B9&s=E90637FFE06B2379',
-    note: '縣府館舍頁列有 1 樓自修室，約 64 席。國家圖書館館別統計列為無自修室，使用時段請洽館方。',
+    note: '1 樓自修室約 64 席，每天 08:00–22:00 開放，國定假日休息。圖書室另依週二至週六的時段開放。',
   },
   'plis-bb7748d0af74c7cc9180': {
     url: fuyingConstruction,
@@ -2988,6 +2988,14 @@ function localStudyRoom(id: string, area: Area): Area {
       },
       sources: [...area.sources, 'https://www.library.ntpc.gov.tw/singlehtml/Info?cntId=931dcf222e9d45cd9b0a06c62b55d18c'],
     };
+  }
+  if (id === 'plis-e60fc801b70b3694e168') {
+    return { ...area, entryNote: '館方社群列週二至週六開放至 21:45，縣府館舍頁列至 22:00。晚間查詢採 21:45。',
+      sources: [...area.sources, 'https://www.globgov.com/TW/Pingting/1642868475973140/潮州鎮立圖書館'] };
+  }
+  if (id === 'plis-b8bd9cf1d6684cef5d51') {
+    return { ...area, entryNote: '縣府館舍頁標示地下室自修室暫不開放，恢復日期請洽館方。',
+      closures: [{ from: '2026-12-02', reason: '縣府館舍頁標示自修室暫不開放。', url: area.sources[0] }] };
   }
   if (id === 'plis-9d70717f141dbff4f2b6') return { ...area, seats: 38 };
   const newTaipei = newTaipeiStudySeats[id];

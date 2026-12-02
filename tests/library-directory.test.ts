@@ -217,7 +217,14 @@ test('專室時段採館方資料，施工閉館可排除查詢', () => {
   assert.equal(gukeng.studyRoom, false);
   assert.equal(gukeng.areas.length, 3);
   assert(gukeng.areas.every(({ kind, slots, equipment }) => kind === 'reading' && slots?.length === 6 && equipment.outlet === false));
-  assert.equal(scheduled.length, 327);
+  assert.equal(scheduled.length, 328);
+  const ligang = libraries.find(({ id }) => id === 'plis-b8bd9cf1d6684cef5d51')!;
+  assert(ligang.areas[0].closures?.some(({ from, url }) => from === '2026-12-02' && url.includes('A801D599')));
+  assert.equal(ligang.areas[0].slots, null);
+  const neipu = libraries.find(({ id }) => id === 'plis-50a85fd5bd2678f089ba')!;
+  assert.equal(neipu.areas[0].slots?.length, 7);
+  const chaozhou = libraries.find(({ id }) => id === 'plis-e60fc801b70b3694e168')!;
+  assert.equal(chaozhou.areas[0].slots?.find(({ day }) => day === 2)?.end, minutes('21:45'));
   const shuangxi = libraries.find(({ id }) => id === 'plis-85f7a6ce9e0a4091966e')!;
   const shuangxiStudy = shuangxi.areas.find(({ kind }) => kind === 'study')!;
   const shuangxiCafe = shuangxi.areas.find(({ kind }) => kind === 'reading')!;
