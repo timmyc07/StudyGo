@@ -1150,9 +1150,9 @@ const localAdditionalAreas: Record<string, Area | Area[] | undefined> = {
     sources: ['https://www.cycab.gov.tw/wSite/ct?ctNode=6267&mp=1&xItem=9931'],
   },
   'plis-ebb42497618c005f1223': {
-    name: '一般閱覽座位', kind: 'reading', slots: null, access: 'walk-in', equipment: {},
+    name: '一般閱覽座位', kind: 'reading', slots: newTaipeiReadingSlots('21:00'), access: 'walk-in', equipment: {},
     entryNote: '自由入座，請勿預佔。納入座位管理系統的座位及空間另依各區規則。',
-    sources: ['https://www.library.ntpc.gov.tw/singlehtml/e81f432c17614ea4b732e114c365e29b?cntId=05f2edcca862459391c398d20c470a05'],
+    sources: [newTaipeiHoursSource, 'https://www.library.ntpc.gov.tw/singlehtml/e81f432c17614ea4b732e114c365e29b?cntId=05f2edcca862459391c398d20c470a05'],
   },
   'plis-1b4fab4fae6901d46c23': {
     name: '一般閱覽座位', kind: 'reading', slots: null, access: 'walk-in', equipment: {},
@@ -1792,6 +1792,10 @@ const keelungExtendedHours = {
   supersedesDirectory: true,
 } as const;
 const localHours: Record<string, { url: string; hours: string; studyRoom?: boolean; supersedesDirectory?: true } | undefined> = {
+  'plis-ebb42497618c005f1223': {
+    hours: '週二至週六 08:30–21:00，週日、週一 08:30–17:00。1 樓及 4 樓自修室閉館後不開放夜讀。',
+    supersedesDirectory: true, url: 'https://newtaipei.travel/zh-tw/attractions/detail/400300',
+  },
   'plis-6d00200944a62fe5325d': {
     url: 'https://www.library.ntpc.gov.tw/singlehtml/be937c4bcb74427ca3d3c8fd5b4704b9',
     hours: '週二至週六 08:30–21:00，週日及週一 08:30–17:00。每月最後一個週四及國定假日休館。臨櫃借還書於閉館前 30 分鐘停止。',

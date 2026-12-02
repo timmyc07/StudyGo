@@ -10,6 +10,10 @@ const hsinchuLate: WeeklyRange[] = [['2345', '09:00', '21:00'], ['06', '09:00', 
 
 // 館舍詳情明列的專室時段。各範圍以 0 至 6 代表週日至週六。
 const studyHours: Record<string, StudyHours | undefined> = {
+  'plis-ebb42497618c005f1223': {
+    name: '4 樓自修室', ranges: [['23456', '08:30', '21:00'], ['01', '08:30', '17:00']],
+    url: 'https://newtaipei.travel/zh-tw/attractions/detail/400300',
+  },
   'plis-b00be5c51c040d2df953': {
     name: 'B 棟 2 樓自習室', ranges: [['023456', '08:00', '21:00']],
     url: 'https://www.dadun.culture.taichung.gov.tw/TCDCCFrontend/SpaceGuide/DadunCenterGuide',

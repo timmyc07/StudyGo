@@ -83,6 +83,10 @@ const xindianInventoryDates: Record<string, string[] | undefined> = {
 };
 const sanzhiTransitionUrl = 'https://www.library.ntpc.gov.tw/branch/libraryBranch/detail/8aa9646575074db0a99c641a5f029ddb?branchId=6818c805a79440a193f8c5c43cf823d2';
 const newTaipeiServiceClosures: Record<string, Closure[] | undefined> = {
+  'plis-2f2978ce3cdb2b79f6ef': [
+    { from: '2026-11-30', until: '2027-01-03', reason: '公安改善工程期間閉館。臨時櫃檯提供還書、辦證及預約取書，週二至週六 08:30–21:00，週日、週一 08:30–17:00。',
+      url: 'https://www.library.ntpc.gov.tw/singlehtml/Info?cntId=5a00978d68444dce86199c6cd0529389' },
+  ],
   'plis-38c1c05b0d447cb39563': [
     { from: '2026-12-04', until: '2026-12-07', reason: '公安改善工程期間閉館，6 樓電梯廳提供還書、辦證及預約取書。',
       url: 'https://www.library.ntpc.gov.tw/singlehtml/Info?cntId=9769f258b83943ff927c76b157792782' },
