@@ -1552,6 +1552,21 @@ const localAdditionalAreas: Record<string, Area | Area[] | undefined> = {
     access: null, equipment: {},
     sources: ['https://lib.bocach.gov.tw/cp.aspx?n=1218'],
   },
+  'plis-0a0cb9e669998c949020': {
+    name: '1 樓開架閱讀室', kind: 'reading', access: 'walk-in', equipment: {},
+    slots: [2, 3, 4, 5, 6].flatMap((day) => [
+      { day, start: minutes('08:00'), end: minutes('12:00') },
+      { day, start: minutes('13:00'), end: minutes('17:00') },
+    ]),
+    entryNote: hsinchuReadingSeatNote,
+    sources: [hsinchuCountyRules, 'https://hcplibrary.hchcc.gov.tw/wSite/sp?orgId=003&xdUrl=%2FwSite%2FApBlock%2FLibrary.jsp'],
+  },
+  'plis-6937f16a63ea043f0527': {
+    name: '2 樓一般閱覽區', kind: 'reading', access: 'walk-in', equipment: {},
+    slots: [0, 2, 3, 4, 5, 6].map((day) => ({ day, start: minutes('08:00'), end: minutes('17:00') })),
+    entryNote: hsinchuReadingSeatNote,
+    sources: [hsinchuCountyRules, 'https://hcplibrary.hchcc.gov.tw/wSite/sp?orgId=005&xdUrl=%2FwSite%2FApBlock%2FLibrary.jsp'],
+  },
   'plis-6f3ad22dfc7825bfbbe5': {
     name: '2 樓閱讀區', kind: 'reading', access: 'walk-in', equipment: {},
     slots: [0, 2, 3, 4, 5, 6].map((day) => ({
