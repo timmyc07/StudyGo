@@ -14,6 +14,11 @@ const wanluanTemporaryClosure = 'https://www.globgov.com/TW/Wanluan/141415140557
 const wanrongTemporaryService = 'https://www.wanrung.gov.tw/News_Content.aspx?n=11750&s=209430';
 const ruisuiTemporaryService = 'https://www.juisui.gov.tw/News_Content.aspx?n=3419&s=204355';
 const buildingClosures: Record<string, Library['closures'][number] | undefined> = {
+  'plis-fd6e00ddec2e11b087ad': {
+    from: '2026-08-20', until: '2027-03-31',
+    reason: '繪本館原址因耐震補強工程閉館，臨時櫃台設於斗六市多功能社會福利大樓，通閱服務暫停。',
+    url: 'https://library-dl.yunlin.gov.tw/News_Content.aspx?n=9704&s=602642',
+  },
   'plis-9cc6fe4291e642996d87': {
     from: '2026-09-29', until: '2026-12-31',
     reason: '市場大樓停電，善化區圖書館原館閉館至 12 月 31 日。10 月 1 日起，東關頂街聯合里活動中心 1 樓臨時櫃檯提供取預約書、還書及辦證服務。',
@@ -265,6 +270,10 @@ const localFacilityLists: Record<string, { url: string; facilities: string[] } |
   'plis-2b1932820682ee253f7e': {
     url: 'https://plisnet.nlpi.edu.tw/Frontend/LibraryFamily/LibraryDetail?LIID=Lib0000506',
     facilities: ['圖書閱覽區', '兒童閱覽區', '網路電腦區'],
+  },
+  'plis-eba660fa2d6d95ae3ae1': {
+    url: 'https://lib.ylccb.gov.tw/wSite/sp?ctNode=6218&mp=1&orgId=023&xdUrl=%2FwSite%2FApBlock%2FLibrary.jsp',
+    facilities: ['1 樓嬰幼兒閱讀區', '1 樓兒童閱讀區', '1 樓樂齡及期刊報紙閱讀區', '2 樓青少年閱讀區', '2 樓動漫區', '2 樓電腦網路區'],
   },
   'plis-fd6e00ddec2e11b087ad': {
     url: 'https://library-dl.yunlin.gov.tw/cp.aspx?n=9679',
