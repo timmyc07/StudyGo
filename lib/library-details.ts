@@ -1104,6 +1104,12 @@ const taimaliRules = 'https://www.taimali.gov.tw/home/index.php/2020-04-16-07-15
 const taimaliReadingSlots = libraryStudyHours('plis-949d8708d5597baaf12e')!.slots;
 const taoyuanCultureWifi = 'https://culture.tycg.gov.tw/News_Content.aspx?n=11129&s=1470563';
 const localAdditionalAreas: Record<string, Area | Area[] | undefined> = {
+  'plis-4b5e39e13cd44319599f': {
+    name: '2 樓筆電區', kind: 'reading', seats: 4, slots: newTaipeiReadingSlots('21:00'), access: null,
+    equipment: { laptop: true, outlet: true, wifi: true },
+    entryNote: '自備筆電、平板或智慧型手機者優先使用。',
+    sources: [newTaipeiHoursSource, 'https://www.library.ntpc.gov.tw/branch/libraryBranch/detail/8aa9646575074db0a99c641a5f029ddb?branchId=38856979fb6240dab5705b60f0daf36d'],
+  },
   'plis-aadc3dc00e5a64262aae': {
     name: '3 樓一般閱覽區', kind: 'reading', slots: newTaipeiReadingSlots('21:00'), access: null,
     equipment: { laptop: true, outlet: true, wifi: true }, entryNote: '每個閱覽席都有插座及無線網路。使用筆電請勿干擾其他讀者。',
