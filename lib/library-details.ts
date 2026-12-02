@@ -1109,6 +1109,15 @@ const taimaliRules = 'https://www.taimali.gov.tw/home/index.php/2020-04-16-07-15
 const taimaliReadingSlots = libraryStudyHours('plis-949d8708d5597baaf12e')!.slots;
 const taoyuanCultureWifi = 'https://culture.tycg.gov.tw/News_Content.aspx?n=11129&s=1470563';
 const localAdditionalAreas: Record<string, Area | Area[] | undefined> = {
+  'plis-f69821d5ca7dbea81296': {
+    name: '期刊書報區', kind: 'reading', access: null, equipment: { wifi: true },
+    slots: [0, 3, 4, 5, 6].map(day => ({
+      day, start: minutes('09:00'), end: minutes(day === 0 || day === 6 ? '17:00' : '19:00'),
+    })),
+    entryNote: '週一、週二、國定假日及每月最後一個週五清潔日休館，特殊開放依館方公告。',
+    sources: ['https://www.tnpl.tn.edu.tw/Page/EachPavilionIndex.aspx?id=u5413489121787528619',
+      'https://www.tnpl.tn.edu.tw/u5697377046225581127/a1', 'https://www.tnpl.tn.edu.tw/u4921040523841413397/a1'],
+  },
   'plis-c815a0be3c424a669f14': {
     name: '9 樓筆記型電腦區', kind: 'reading', slots: null, access: 'walk-in', entryDocuments: 'unknown', equipment: { laptop: true, outlet: true },
     sources: ['https://tpml.gov.taipei/News_Content.aspx?n=4F66F55F388033A7&s=4EEDC7CB3FB6C19E', taipeiReadingRules],
