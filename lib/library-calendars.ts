@@ -152,6 +152,8 @@ const electionClosureRules: Record<string, string> = {
   'plis-34ea4e3647b8191ffef9': 'https://plisnet.nlpi.edu.tw/Frontend/LibraryFamily/LibraryDetail?LIID=Lib0000307',
 };
 const yearEndHolidayRules: Record<string, string | undefined> = {
+  'plis-cf8f59d429a9ca2188f7': 'https://hcplibrary.hchcc.gov.tw/wSite/sp?orgId=007&xdUrl=%2FwSite%2FApBlock%2FLibrary.jsp',
+  'plis-946f82daf9ca97d241ba': 'https://hcplibrary.hchcc.gov.tw/wSite/sp?orgId=010&xdUrl=%2FwSite%2FApBlock%2FLibrary.jsp',
   'plis-e641450483afbb290910': 'https://plisnet.nlpi.edu.tw/Frontend/LibraryFamily/LibraryDetail?LIID=Lib0000442',
   'plis-71debe76739635a0cacc': 'https://plisnet.nlpi.edu.tw/Frontend/LibraryFamily/LibraryDetail?LIID=Lib0000450',
   'plis-24d66dc05128f8f7593d': 'https://plisnet.nlpi.edu.tw/Frontend/LibraryFamily/LibraryDetail?LIID=Lib0000311',
