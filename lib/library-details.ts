@@ -2447,6 +2447,13 @@ export function withLibraryDetail<T extends Library>(library: T, detail: Library
         'https://www.juisui.gov.tw/News_Content.aspx?n=1552&s=206683&sms=9855'] };
     detail = { address, url: ruisuiTemporaryService };
   }
+  if (library.id === 'plis-de863fe06ace49835a69' && library.address === '嘉義縣中埔鄉中埔村128-2號') {
+    const address = '嘉義縣中埔鄉中埔村128號之8（嘉檳文化館）';
+    library = { ...library, address, coordinates: undefined, fax: undefined,
+      facilities: ['臨時借還書服務'], areas: [],
+      accessNote: '臨時館提供新書外借、還書及他館預約書與通閱書取書服務。自修座位尚待確認。' };
+    detail = { address, url: 'https://www.cycab.gov.tw/wSite/ct?ctNode=5239&mp=1&xItem=13457' };
+  }
   if (library.id === 'plis-4f656e6f21c469e566ae' && library.address === '嘉義縣水上鄉柳林村80-1號') {
     const address = '嘉義縣水上鄉水上村正義路141號';
     library = { ...library, address, coordinates: { latitude: 23.42856, longitude: 120.39819 }, studyRoom: false, areas: [], fax: undefined };
