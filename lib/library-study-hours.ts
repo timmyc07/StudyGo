@@ -305,7 +305,7 @@ const studyHours: Record<string, StudyHours | undefined> = {
     name: '2 樓自修教室', ranges: [], url: 'https://www.nlpi.edu.tw/FileDownLoad/LibraryPublication/20210330155249782388904.pdf#page=2',
   },
   'plis-4b6847d140ab7464db3f': {
-    name: '2 樓自習區', ranges: [], url: 'https://ilwct.e-land.gov.tw/cp.aspx?n=6620',
+    name: '2 樓自習區', ranges: [['2345', '08:30', '20:00'], ['06', '08:30', '17:00']], url: 'https://ilwct.e-land.gov.tw/cp.aspx?n=6620',
   },
   'plis-9bee8536cf45c910547b': {
     name: '2 樓研習教室', ranges: [], url: 'https://www.sanshing.gov.tw/cp.aspx?n=5799&s=2587',

@@ -1084,6 +1084,7 @@ const kaohsiungMainReadingRules = 'https://www.ksml.edu.tw/form/Details.aspx?Par
 const jinshanLibrary = 'https://www.library.ntpc.gov.tw/branch/libraryBranch/detail/8aa9646575074db0a99c641a5f029ddb?branchId=099812be491c45e59238adcaf69d3443';
 const fengbinLibrary = 'https://www.feng-bin.gov.tw/News.aspx?n=34748&sms=26484';
 const yuliSeatNote = '使用筆電須自備電池，館內不供電。離座逾 30 分鐘未歸，館方得取消該座位的使用權。';
+const wujieCountyDirectory = 'https://library.e-land.gov.tw/wSite/sp?xdUrl=/wSite/ApBlock/Library.jsp&orgId=010&mp=1&idPath=5217_5222_5236';
 const yuliLibrary = 'https://www.hlyl.gov.tw/cl.aspx?n=20261';
 const yuliReadingRules = 'https://www.hlyl.gov.tw/cl.aspx?n=21246';
 const fuyingConstruction = 'https://www.library.ntpc.gov.tw/singlehtml/Info?cntId=1da385d409b34035a99acb2ca0a6237a';
@@ -2122,6 +2123,10 @@ const keelungExtendedHours = {
   supersedesDirectory: true,
 } as const;
 const localHours: Record<string, { url: string; hours: string; studyRoom?: boolean; supersedesDirectory?: true } | undefined> = {
+  'plis-4b6847d140ab7464db3f': {
+    url: wujieCountyDirectory, supersedesDirectory: true,
+    hours: '週二至週五 08:30–20:00，週六、日 08:30–17:00。週一、每月最後一個星期五及國定假日休館。',
+  },
   'plis-f69821d5ca7dbea81296': {
     url: 'https://tkcc.tnc.gov.tw/Visit/OpenTime.htm', supersedesDirectory: true,
     hours: '週三至週五 09:00–19:00，週六、日 09:00–17:00。週一、週二、國定假日及每月最後一個週五清潔日休館。',
@@ -3175,7 +3180,8 @@ function localStudyRoom(id: string, area: Area): Area {
         'https://www.cna.com.tw/postwrite/chi/347529', iTaiwanHotspots] };
   }
   if (id === 'plis-4b6847d140ab7464db3f') {
-    return { ...area, entryNote: '自習區專用開放時段請向館方確認。' };
+    return { ...area, entryNote: '鄉公所列自習區在 2 樓。國資圖名錄列自習及閱覽兩區週二至週日開放，週末依縣圖公告於 17:00 閉館。',
+      sources: [...area.sources, wujieCountyDirectory, 'https://plisnet.nlpi.edu.tw/Frontend/LibraryFamily/LibraryDetail?LIID=Lib0000484'] };
   }
   if (taoyuanWalkInStudyRooms.has(id)) {
     area = { ...area, access: 'walk-in', entryNote: taoyuanReadingSeatNote,
