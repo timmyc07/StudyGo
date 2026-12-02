@@ -194,7 +194,7 @@ test('專室時段採館方資料，施工閉館可排除查詢', () => {
   assert.match(banqiao.openingHours!, /臨時據點/);
   const gongliao = libraries.find(({ id }) => id === 'plis-5700fc946f2296c185af')!;
   assert(gongliao.closures.some(({ from, until }) => from === '2026-08-27' && until === '2027-01-06'));
-  assert.equal(scheduled.length, 265);
+  assert.equal(scheduled.length, 269);
   const shanhua = libraries.find(({ id }) => id === 'plis-9cc6fe4291e642996d87')!;
   assert(shanhua.closures.some(({ from, until }) => from === '2026-09-29' && until === '2026-12-31'));
   const newTaipeiMain = libraries.find(({ id }) => id === 'plis-ebb42497618c005f1223')!;

@@ -1224,7 +1224,11 @@ const localAdditionalAreas: Record<string, Area | Area[] | undefined> = {
     sources: ['https://kllib.klcg.gov.tw/cp.aspx?n=7936', keelungLibraryPolicy],
   },
   'plis-7d3a7de84e59a626b045': ['2 樓閱讀室', '地下 1 樓閱讀室'].map((name): Area => ({
-    name, kind: 'reading', slots: null, access: null, equipment: {},
+    name, kind: 'reading', access: null, equipment: {},
+    slots: [
+      ...[2, 3, 4, 5].map((day) => ({ day, start: minutes('08:00'), end: minutes('20:00') })),
+      ...[0, 6].map((day) => ({ day, start: minutes('09:00'), end: minutes('17:00') })),
+    ],
     entryNote: '離座逾 30 分鐘未歸，館方得取消該座位的使用權。',
     sources: [yuliLibrary, yuliReadingRules],
   })),
@@ -1252,8 +1256,16 @@ const localAdditionalAreas: Record<string, Area | Area[] | undefined> = {
     sources: ['https://www.cycab.gov.tw/wSite/ct?CPType=&ctNode=6276&mp=1&xItem=13397'],
   },
   'plis-740c2304a9a259e92df2': {
-    name: '2 樓閱覽區', kind: 'reading', slots: null, access: null, equipment: {},
-    sources: ['https://library.hccc.gov.tw/sp.asp?ctNode=1025&mp=20&xItem=6902&xdurl=mp200ap%2Fbranch.asp'],
+    name: '2 樓閱覽區', kind: 'reading', access: null, equipment: {},
+    slots: [
+      ...[0, 2, 4, 5, 6].flatMap((day) => [
+        { day, start: minutes('08:00'), end: minutes('12:00') },
+        { day, start: minutes('13:30'), end: minutes('17:30') },
+      ]),
+      { day: 3, start: minutes('08:00'), end: minutes('17:00') },
+    ],
+    sources: ['https://www.fuli.gov.tw/News_Content.aspx?n=1444&s=7484',
+      'https://library.hccc.gov.tw/sp.asp?ctNode=1025&mp=20&xItem=6902&xdurl=mp200ap%2Fbranch.asp'],
   },
   'plis-f17aae2dc318faaa5ad4': {
     name: '2 樓個人閱讀區', kind: 'reading', access: null, equipment: {},
@@ -1265,7 +1277,11 @@ const localAdditionalAreas: Record<string, Area | Area[] | undefined> = {
     sources: ['https://www.phlib.nat.gov.tw/wSite/sp?ctNode=6223&mp=1&orgId=009&xdUrl=%2FwSite%2FApBlock%2FLibrary.jsp'],
   },
   'plis-be5bfb0404539bf8903f': {
-    name: '閱覽室', kind: 'reading', slots: null, access: null, equipment: {},
+    name: '閱覽室', kind: 'reading', access: null, equipment: {},
+    slots: [
+      ...[2, 3, 4, 5].map((day) => ({ day, start: minutes('08:00'), end: minutes('17:00') })),
+      ...[0, 6].map((day) => ({ day, start: minutes('08:00'), end: minutes('16:00') })),
+    ],
     entryNote: '館方介紹此室供閱讀及自修。',
     sources: ['https://www.shlin.gov.tw/cp.aspx?n=40784'],
   },
