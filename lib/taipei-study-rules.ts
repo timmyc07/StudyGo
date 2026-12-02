@@ -209,7 +209,7 @@ export function taipeiStudyRoom(library: Library, area: Area, listed: boolean): 
       sources: [...withSeats.sources, newTaipeiRule],
     };
   }
-  if ((listed || seats) && library.name.startsWith('新北市立圖書館')) {
+  if (((listed || seats) && library.name.startsWith('新北市立圖書館')) || library.id === 'plis-461c4b474bd0eb749aaa') {
     const conflictingOutlet = library.id === 'plis-2a4837295385011e4ddd';
     const construction = studyConstruction[library.id];
     return {
