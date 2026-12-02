@@ -14,6 +14,10 @@ const studyRoomLocations = new Set([
 export function tainanStudyRoom(id: string, area: Area): Area | undefined {
   if (!studyRoomLocations.has(id)) return;
   const sources = [...new Set([...area.sources, locations])];
+  if (id === 'plis-3d795f800ef6fa08fae9') {
+    return { ...area, equipment: { ...area.equipment, laptop: true }, entryNote: '自修室內設有筆電使用區。',
+      sources: [...sources, 'https://xinying-culture.tainan.gov.tw/index.php?floor=6&inter=visitSpace&position=1'] };
+  }
   if (id === 'plis-1a144e1832868d76bc0a') {
     return { ...area, equipment: { ...area.equipment, wifi: true },
       sources: [...sources, 'https://www.tnpl.tn.edu.tw/u5217064153558806552/a1'] };
