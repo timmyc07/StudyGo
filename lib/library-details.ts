@@ -2937,6 +2937,10 @@ function localStudyRoom(id: string, area: Area): Area {
       sources: [...new Set([...area.sources, kinmenStudyHoursUrl, 'https://cabkc.kinmen.gov.tw/information?pid=1566&uid=9',
         'https://isp.ncl.edu.tw/files/file_pool/1/0O065604694336632784/金門縣公共圖書館作業管理手冊.pdf#page=43'])] };
   }
+  if (id === 'plis-2065ea3c3619a2597356') {
+    // 館方延長全館週六時段，名錄對 K 書中心的週六閉室時間則有兩種記載。
+    area = { ...area, unconfirmedWeekdays: [6] };
+  }
   if (['plis-995a90f8387d2668be41', 'plis-2065ea3c3619a2597356',
     'plis-d5b8a42994a660f05102', 'plis-65dcee6860c52419f419',
     'plis-2efbf4bcfe8e68151f65', 'plis-fb0648ec4fff7472b345', 'plis-79f7f1447d98ee4e2917'].includes(id)) {

@@ -214,7 +214,8 @@ const studyHours: Record<string, StudyHours | undefined> = {
     name: '自修室', ranges: [], url: 'https://libstat.ncl.edu.tw/libraryDataDetail/L5229000',
   },
   'plis-2065ea3c3619a2597356': {
-    name: 'K 書中心', ranges: [], url: 'https://kllib.klcg.gov.tw/cp.aspx?n=7932',
+    name: 'K 書中心', ranges: [['2345', '09:00', '21:00'], ['0', '09:00', '17:00']],
+    url: 'https://plisnet.nlpi.edu.tw/Frontend/LibraryFamily/LibraryDetail?LIID=Lib0000006',
   },
   'plis-d5b8a42994a660f05102': {
     name: 'K 書中心', ranges: [], url: 'https://kllib.klcg.gov.tw/cp.aspx?n=7928',
