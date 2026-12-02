@@ -176,6 +176,7 @@ const singleFloorNewTaipeiWifi = new Set([
   'plis-7f3cdf1da9a944e5be08', 'plis-4d0d0cfbe3a9cd856174', 'plis-6f98b89ad15a79a64dc6',
   'plis-bf49fdd42ce29f518f45', 'plis-85f7a6ce9e0a4091966e', 'plis-980d010f6445faec01ae',
   'plis-5700fc946f2296c185af', 'plis-dce1cb93599d11a23eb5', 'plis-c919871190687b80121b',
+  'plis-b80a3d048342d8ee000b',
 ]);
 
 export function taipeiStudyRoom(library: Library, area: Area, listed: boolean): Area | undefined {

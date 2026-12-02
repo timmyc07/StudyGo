@@ -13,6 +13,16 @@ const hsinchuLate: WeeklyRange[] = [['2345', '09:00', '21:00'], ['06', '09:00', 
 
 // 館舍詳情明列的專室時段。各範圍以 0 至 6 代表週日至週六。
 const studyHours: Record<string, StudyHours | undefined> = {
+  'plis-c488aeda8f5a5cec86b1': { name: '3 樓自修區', ranges: newTaipeiEvening, url: newTaipeiHoursUrl },
+  'plis-2f2978ce3cdb2b79f6ef': { name: '3 樓自修室', ranges: newTaipeiEvening, url: newTaipeiHoursUrl },
+  'plis-aadc3dc00e5a64262aae': { name: '1 樓自修室', ranges: newTaipeiEvening, url: newTaipeiHoursUrl },
+  'plis-28504a6154ab9f4b992f': { name: '2 樓自修室', ranges: newTaipeiEvening, url: newTaipeiHoursUrl },
+  'plis-e752f17584f7d20990de': { name: '2 樓自修室', ranges: newTaipeiEvening, url: newTaipeiHoursUrl },
+  'plis-5e3e0d107165abbc64e5': { name: '4 樓自修室', ranges: newTaipeiEvening, url: newTaipeiHoursUrl },
+  'plis-b80a3d048342d8ee000b': { name: '2 樓自修區', ranges: newTaipeiEvening, url: 'https://www.library.ntpc.gov.tw/branch/libraryBranch/detail/8aa9646575074db0a99c641a5f029ddb?branchId=733f9cf3e7014b5d8539266c0a4841b3' },
+  'plis-c919871190687b80121b': { name: '5 樓自修室', ranges: newTaipeiEvening, url: newTaipeiHoursUrl },
+  'plis-5946ac04ea837232b6f2': { name: '4 樓自修室', ranges: newTaipeiEvening, url: newTaipeiHoursUrl },
+  'plis-2d54a2fbad4e1969f16d': { name: '2 樓自修室', ranges: newTaipeiEvening, url: newTaipeiHoursUrl },
   'plis-a40a9a0b96d74b54147e': {
     name: '4 樓自修室', ranges: [['23456', '08:30', '18:00'], ['01', '08:30', '17:00']], url: newTaipeiHoursUrl,
   },
@@ -147,7 +157,7 @@ const studyHours: Record<string, StudyHours | undefined> = {
     url: 'https://www.library.ntpc.gov.tw/branch/libraryBranch/detail/8aa9646575074db0a99c641a5f029ddb?branchId=c8f73b16416c4bf5a00d18b2791b134b',
   },
   'plis-52b31760b5c01701738f': {
-    name: '3 樓自修區', ranges: [],
+    name: '3 樓自修區', ranges: newTaipeiEvening,
     url: 'https://www.library.ntpc.gov.tw/branch/libraryBranch/detail/8aa9646575074db0a99c641a5f029ddb?branchId=87666d0966844572bc4bf24c9f706ed4',
   },
   'plis-1dee29e3f2257c15c1cd': {
