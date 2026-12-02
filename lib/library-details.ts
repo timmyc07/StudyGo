@@ -1211,7 +1211,7 @@ const localAdditionalAreas: Record<string, Area | Area[] | undefined> = {
   },
   'plis-7b95877ab74c89a1e379': ['普通閱覽室', '1 樓報紙期刊閱覽室'].map((name) => ({
     name, kind: 'reading', access: null, equipment: {},
-    slots: name === '普通閱覽室' ? null : [0, 2, 3, 4, 5, 6].map((day) => ({
+    slots: [0, 2, 3, 4, 5, 6].map((day) => ({
       day, start: minutes('09:00'), end: minutes('18:00'),
     })),
     entryNote: '請勿預佔座位，離開閱覽室時請帶走個人物品。',
