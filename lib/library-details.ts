@@ -1860,6 +1860,16 @@ const chiayiTemporaryReadingRooms = {
 };
 
 const serviceUpdates: Record<string, { url: string; note: string; additionalSource?: string } | undefined> = {
+  'plis-12cb176cd411e9d41770': {
+    url: 'https://hcplibrary.hchcc.gov.tw/wSite/sp?orgId=012&xdUrl=%2FwSite%2FApBlock%2FLibrary.jsp',
+    additionalSource: iTaiwanHotspots,
+    note: '4 樓設有開架書庫及兒童閱讀區，iTaiwan 熱點登記在此樓層。5 樓自修區中午照常開放。',
+  },
+  'plis-0d08a9f889b9abeca093': {
+    url: 'https://hcplibrary.hchcc.gov.tw/wSite/sp?orgId=006&xdUrl=%2FwSite%2FApBlock%2FLibrary.jsp',
+    additionalSource: iTaiwanHotspots,
+    note: '館內提供上網服務，明德街 296 號館址設有 iTaiwan 熱點。需接電的讀者可使用 2 至 3 樓閱覽區內的筆電席。',
+  },
   'plis-8258ecedb33967785152': {
     url: 'https://www.toufen.gov.tw/News_Content.aspx?n=2914&s=654041',
     additionalSource: 'https://www.toufen.gov.tw/cp.aspx?n=3043',

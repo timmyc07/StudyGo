@@ -385,7 +385,7 @@ const studyHours: Record<string, StudyHours | undefined> = {
     url: 'https://liouying.tainan.gov.tw/News_Content.aspx?n=20270&s=7717656',
   },
   'plis-12cb176cd411e9d41770': {
-    name: '自修室', ranges: [['023456', '08:00', '17:00']],
+    name: '5 樓自修區', ranges: [['023456', '08:00', '17:00']],
     url: 'https://hcplibrary.hchcc.gov.tw/wSite/sp?idPath=4292_4295&mp=1&orgId=012&xdUrl=%2FwSite%2FApBlock%2FLibrary.jsp',
   },
   'plis-24ed27c19953ccb5f0c4': {
