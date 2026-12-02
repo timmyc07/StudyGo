@@ -152,6 +152,23 @@ const electionClosureRules: Record<string, string> = {
   'plis-34ea4e3647b8191ffef9': 'https://plisnet.nlpi.edu.tw/Frontend/LibraryFamily/LibraryDetail?LIID=Lib0000307',
 };
 const yearEndHolidayRules: Record<string, string | undefined> = {
+  'plis-d4bafe538b622515b304': 'https://plisnet.nlpi.edu.tw/Frontend/LibraryFamily/LibraryDetail?LIID=Lib0000255',
+  'plis-65e63bfdbf5ce145d999': 'https://plisnet.nlpi.edu.tw/Frontend/LibraryFamily/LibraryDetail?LIID=Lib0000256',
+  'plis-73fa3d8c3a6527be6a48': 'https://plisnet.nlpi.edu.tw/Frontend/LibraryFamily/LibraryDetail?LIID=Lib0000260',
+  'plis-f935063eced556c94ad8': 'https://plisnet.nlpi.edu.tw/Frontend/LibraryFamily/LibraryDetail?LIID=Lib0000261',
+  'plis-f0fd06a0e196d2f09357': 'https://plisnet.nlpi.edu.tw/Frontend/LibraryFamily/LibraryDetail?LIID=Lib0000262',
+  'plis-61f904e8f436ea8fc25d': 'https://plisnet.nlpi.edu.tw/Frontend/LibraryFamily/LibraryDetail?LIID=Lib0000264',
+  'plis-e05db638ff1f09f7be82': 'https://plisnet.nlpi.edu.tw/Frontend/LibraryFamily/LibraryDetail?LIID=Lib0000265',
+  'plis-e116ed605e5cfff7c70d': 'https://plisnet.nlpi.edu.tw/Frontend/LibraryFamily/LibraryDetail?LIID=Lib0000266',
+  'plis-abf537a6793b20ad5a3b': 'https://plisnet.nlpi.edu.tw/Frontend/LibraryFamily/LibraryDetail?LIID=Lib0000270',
+  'plis-424ebe1541690abe5b92': 'https://plisnet.nlpi.edu.tw/Frontend/LibraryFamily/LibraryDetail?LIID=Lib0000271',
+  'plis-2d3f2c4c3a1113d9887a': 'https://plisnet.nlpi.edu.tw/Frontend/LibraryFamily/LibraryDetail?LIID=Lib0000272',
+  'plis-0fbff29cac66fc6527df': 'https://plisnet.nlpi.edu.tw/Frontend/LibraryFamily/LibraryDetail?LIID=Lib0000273',
+  'plis-786ae5a48cfff032fda5': 'https://plisnet.nlpi.edu.tw/Frontend/LibraryFamily/LibraryDetail?LIID=Lib0000274',
+  'plis-eec71326733024bf68f9': 'https://plisnet.nlpi.edu.tw/Frontend/LibraryFamily/LibraryDetail?LIID=Lib0000276',
+  'plis-6c7f064db2438bb7406f': 'https://plisnet.nlpi.edu.tw/Frontend/LibraryFamily/LibraryDetail?LIID=Lib0000277',
+  'plis-b66a223cb57c06be4a08': 'https://plisnet.nlpi.edu.tw/Frontend/LibraryFamily/LibraryDetail?LIID=Lib0000278',
+  'plis-462a40a569d17540584b': 'https://plisnet.nlpi.edu.tw/Frontend/LibraryFamily/LibraryDetail?LIID=Lib0000280',
   'plis-cf8f59d429a9ca2188f7': 'https://hcplibrary.hchcc.gov.tw/wSite/sp?orgId=007&xdUrl=%2FwSite%2FApBlock%2FLibrary.jsp',
   'plis-946f82daf9ca97d241ba': 'https://hcplibrary.hchcc.gov.tw/wSite/sp?orgId=010&xdUrl=%2FwSite%2FApBlock%2FLibrary.jsp',
   'plis-e641450483afbb290910': 'https://plisnet.nlpi.edu.tw/Frontend/LibraryFamily/LibraryDetail?LIID=Lib0000442',
@@ -327,6 +344,9 @@ export function libraryCalendar(library: Library): Pick<Library, 'calendarYears'
   const yearEndHolidayRule = yearEndHolidayRules[library.id];
   if (yearEndHolidayRule) {
     return { closures: [
+      ...(library.id === 'plis-65e63bfdbf5ce145d999' ? closureDates(2026, yearEndHolidayRule, ['11-28'], '依館方選舉日休館規定休館') : []),
+      ...(library.id === 'plis-61f904e8f436ea8fc25d' ? [2026, 2027].flatMap((year) => monthlyClosures(year, 1,
+        'https://ctrl.chcg.gov.tw/files/1.彰化縣伸港鄉立圖書館閱覽服務規則_67_1090814_2025.pdf', '每月最後一個星期一清館')) : []),
       ...closureDates(2026, yearEndHolidayRule, ['12-25'], '依館方國定假日休館規定，行憲紀念日休館'),
       ...closureDates(2027, yearEndHolidayRule, ['01-01'], '依館方國定假日休館規定，開國紀念日休館'),
     ] };
