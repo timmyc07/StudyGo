@@ -1171,9 +1171,10 @@ const localAdditionalAreas: Record<string, Area | Area[] | undefined> = {
     sources: ['https://www.ksml.edu.tw/lib/content/index.aspx?Parser=1,48,489,482', kaohsiungWirelessOutletRules, kaohsiungWirelessRules],
   },
   'plis-e7aaecf3515c7452935c': {
-    name: '2 樓筆電使用區', kind: 'reading', slots: null, access: null,
+    name: '2 樓筆電使用區', kind: 'reading', slots: libraryStudyHours('plis-e7aaecf3515c7452935c')!.slots, access: 'walk-in',
+    entryNote: '開館時可自由進入閱覽，六歲以下兒童須由家長陪同。',
     equipment: { laptop: true, outlet: true, wifi: true },
-    sources: ['https://www.cycab.gov.tw/wSite/ct?ctNode=6267&mp=1&xItem=9931'],
+    sources: ['https://www.cycab.gov.tw/wSite/ct?ctNode=6267&mp=1&xItem=9931', chiayiCountyReadingRules],
   },
   'plis-ebb42497618c005f1223': {
     name: '一般閱覽座位', kind: 'reading', slots: newTaipeiReadingSlots('21:00'), access: 'walk-in', equipment: {},
@@ -1235,7 +1236,8 @@ const localAdditionalAreas: Record<string, Area | Area[] | undefined> = {
     sources: [kaohsiungHoursSource, 'https://www.ksml.edu.tw/lib/content/index.aspx?Parser=1,66,687,680'],
   },
   'plis-7ef01c27698fc303f21c': {
-    name: '開架閱覽區', kind: 'reading', slots: null, access: null, equipment: {},
+    name: '開架閱覽區', kind: 'reading', access: null, equipment: {},
+    slots: [0, 1, 3, 4, 5, 6].map((day) => ({ day, start: minutes('08:00'), end: minutes('17:00') })),
     sources: ['https://www.cycab.gov.tw/wSite/ct?CPType=&ctNode=6276&mp=1&xItem=13397'],
   },
   'plis-740c2304a9a259e92df2': {
