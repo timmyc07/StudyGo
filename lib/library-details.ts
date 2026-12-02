@@ -1,5 +1,5 @@
 import { minutes, type Area, type Library } from './study.ts';
-import { libraryStudyHours } from './library-study-hours.ts';
+import { libraryStudyHours, lukangReadingRules } from './library-study-hours.ts';
 import { chiayiCountyReadingRules, kinmenStudyClosures, kinmenStudyHoursUrl, libraryCalendar, penghuMainUrl, penghuStudyClosures, pudingClosures, sanwanLibraryHours,
   tainanTuchengUrl, yuanlinLibraryRules } from './library-calendars.ts';
 import { kaohsiungHoursSource, kaohsiungStudyRoom } from './kaohsiung-study-rules.ts';
@@ -1134,7 +1134,7 @@ const localAdditionalAreas: Record<string, Area | Area[] | undefined> = {
   'plis-65e63bfdbf5ce145d999': {
     name: '3 樓筆電區', kind: 'reading', slots: libraryStudyHours('plis-65e63bfdbf5ce145d999')!.slots,
     access: null, equipment: { laptop: true },
-    sources: ['https://plisnet.nlpi.edu.tw/Frontend/LibraryFamily/LibraryDetail?LIID=Lib0000256'],
+    sources: [lukangReadingRules],
   },
   'plis-61f904e8f436ea8fc25d': {
     name: '3 樓資訊閱讀區', kind: 'reading', access: 'walk-in', equipment: { laptop: true, outlet: true },
@@ -1945,7 +1945,8 @@ const serviceUpdates: Record<string, { url: string; note: string; additionalSour
   },
   'plis-65e63bfdbf5ce145d999': {
     url: 'https://library.hsichou.gov.tw/news_content.aspx?nid=732',
-    note: '3 樓「鹿港學」特色館藏自 2026 年 10 月 21 日起因搬遷暫停對外閱覽，恢復日期待館方公告。',
+    additionalSource: lukangReadingRules,
+    note: '6 歲以下或需要陪同的兒童須由成人陪同入館。3 樓「鹿港學」特色館藏自 2026 年 10 月 21 日起因搬遷暫停對外閱覽，恢復日期待館方公告。',
   },
   'plis-07c47313a8f5b473d2bf': {
     url: 'https://www.typl.gov.tw/zh-tw/Rent/Detail/11',

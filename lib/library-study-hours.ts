@@ -3,6 +3,7 @@ import { minutes, type Slot } from './study.ts';
 type WeeklyRange = [days: string, start: string, end: string];
 type StudyHours = { name: string; ranges: WeeklyRange[]; url?: string };
 
+export const lukangReadingRules = 'https://www.lukang.gov.tw/df_ufiles/063/鹿港鎮立圖書館閱覽規定(補中華民國).pdf';
 const newTaipeiEvening: WeeklyRange[] = [['23456', '08:30', '21:00'], ['01', '08:30', '17:00']];
 const newTaipeiHoursUrl = 'https://www.library.ntpc.gov.tw/singlehtml/be937c4bcb74427ca3d3c8fd5b4704b9';
 const standardTaoyuan: WeeklyRange[] = [['23456', '08:30', '21:00'], ['01', '08:30', '17:00']];
@@ -438,7 +439,10 @@ const studyHours: Record<string, StudyHours | undefined> = {
     name: '2 樓自修室', ranges: [['0123456', '08:00', '21:00']], url: 'https://www.chunan.gov.tw/cp.aspx?n=4539',
   },
   'plis-b19f4a632868ac1ed335': { name: '3 樓自習室', ranges: [['23456', '08:30', '20:20'], ['0', '08:30', '16:50']] },
-  'plis-65e63bfdbf5ce145d999': { name: '3 樓自修室', ranges: [['23456', '09:00', '21:00'], ['0', '09:00', '17:00']] },
+  'plis-65e63bfdbf5ce145d999': {
+    name: '3 樓自修室', ranges: [['23456', '09:00', '21:00'], ['0', '09:00', '17:00']],
+    url: lukangReadingRules,
+  },
   'plis-f935063eced556c94ad8': { name: '自修室', ranges: [['2345', '08:30', '18:50'], ['06', '08:30', '16:50']] },
   'plis-66e53f44f93b7f476b11': { name: '3 樓自習室', ranges: [['023456', '08:00', '21:00']] },
   'plis-016c903b9ad9d1b886d6': { name: '讀者自修室', ranges: [['023456', '08:00', '21:00']] },
