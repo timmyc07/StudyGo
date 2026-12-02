@@ -4,6 +4,7 @@ type WeeklyRange = [days: string, start: string, end: string];
 type StudyHours = { name: string; ranges: WeeklyRange[]; url?: string };
 
 const newTaipeiEvening: WeeklyRange[] = [['23456', '08:30', '21:00'], ['01', '08:30', '17:00']];
+const newTaipeiHoursUrl = 'https://www.library.ntpc.gov.tw/singlehtml/be937c4bcb74427ca3d3c8fd5b4704b9';
 const standardTaoyuan: WeeklyRange[] = [['23456', '08:30', '21:00'], ['01', '08:30', '17:00']];
 const shortTaoyuan: WeeklyRange[] = [['0123456', '08:30', '17:00']];
 const hsinchuRules = 'https://library.hccg.gov.tw/chhcml/app/data/view?id=18&module=userTerm&serno=b39fff74-7075-46ee-85c5-dee460b6f208';
@@ -11,6 +12,9 @@ const hsinchuLate: WeeklyRange[] = [['2345', '09:00', '21:00'], ['06', '09:00', 
 
 // 館舍詳情明列的專室時段。各範圍以 0 至 6 代表週日至週六。
 const studyHours: Record<string, StudyHours | undefined> = {
+  'plis-e236f05575016f72b791': { name: '3 樓自修區', ranges: newTaipeiEvening, url: newTaipeiHoursUrl },
+  'plis-f6701d622c9bbfa1dd39': { name: '2 樓自修區', ranges: newTaipeiEvening, url: newTaipeiHoursUrl },
+  'plis-e2ead3dfd0dc3c336fa2': { name: '2 樓自修室', ranges: newTaipeiEvening, url: newTaipeiHoursUrl },
   'plis-c91fb11bd56bbbfda65a': { name: '2 樓自修區', ranges: newTaipeiEvening },
   'plis-12e793940725863678f5': { name: '3 樓自修區', ranges: newTaipeiEvening },
   'plis-49a9a08d63a7140714e4': { name: '3 樓自修區', ranges: newTaipeiEvening },
