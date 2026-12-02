@@ -2118,7 +2118,7 @@ const localHours: Record<string, { url: string; hours: string; studyRoom?: boole
   },
   'plis-1d71cbf4cd1d410256ad': {
     url: 'https://www.ji-an.gov.tw/library/data/5?cate=14',
-    hours: '依吉安鄉立圖書館官網，週三至週五 08:30–20:30，週二、週六及週日 08:30–17:00。週一及國定紀念日休館。',
+    hours: '週三至週五 08:30–20:30，週二、週日 08:30–17:00。週六 08:30 開館；館方開放時間表列 20:30 閉館，頁尾列 17:00，週六傍晚請先洽館方。週一及國定紀念日休館。',
     supersedesDirectory: true,
   },
   'plis-898020f5dd3a533a9ee3': {
@@ -2606,6 +2606,16 @@ const newTaipeiStudySeats: Record<string, { branchId: string; seats: number; nam
 };
 
 function localStudyRoom(id: string, area: Area): Area {
+  if (id === 'plis-1d71cbf4cd1d410256ad') {
+    return { ...area, name: '2 樓書庫閱覽及自修區', unconfirmedWeekdays: [6],
+      slots: [0, 2, 3, 4, 5].map((day) => ({
+        day, start: minutes('08:30'), end: minutes(day === 0 || day === 2 ? '17:00' : '20:30'),
+      })),
+      entryNote: '書庫於開館時間開放閱覽。週六 08:30 開館，17:00 後的開放情形請洽館方。',
+      sources: [...area.sources, 'https://www.ji-an.gov.tw/library/data/5?cate=14',
+        'https://www.ji-an.gov.tw/library/data/3?cate=10',
+        'https://www.nlpi.edu.tw/FileDownLoad/LibraryPublication/20250418113405207289356.pdf'] };
+  }
   if (id === 'plis-0e2e6054759e486c6edf') {
     return { ...area, name: '自修區', access: 'walk-in', equipment: { ...area.equipment, laptop: true },
       slots: [0, 2, 3, 4, 5, 6].map((day) => ({ day, start: minutes('09:00'), end: minutes('17:00') })),

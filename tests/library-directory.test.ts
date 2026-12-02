@@ -194,7 +194,7 @@ test('專室時段採館方資料，施工閉館可排除查詢', () => {
   assert.match(banqiao.openingHours!, /臨時據點/);
   const gongliao = libraries.find(({ id }) => id === 'plis-5700fc946f2296c185af')!;
   assert(gongliao.closures.some(({ from, until }) => from === '2026-08-27' && until === '2027-01-06'));
-  assert.equal(scheduled.length, 270);
+  assert.equal(scheduled.length, 271);
   const shanhua = libraries.find(({ id }) => id === 'plis-9cc6fe4291e642996d87')!;
   assert(shanhua.closures.some(({ from, until }) => from === '2026-09-29' && until === '2026-12-31'));
   const newTaipeiMain = libraries.find(({ id }) => id === 'plis-ebb42497618c005f1223')!;
@@ -544,6 +544,9 @@ test('專室時段採館方資料，施工閉館可排除查詢', () => {
   assert.match(ruisi.openingHours!, /溫泉路一段 1 號/);
   const jian = libraries.find(({ id }) => id === 'plis-1d71cbf4cd1d410256ad')!;
   assert.equal(jian.closures[0].until, '2026-10-08');
+  assert.deepEqual(jian.areas[0].unconfirmedWeekdays, [6]);
+  assert.equal(jian.areas[0].slots?.find(({ day }) => day === 5)?.end, minutes('20:30'));
+  assert.match(jian.openingHours!, /週六 08:30 開館.*20:30.*17:00/);
   const changhua = libraries.find(({ id }) => id === 'plis-b19f4a632868ac1ed335')!;
   assert.equal(changhua.areas[0].regionalCard, 'changhua');
   assert.equal(changhua.areas[0].seats, 70);
