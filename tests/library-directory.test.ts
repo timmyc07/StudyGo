@@ -333,6 +333,10 @@ test('專室時段採館方資料，施工閉館可排除查詢', () => {
   const douliuZhongshan = libraries.find(({ id }) => id === 'plis-eba660fa2d6d95ae3ae1')!;
   assert(douliuZhongshan.facilities?.includes('2 樓青少年閱讀區'));
   assert(!douliuZhongshan.closures.some(({ until }) => until === '2027-03-31'));
+  const lunbei = libraries.find(({ id }) => id === 'plis-05a41165eff77d26944e')!;
+  assert(!lunbei.calendarYears?.includes(2026));
+  assert(lunbei.closures.every(({ from }) => from >= '2026-03-01'));
+  assert(lunbei.closures.some(({ from }) => from === '2026-12-25'));
   const taixiStudy = libraries.find(({ id }) => id === 'plis-942c78ab15d304c768e8')!.areas[0];
   assert.deepEqual(taixiStudy.equipment, { laptop: true, outlet: false });
   const baoshan = libraries.find(({ id }) => id === 'plis-d31d9ccdab3c7bcf9ff3')!;

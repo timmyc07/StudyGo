@@ -5,7 +5,7 @@ import yunlinCalendar2026 from './yunlin-calendar-2026.json' with { type: 'json'
 import newTaipeiCalendar2027 from './new-taipei-calendar-2027.json' with { type: 'json' };
 import { kaohsiungStudyRoom } from './kaohsiung-study-rules.ts';
 
-const countyCalendars: { site: string; calendars: Record<string, { department: string; months: number[][] }> }[] = [
+const countyCalendars: { site: string; calendars: Record<string, { department: string; months: (number[] | null)[] }> }[] = [
   { site: 'https://www.cycab.gov.tw', calendars: chiayiCountyCalendar2026 },
   { site: 'https://library.e-land.gov.tw', calendars: yilanCalendar2026 },
   { site: 'https://lib.ylccb.gov.tw', calendars: yunlinCalendar2026 },
@@ -378,6 +378,7 @@ export function libraryCalendar(library: Library): Pick<Library, 'calendarYears'
     if (!published) continue;
     const url = site + '/wSite/sp?xdUrl=/wSite/ApBlock/Library.jsp&mp=1&orgId=' + published.department;
     const closures = published.months.flatMap((days, index) => {
+      if (days === null) return [];
       const month = index + 1;
       const dates = days.map(day => String(month).padStart(2, '0') + '-' + String(day).padStart(2, '0'));
       return closureDates(2026, url, dates, '縣圖公布的分館行事曆休館日');
@@ -398,7 +399,8 @@ export function libraryCalendar(library: Library): Pick<Library, 'calendarYears'
         : weekday === 5 ? '每月最後一個週五清館' : '每月最後一天清館';
       closures.push(...monthlyClosures(2027, weekday, url, reason));
     }
-    return { calendarYears: [2026], closures };
+    return published.months.length === 12 && published.months.every(days => days !== null)
+      ? { calendarYears: [2026], closures } : { closures };
   }
   if (['plis-c45011eb98a75a2b9c10', 'plis-cc40d48dc090e913387c', 'plis-462b4877085902245ddb'].includes(library.id)) {
     const url = 'https://www.lotong.gov.tw/cp.aspx?n=17720';
