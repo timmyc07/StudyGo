@@ -2696,7 +2696,8 @@ export function withLibraryDetail<T extends Library>(library: T, detail: Library
     area.slots = taoyuanReadingSlots('21:00');
     area.sources.push(taoyuanReadingRules);
   }
-  const taipeiArea = taipeiStudyRoom(library, area, listed);
+  const newTaipeiReportedRoom = library.name.startsWith('新北市立圖書館') && nclReport?.studyRoom === true;
+  const taipeiArea = taipeiStudyRoom(library, area, listed || newTaipeiReportedRoom);
   const tainanArea = tainanStudyRoom(library.id, area);
   const kaohsiungArea = kaohsiungStudyRoom(library.id);
   const localArea = kaohsiungArea ?? tainanArea ?? localStudyRoom(library.id, taipeiArea ?? area);
