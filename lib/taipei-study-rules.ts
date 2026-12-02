@@ -3,7 +3,7 @@ import { minutes, type Area, type Closure, type Library } from './study.ts';
 const taipeiRule = 'https://tpml.gov.taipei/News_Content.aspx?n=CD4793DE89132E89&s=9C9863C2224D9B5A';
 const taipeiManualRule = 'https://tpml.gov.taipei/News_toggle.aspx?n=B64082F5678B94B1&sms=D0034AF4F8239B65';
 const taipeiDirectory = 'https://tpml.gov.taipei/cp.aspx?n=1F9AED300D314011';
-const taipeiWifiSource = 'https://data.taipei/dataset/detail?id=6aa6532d-652f-4c1b-814a-4646b75407af';
+export const taipeiWifiSource = 'https://data.taipei/dataset/detail?id=6aa6532d-652f-4c1b-814a-4646b75407af';
 // Taipei Free 熱點名稱須指向館內自修空間，並與館舍地址相符。
 const taipeiStudyWifi = new Set([
   'plis-b4f11997a2a0f56cc70b', 'plis-2795b0ebc2c7f0ecfff2', 'plis-8630492d73ce2487cd52',

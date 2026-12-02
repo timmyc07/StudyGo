@@ -4,7 +4,7 @@ import { chiayiCountyReadingRules, kinmenStudyClosures, kinmenStudyHoursUrl, lib
   tainanTuchengUrl, yuanlinLibraryRules } from './library-calendars.ts';
 import { kaohsiungHoursSource, kaohsiungStudyRoom } from './kaohsiung-study-rules.ts';
 import { tainanMainServices, tainanStudyRoom } from './tainan-study-rules.ts';
-import { linkouFifthFloorClosure, newTaipeiReadingRule, taipeiStandardSlots, taipeiStudyRoom } from './taipei-study-rules.ts';
+import { linkouFifthFloorClosure, newTaipeiReadingRule, taipeiStandardSlots, taipeiStudyRoom, taipeiWifiSource } from './taipei-study-rules.ts';
 import nclStudyRooms from './ncl-study-rooms.json' with { type: 'json' };
 
 export type LibraryDetail = { url: string; address: string; hours?: string; facilities?: string[] };
@@ -1286,9 +1286,9 @@ const localAdditionalAreas: Record<string, Area | Area[] | undefined> = {
   },
   'plis-9f8e62981180e7c9a7d3': {
     name: '2 樓筆記型電腦區', kind: 'reading', seats: 24, slots: null, access: null,
-    equipment: { laptop: true, outlet: true },
+    equipment: { laptop: true, outlet: true, wifi: true },
     entryNote: '區內插座供閱讀、學習及資料查詢使用，每個插座限接一台設備，禁止使用延長線或多插頭。',
-    sources: ['https://tpml.gov.taipei/News_Content.aspx?n=4F66F55F388033A7&s=6CE4E65B3438B4F7&sms=CFFFC938B352678A',
+    sources: [taipeiWifiSource, 'https://tpml.gov.taipei/News_Content.aspx?n=4F66F55F388033A7&s=6CE4E65B3438B4F7&sms=CFFFC938B352678A',
       'https://tpml.gov.taipei/cp.aspx?n=107BEFF4F9BA20D4&s=25CDEF581F472F13'],
   },
   'plis-7b95877ab74c89a1e379': ['普通閱覽室', '1 樓報紙期刊閱覽室'].map((name) => ({
@@ -1408,14 +1408,14 @@ const localAdditionalAreas: Record<string, Area | Area[] | undefined> = {
     name: '3 樓筆記型電腦區', kind: 'reading', seats: 71, slots: null, access: 'card', regionalCard: 'taipei',
     reservation: 'https://seat.tpml.edu.tw/sm/home_web.do#',
     entryNote: '持臺北市立圖書館個人借閱證，透過空間座位管理系統預約或到館登記。請自備筆電。',
-    equipment: { laptop: true, outlet: true },
-    sources: ['https://tpml.gov.taipei/News_Content.aspx?n=4F66F55F388033A7&s=E9D3E1E398ACCE44',
+    equipment: { laptop: true, outlet: true, wifi: true },
+    sources: [taipeiWifiSource, 'https://tpml.gov.taipei/News_Content.aspx?n=4F66F55F388033A7&s=E9D3E1E398ACCE44',
       'https://tpml.gov.taipei/News_toggle.aspx?n=B64082F5678B94B1&sms=D0034AF4F8239B65'],
   },
   'plis-c1eecc7328938e1f8113': {
     name: '3 樓筆記型電腦區', kind: 'reading', seats: 14, slots: null, access: null,
-    equipment: { laptop: true, outlet: true },
-    sources: ['https://tpml.gov.taipei/News_Content.aspx?n=4F66F55F388033A7&s=C74FF235C1C51515',
+    equipment: { laptop: true, outlet: true, wifi: true },
+    sources: [taipeiWifiSource, 'https://tpml.gov.taipei/News_Content.aspx?n=4F66F55F388033A7&s=C74FF235C1C51515',
       'https://tpml.gov.taipei/News_toggle.aspx?n=B64082F5678B94B1&sms=D0034AF4F8239B65'],
   },
   'plis-7d0a942d6021349d56dd': {
