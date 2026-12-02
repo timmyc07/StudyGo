@@ -3214,8 +3214,8 @@ function localStudyRoom(id: string, area: Area): Area {
       entryNote: yuliSeatNote, sources: [...area.sources, yuliReadingRules] };
   }
   if (id === 'plis-942c78ab15d304c768e8') {
-    return { ...area, equipment: { ...area.equipment, laptop: true, outlet: false },
-      entryNote: '筆電請自備電池並保持安靜。自修室禁止交談及飲食；離座超過一小時，館方可釋出座位。',
+    return { ...area, access: 'walk-in', equipment: { ...area.equipment, laptop: true, outlet: false },
+      entryNote: '個人可現場入座，未滿 6 歲須由家長陪同，團體參觀須預約。離席超過 1 小時可釋出座位，室內禁止交談及飲食。館內提供 iTaiwan，使用筆電須自備電池。',
       sources: [...area.sources, 'https://ws.yunlin.gov.tw/Download.ashx?icon=.pdf&n=6Zuy5p6X57ij6Ie66KW%2F6YSJ56uL5ZyW5pu46aSo6Zax6Ka96KaP5a6aLnBkZg%3D%3D&u=LzAwMS9VcGxvYWQvNTAxL3VwbG9hZHMvbmV3c2ZpbGUvMzM4MF9nYVlWSTJfZi5wZGY%3D'] };
   }
   if (id === 'plis-3fb94b86e4de966ba65a') {
