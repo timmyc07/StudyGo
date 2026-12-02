@@ -217,7 +217,7 @@ test('專室時段採館方資料，施工閉館可排除查詢', () => {
   assert.equal(gukeng.studyRoom, false);
   assert.equal(gukeng.areas.length, 3);
   assert(gukeng.areas.every(({ kind, slots, equipment }) => kind === 'reading' && slots?.length === 6 && equipment.outlet === false));
-  assert.equal(scheduled.length, 397);
+  assert.equal(scheduled.length, 401);
   const anle = libraries.find(({ id }) => id === 'plis-2065ea3c3619a2597356')!.areas[0];
   assert.deepEqual(anle.unconfirmedWeekdays, [6]);
   assert.equal(anle.slots?.find(({ day }) => day === 5)?.end, minutes('21:00'));
@@ -294,14 +294,16 @@ test('專室時段採館方資料，施工閉館可排除查詢', () => {
   assert.equal(hongmeiReading[2].equipment.laptop, true);
   assert(hongmeiReading.every(({ access, slots }) => access === null && slots?.length === 7));
   assert.match(hongmei.accessNote!, /觸控式座位管理系統/);
-  for (const [id, seats] of [
-    ['plis-898020f5dd3a533a9ee3', 50],
-    ['plis-efe674464e6fce8f380e', 90],
+  for (const [id, seats, weekendStart, weekendEnd] of [
+    ['plis-898020f5dd3a533a9ee3', 50, '09:00', '18:00'],
+    ['plis-efe674464e6fce8f380e', 90, '08:30', '17:00'],
   ] as const) {
     const library = libraries.find((library) => library.id === id)!;
     const reading = library.areas.find(({ kind }) => kind === 'reading')!;
     assert.equal(reading.seats, seats);
-    assert.equal(reading.slots, null);
+    assert.deepEqual(reading.slots?.filter(({ day }) => day === 6), [
+      { day: 6, start: minutes(weekendStart), end: minutes(weekendEnd) },
+    ]);
   }
   const seniorReading = libraries.find(({ id }) => id === 'plis-2b1932820682ee253f7e')!.areas[0];
   assert.equal(seniorReading.seats, 35);

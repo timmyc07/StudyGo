@@ -1171,11 +1171,19 @@ const localAdditionalAreas: Record<string, Area | Area[] | undefined> = {
     sources: ['https://www.nthcc.gov.tw/A7_6/content/210'],
   },
   'plis-16f42e8535b3da2a2fd2': {
-    name: '1 樓期刊閱報區', kind: 'reading', access: null, slots: null, equipment: { wifi: true },
-    sources: ['https://lib.ylccb.gov.tw/wSite/sp?ctNode=6218&mp=1&orgId=014&xdUrl=%2FwSite%2FApBlock%2FLibrary.jsp'],
+    name: '1 樓期刊閱報區', kind: 'reading', access: null, equipment: { wifi: true },
+    slots: [
+      ...[2, 3, 4, 5].flatMap(day => [
+        { day, start: minutes('08:00'), end: minutes('12:00') },
+        { day, start: minutes('13:30'), end: minutes('17:30') },
+      ]),
+      ...[0, 6].map(day => ({ day, start: minutes('09:00'), end: minutes('17:00') })),
+    ],
+    sources: ['https://ehlg.yunlin.gov.tw/cp.aspx?n=21967', 'https://lib.ylccb.gov.tw/wSite/sp?ctNode=6218&mp=1&orgId=014&xdUrl=%2FwSite%2FApBlock%2FLibrary.jsp'],
   },
   'plis-b087f747f24f38293e86': {
-    name: '2 樓閱讀區', kind: 'reading', access: null, slots: null, equipment: { wifi: true, outlet: true },
+    name: '2 樓閱讀區', kind: 'reading', access: null, equipment: { wifi: true, outlet: true },
+    slots: [0, 2, 3, 4, 5, 6].map(day => ({ day, start: minutes('08:00'), end: minutes('20:00') })),
     entryNote: '各樓層提供免費 Wi-Fi。館方開放在閱覽或電腦使用區充電，閱覽區內禁止飲食。',
     sources: ['https://dsh.yunlin.gov.tw/News_Content.aspx?n=7063&s=281668',
       'https://dsh.yunlin.gov.tw/News_Content.aspx?n=7063&s=281670'],
@@ -1660,11 +1668,21 @@ const localAdditionalAreas: Record<string, Area | Area[] | undefined> = {
     sources: [hsinchuCountyRules, 'https://plisnet.nlpi.edu.tw/Frontend/LibraryFamily/LibraryDetail?LIID=Lib0000161', 'https://hcplibrary.hchcc.gov.tw/wSite/sp?idPath=4292_4295&mp=1&orgId=010&xdUrl=%2FwSite%2FApBlock%2FLibrary.jsp'],
   },
   'plis-898020f5dd3a533a9ee3': {
-    name: '臨時館閱覽區', kind: 'reading', seats: 50, slots: null, access: null, equipment: {},
-    sources: ['https://library.hccc.gov.tw/ct.asp?ctNode=1051&mp=20&xItem=7450'],
+    name: '臨時館閱覽區', kind: 'reading', seats: 50, access: null, equipment: {},
+    slots: [0, 2, 3, 4, 5, 6].map(day => ({
+      day, start: minutes('09:00'), end: minutes(day === 0 || day === 6 ? '18:00' : '20:00'),
+    })),
+    sources: ['https://plisnet.nlpi.edu.tw/Frontend/LibraryFamily/LibraryDetail?LIID=Lib0000491', 'https://library.hccc.gov.tw/ct.asp?ctNode=1051&mp=20&xItem=7450'],
   },
   'plis-efe674464e6fce8f380e': {
-    name: '兒童館閱覽座位', kind: 'reading', seats: 90, slots: null, access: null, equipment: {},
+    name: '兒童館閱覽座位', kind: 'reading', seats: 90, access: null, equipment: {},
+    slots: [
+      ...[2, 3, 4, 5].flatMap(day => [
+        { day, start: minutes('08:30'), end: minutes('12:00') },
+        { day, start: minutes('13:30'), end: minutes('17:00') },
+      ]),
+      ...[0, 6].map(day => ({ day, start: minutes('08:30'), end: minutes('17:00') })),
+    ],
     sources: ['https://library.hccc.gov.tw/sp.asp?ctNode=1025&mp=20&xItem=6890&xdurl=mp200ap%2Fbranch.asp'],
   },
   'plis-2b1932820682ee253f7e': {
@@ -2110,6 +2128,10 @@ const localHours: Record<string, { url: string; hours: string; studyRoom?: boole
   'plis-8d4fb94c3b6532d80e88': {
     url: 'https://www.library.taichung.gov.tw/lib/Introduction/index?Parser=99,147,614',
     hours: '週二至週日 08:30–17:30，週一及國定假日休館。', studyRoom: false, supersedesDirectory: true,
+  },
+  'plis-efe674464e6fce8f380e': {
+    url: 'https://library.hccc.gov.tw/sp.asp?ctNode=1025&mp=20&xItem=6890&xdurl=mp200ap%2Fbranch.asp', supersedesDirectory: true,
+    hours: '週二至週五 08:30–12:00、13:30–17:00。週六、日 08:30–17:00，中午照常開放。週一及國定假日休館。',
   },
   'plis-16f42e8535b3da2a2fd2': {
     url: 'https://ehlg.yunlin.gov.tw/cp.aspx?n=21967', supersedesDirectory: true,
