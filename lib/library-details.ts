@@ -2913,9 +2913,10 @@ function localStudyRoom(id: string, area: Area): Area {
       sources: [...area.sources, 'https://www.chcg.gov.tw/TSO/Puxin/07other/main.aspx?main_id=12367'] };
   }
   if (id === 'plis-61f904e8f436ea8fc25d') {
-    return { ...area, access: 'walk-in', equipment: { laptop: false },
-      entryNote: '自由入座，每人一席。自修室限閱讀，筆電及平板請至資訊閱讀區。每月最後一個星期一清潔休館。',
-      sources: [...area.sources, 'https://ctrl.chcg.gov.tw/main/main_act3/mainV2.aspx?act_id=45&main_id=33233'] };
+    return { ...area, access: 'walk-in', equipment: { laptop: false, outlet: false },
+      entryNote: '自由入座，每人一席。自修室限閱讀，不提供充電；筆電及平板請至資訊閱讀區。每月最後一個星期一清潔休館。',
+      sources: [...area.sources, 'https://ctrl.chcg.gov.tw/main/main_act3/mainV2.aspx?act_id=45&main_id=33233',
+        'https://ctrl.chcg.gov.tw/files/1.彰化縣伸港鄉立圖書館閱覽服務規則_67_1090814_2025.pdf'] };
   }
   const changhuaMain = id === 'plis-b19f4a632868ac1ed335';
   if (changhuaMain || id === 'plis-f935063eced556c94ad8') {

@@ -561,6 +561,7 @@ test('專室時段採館方資料，施工閉館可排除查詢', () => {
   const shengang = libraries.find(({ id }) => id === 'plis-61f904e8f436ea8fc25d')!;
   assert.equal(shengang.areas[0].access, 'walk-in');
   assert.equal(shengang.areas[0].equipment.laptop, false);
+  assert.equal(shengang.areas[0].equipment.outlet, false);
   assert.deepEqual(shengang.areas[0].slots?.find(({ day }) => day === 1),
     { day: 1, start: minutes('17:00'), end: minutes('20:00') });
   const yilan = libraries.find(({ id }) => id === 'plis-2fcff6be9344e712594c')!;
