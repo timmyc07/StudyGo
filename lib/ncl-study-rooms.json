@@ -106,5 +106,20 @@
   "plis-a141c3b5fc0e2accfd60": {"address": "嘉義縣番路鄉下坑村菜公店101-6號", "code": "L3339001", "studyRoom": false},
   "plis-e65c73ff9e1179e30e89": {"address": "臺南市東山區東山里225之4號", "code": "L3405000", "studyRoom": false},
   "plis-33c34b2dece33284b7d8": {"address": "臺南市佳里區六安里130號", "code": "L6029000", "studyRoom": false},
-  "plis-462b4877085902245ddb": {"address": "宜蘭縣羅東鎮民權路110號", "code": "L5166000", "studyRoom": true}
+  "plis-462b4877085902245ddb": {"address": "宜蘭縣羅東鎮民權路110號", "code": "L5166000", "studyRoom": true},
+  "plis-247bfc89a136ce21bc8b": {"address": "新竹縣五峰鄉大隘村6鄰95之1號", "code": "L5184000", "studyRoom": false},
+  "plis-85a3abe63d4ba7d005b7": {"address": "苗栗縣通霄鎮通東里中正路9-5號", "code": "L5227000", "studyRoom": false},
+  "plis-4d279c7315db0ef22427": {"address": "苗栗縣卓蘭鎮新厝里中山路125-1號", "code": "L5241000", "studyRoom": true},
+  "plis-1c304ff42dd5276d9acf": {"address": "苗栗縣銅鑼鄉銅鑼村新興路1號", "code": "L5237000", "studyRoom": true},
+  "plis-dbe321513bd5eb7adebe": {"address": "彰化縣竹塘鄉竹塘村竹林路一段305號", "code": "L5310000", "studyRoom": true},
+  "plis-d5b370938477485a9b70": {"address": "臺南市仁德區仁義里正義一街39號2樓", "code": "L3388000", "studyRoom": true},
+  "plis-56f3550e5c0bad7a95f4": {"address": "屏東縣長治鄉進興村潭頭路7號", "code": "L3471000", "studyRoom": true},
+  "plis-05b562ce5fb053cecf85": {"address": "屏東縣滿州鄉滿州村中山路152號", "code": "L3501000", "studyRoom": true},
+  "plis-93dad88977ecbd6b5773": {"address": "臺東縣大武鄉尚武村學府路5號", "code": "L3516000", "studyRoom": true},
+  "plis-07d74b3f1a7a2983ac90": {"address": "臺東縣東河鄉都蘭村20鄰94巷61號", "code": "L3511000", "studyRoom": true},
+  "plis-32d35bec732d1fecb62d": {"address": "臺東縣長濱鄉長濱村4鄰9號", "code": "L3513000", "studyRoom": false},
+  "plis-0f495639312343ec173e": {"address": "宜蘭縣壯圍鄉吉祥村中央路二段358號", "code": "L5160000", "studyRoom": false},
+  "plis-f17aae2dc318faaa5ad4": {"address": "澎湖縣七美鄉中和村4鄰3-1號", "code": "L3456000", "studyRoom": true},
+  "plis-0f447bbe2c470b97e41a": {"address": "連江縣莒光鄉東莒大坪村57-1號", "code": "L5352000", "studyRoom": false},
+  "plis-fe9c622fb1bdd5279ec1": {"address": "連江縣莒光鄉青帆村73之1號", "code": "L5053000", "studyRoom": true}
 }
