@@ -2847,6 +2847,10 @@ export function withLibraryDetail<T extends Library>(library: T, detail: Library
   }
   const studyRoom = Boolean(study || local?.studyRoom || listed || taipeiArea || tainanArea || kaohsiungArea || nclReport?.studyRoom);
   const calendar = libraryCalendar(library);
+  const calendarClosures = calendar?.closures ?? [];
+  // 繪本館施工期間，查詢應優先顯示臨時櫃台的服務資訊。
+  const announcedClosures = closure && library.id === 'plis-fd6e00ddec2e11b087ad'
+    ? [closure, ...calendarClosures] : [...calendarClosures, ...(closure ? [closure] : [])];
   const serviceUpdate = serviceUpdates[library.id];
   const readingOnly = hsinchuReadingOnly.has(library.id);
   const noStudyRoom = local?.studyRoom === false || readingOnly || library.id === 'plis-02957c7615629150a28b';
@@ -2881,7 +2885,7 @@ export function withLibraryDetail<T extends Library>(library: T, detail: Library
       ?? library.openingHours ?? hoursOverride?.hours ?? local?.hours ?? detail.hours,
     calendarYears: calendar?.calendarYears ?? library.calendarYears,
     checkDates: calendar?.checkDates ? [...new Set([...(library.checkDates ?? []), ...calendar.checkDates])] : library.checkDates,
-    closures: [...library.closures, ...(calendar?.closures ?? []), ...(closure ? [closure] : [])],
+    closures: [...library.closures, ...announcedClosures],
     accessNote: serviceUpdate?.note ?? library.accessNote,
     facilities: noStudyRoom ? facilities?.filter((facility) => !/^自[修習]室$/.test(facility)) : facilities,
     studyRoom: noStudyRoom ? false : library.studyRoom ?? (kaohsiungArea === null ? false : studyRoom || nclReport?.studyRoom),

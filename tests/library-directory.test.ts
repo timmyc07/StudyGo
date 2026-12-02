@@ -329,6 +329,11 @@ test('專室時段採館方資料，施工閉館可排除查詢', () => {
   assert.deepEqual(dongshiYunlin.areas[0].equipment, { wifi: true, outlet: true });
   const douliuPicture = libraries.find(({ id }) => id === 'plis-fd6e00ddec2e11b087ad')!;
   assert.equal(douliuPicture.studyRoom, true);
+  assert.deepEqual(douliuPicture.calendarYears, [2026]);
+  const holidayDuringConstruction = evaluate(douliuPicture, douliuPicture.areas[0], {
+    kind: 'study', date: '2026-12-25', start: minutes('10:00'), duration: 60, required: [],
+  });
+  assert.match(holidayDuringConstruction.closure?.reason ?? '', /耐震補強/);
   assert(douliuPicture.closures.some(({ from, until }) => from === '2026-08-20' && until === '2027-03-31'));
   const douliuZhongshan = libraries.find(({ id }) => id === 'plis-eba660fa2d6d95ae3ae1')!;
   assert(douliuZhongshan.facilities?.includes('2 樓青少年閱讀區'));
