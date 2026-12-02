@@ -226,8 +226,8 @@ const localFacilityLists: Record<string, { url: string; facilities: string[] } |
     facilities: ['電梯', '1 樓兒童室', '2 樓自修室', '開架閱覽室'],
   },
   'plis-66e53f44f93b7f476b11': {
-    url: 'https://plisnet.nlpi.edu.tw/Frontend/LibraryFamily/LibraryDetail?LIID=Lib0000267',
-    facilities: ['無障礙電梯'],
+    url: 'https://www.chcg.gov.tw/ch2/print_all.aspx?bull_id=186757',
+    facilities: ['3 樓自習室', '無障礙電梯'],
   },
   'plis-1fc4f3afa8489d59630b': {
     url: 'https://isp.ncl.edu.tw/infant-tw/cityres?res=0K291754204183172606',
@@ -2702,12 +2702,12 @@ export function withLibraryDetail<T extends Library>(library: T, detail: Library
       'https://town.chcg.gov.tw/files/119_20240305092659644_1130305-田中鎮立圖書館閱覽規定-1130003522簽-確定.pdf#page=8'];
     studyAreas[0] = { ...localArea, equipment: { ...localArea.equipment, laptop: false, outlet: false }, sources };
     studyAreas.push({ ...localArea, kind: 'reading', name: '青少年專區筆電使用區', seats: 10,
-      equipment: { laptop: true, outlet: false },
+      equipment: { laptop: true, wifi: true, outlet: false },
       slots: [0, 2, 3, 4, 5, 6].map((day) => ({
         day, start: minutes('08:30'), end: minutes(day === 0 || day === 6 ? '16:30' : '18:30'),
       })),
       entryNote: localArea.entryNote + ' 筆電、平板與電子書閱讀器可在此使用。需充電請至服務台，每次以 30 分鐘為原則。',
-      sources: [...sources, 'https://www.chcg.gov.tw/TSO/getFile.aspx?did=392826&dir=tianzhong&file=2&file_id=466358&type=1'] });
+      sources: [...sources, iTaiwanHotspots, 'https://www.chcg.gov.tw/TSO/getFile.aspx?did=392826&dir=tianzhong&file=2&file_id=466358&type=1'] });
   }
   const studyRoom = Boolean(study || local?.studyRoom || listed || taipeiArea || tainanArea || kaohsiungArea || nclReport?.studyRoom);
   const calendar = libraryCalendar(library);
@@ -2780,6 +2780,9 @@ const taoyuanSeatSystem: Record<string, { url?: string; seats?: number; name?: s
 };
 
 const localStudyWifi: Record<string, string | undefined> = {
+  'plis-00bd1306ca6884693919': iTaiwanHotspots,
+  'plis-66e53f44f93b7f476b11': iTaiwanHotspots,
+  'plis-e116ed605e5cfff7c70d': iTaiwanHotspots,
   'plis-0d8617adcdaa013618d9': iTaiwanHotspots,
   'plis-0670e73215c152add507': iTaiwanHotspots,
   'plis-67ab5e6b0d8d6c9a2e25': iTaiwanHotspots,
