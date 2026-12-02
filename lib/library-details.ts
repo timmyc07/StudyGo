@@ -3164,11 +3164,12 @@ function localStudyRoom(id: string, area: Area): Area {
   if (id === 'plis-a094b0d4aa7d7722fd03') {
     return { ...area, name: '3 樓自修室', seats: 178, access: 'card', regionalCard: 'nationalTaiwan',
       equipment: { ...area.equipment, wifi: true, laptop: true },
-      entryNote: '自修席分為現場刷卡登記 92 席及線上預約 86 席，請持本人國立臺灣圖書館借閱證或悠遊卡借閱證辦理。一般座位中有 12 席可使用筆電。另有 2 席博愛座，供肢體障礙讀者現場登記。',
+      entryNote: '自修席分為現場刷卡登記 92 席及線上預約 86 席，請持本人國立臺灣圖書館借閱證或悠遊卡借閱證辦理。其中 12 席可使用筆電，可提前 7 天預約或現場登記。需要插座可選自修室外迴廊的行動裝置座位區，該區有 50 席供電座位。另有 2 席博愛座，供肢體障礙讀者現場登記。',
       reservation: 'https://ireserve.ntl.edu.tw/sm/home_web.do',
       sources: [...area.sources, 'https://www.ntl.edu.tw/wSite/ct?ctNode=1746&mp=1&xItem=87059',
         'https://www.ntl.edu.tw/wSite/ct?ctNode=2870&mp=1&xItem=87057',
-        'https://www.ntl.edu.tw/wSite/ct?ctNode=3193&mp=1&xItem=49384', nationalTaiwanWifi] };
+        'https://www.ntl.edu.tw/wSite/ct?ctNode=3193&mp=1&xItem=49384',
+        'https://www.ntl.edu.tw/wSite/ct?ctNode=3195&mp=1&xItem=87056', nationalTaiwanWifi] };
   }
   if (id === 'plis-aa077d31f651076b59ef') {
     return { ...area, closures: [...(area.closures ?? []), {
