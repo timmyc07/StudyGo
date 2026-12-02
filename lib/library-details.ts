@@ -1171,7 +1171,7 @@ const localAdditionalAreas: Record<string, Area | Area[] | undefined> = {
     sources: ['https://www.typl.gov.tw/zh-tw/About/Introduce/051', taoyuanCultureWifi],
   },
   'plis-c67d288ae7bc24b7b25c': {
-    name: '1 樓閱覽室', kind: 'reading', access: 'walk-in', equipment: { laptop: true },
+    name: '1 樓閱覽室', kind: 'reading', access: 'walk-in', equipment: { laptop: true, wifi: true },
     slots: [0, 1, 2, 3, 4, 5, 6].map((day) => ({ day, start: minutes('08:30'), end: minutes('17:00') })),
     sources: [newTaipeiReadingRule, 'https://www.library.ntpc.gov.tw/branch/libraryBranch/detail/8aa9646575074db0a99c641a5f029ddb?branchId=e0e31da1018c4ec581b9a6b9d56eaeaf'],
   },
