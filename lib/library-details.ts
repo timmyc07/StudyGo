@@ -1127,10 +1127,10 @@ const localAdditionalAreas: Record<string, Area | Area[] | undefined> = {
       'https://ctrl.chcg.gov.tw/main/main_act3/main.aspx?act_id=45&main_id=3428'],
   },
   'plis-4b5e39e13cd44319599f': {
-    name: '2 樓筆電區', kind: 'reading', seats: 4, slots: newTaipeiReadingSlots('21:00'), access: null,
+    name: '2 樓筆電區', kind: 'reading', seats: 4, slots: newTaipeiReadingSlots('21:00'), access: 'walk-in',
     equipment: { laptop: true, outlet: true, wifi: true },
-    entryNote: '自備筆電、平板或智慧型手機者優先使用。',
-    sources: [newTaipeiHoursSource, 'https://www.library.ntpc.gov.tw/branch/libraryBranch/detail/8aa9646575074db0a99c641a5f029ddb?branchId=38856979fb6240dab5705b60f0daf36d'],
+    entryNote: '自備筆電、平板或智慧型手機者優先使用。六歲以下兒童或需特別看顧者須由照顧者陪同。',
+    sources: [newTaipeiReadingRule, newTaipeiHoursSource, 'https://www.library.ntpc.gov.tw/branch/libraryBranch/detail/8aa9646575074db0a99c641a5f029ddb?branchId=38856979fb6240dab5705b60f0daf36d'],
   },
   'plis-aadc3dc00e5a64262aae': {
     name: '3 樓一般閱覽區', kind: 'reading', slots: newTaipeiReadingSlots('21:00'), access: null,
