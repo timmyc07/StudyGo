@@ -13,6 +13,17 @@ const hsinchuLate: WeeklyRange[] = [['2345', '09:00', '21:00'], ['06', '09:00', 
 
 // 館舍詳情明列的專室時段。各範圍以 0 至 6 代表週日至週六。
 const studyHours: Record<string, StudyHours | undefined> = {
+  'plis-4d33d19b31ac419fb05c': { name: '8 樓自修室', ranges: newTaipeiEvening, url: newTaipeiHoursUrl },
+  'plis-150e321d181fa2d97261': { name: '3 樓自修室', ranges: newTaipeiEvening, url: newTaipeiHoursUrl },
+  'plis-fc879c8531bf43aae2ef': { name: '5 樓自修區', ranges: newTaipeiEvening, url: newTaipeiHoursUrl },
+  'plis-6178fec7a54e55fdd3ff': { name: '3 樓自修室', ranges: newTaipeiEvening, url: newTaipeiHoursUrl },
+  'plis-e1f47e046250c8795b4f': { name: '5 樓自修室', ranges: newTaipeiEvening, url: newTaipeiHoursUrl },
+  'plis-11aa3de99bcc8b6d545d': { name: '4 樓自修室', ranges: newTaipeiEvening, url: newTaipeiHoursUrl },
+  'plis-5ca7b8662f3ee724afdb': { name: '3 樓自修室', ranges: newTaipeiEvening, url: newTaipeiHoursUrl },
+  'plis-9de55bfc56b18ae1f99a': { name: '5 樓自修室', ranges: newTaipeiEvening, url: newTaipeiHoursUrl },
+  'plis-fbb1ce331b5c4abb48de': { name: '1 樓自修室', ranges: newTaipeiEvening, url: newTaipeiHoursUrl },
+  'plis-5700fc946f2296c185af': { name: '3 樓閱覽與自修區', ranges: [['0123456', '08:30', '17:00']], url: newTaipeiHoursUrl },
+  'plis-058be989d22b992c5b8a': { name: '1 樓自修室', ranges: [['23456', '08:30', '19:00'], ['01', '08:30', '17:00']], url: newTaipeiHoursUrl },
   'plis-c488aeda8f5a5cec86b1': { name: '3 樓自修區', ranges: newTaipeiEvening, url: newTaipeiHoursUrl },
   'plis-2f2978ce3cdb2b79f6ef': { name: '3 樓自修室', ranges: newTaipeiEvening, url: newTaipeiHoursUrl },
   'plis-aadc3dc00e5a64262aae': { name: '1 樓自修室', ranges: newTaipeiEvening, url: newTaipeiHoursUrl },
@@ -125,19 +136,19 @@ const studyHours: Record<string, StudyHours | undefined> = {
     url: 'https://www.library.ntpc.gov.tw/branch/libraryBranch/detail/8aa9646575074db0a99c641a5f029ddb?branchId=7ce26c583dfd45f896e4f02548c888f5',
   },
   'plis-6ce77ef085504435e7e7': {
-    name: '藝文自修區', ranges: [],
+    name: '藝文自修區', ranges: newTaipeiEvening,
     url: 'https://www.library.ntpc.gov.tw/branch/libraryBranch/detail/8aa9646575074db0a99c641a5f029ddb?branchId=1c60b08acab0482dafdef8a34ae50281',
   },
   'plis-116d6ca137065aaf1b89': {
-    name: '3 樓自修室', ranges: [],
+    name: '3 樓自修室', ranges: newTaipeiEvening,
     url: 'https://www.library.ntpc.gov.tw/branch/libraryBranch/detail/8aa9646575074db0a99c641a5f029ddb?branchId=a889c808b3c0413a88347eeabbecffca',
   },
   'plis-5b5fc3a61599de8068a6': {
-    name: '3 樓自修區', ranges: [],
+    name: '3 樓自修區', ranges: newTaipeiEvening,
     url: 'https://www.library.ntpc.gov.tw/branch/libraryBranch/detail/8aa9646575074db0a99c641a5f029ddb?branchId=1096d82768304ebf8d5a14a403a535e0',
   },
   'plis-bf49fdd42ce29f518f45': {
-    name: '1 樓自修室（兼供講座、活動使用）', ranges: [],
+    name: '1 樓自修室（兼供講座、活動使用）', ranges: newTaipeiEvening,
     url: 'https://www.library.ntpc.gov.tw/branch/libraryBranch/detail/8aa9646575074db0a99c641a5f029ddb?branchId=5567ce3bc59f4f25bc585e805c4fdcfb',
   },
   'plis-6795e066a4aada80de3b': {
@@ -145,15 +156,15 @@ const studyHours: Record<string, StudyHours | undefined> = {
     url: 'https://www.library.ntpc.gov.tw/branch/libraryBranch/detail/8aa9646575074db0a99c641a5f029ddb?branchId=98439f27b16c43298a0f0c1a55373dde',
   },
   'plis-980d010f6445faec01ae': {
-    name: '3 樓讀者自修區', ranges: [],
+    name: '3 樓讀者自修區', ranges: [['0123456', '08:30', '17:00']],
     url: 'https://www.library.ntpc.gov.tw/branch/libraryBranch/detail/8aa9646575074db0a99c641a5f029ddb?branchId=2cbb91b2f45849a0948f082ecd02d71a',
   },
   'plis-85f7a6ce9e0a4091966e': {
-    name: '3 樓自修區', ranges: [],
+    name: '3 樓自修區', ranges: [['23456', '08:30', '19:00'], ['01', '08:30', '17:00']],
     url: 'https://www.library.ntpc.gov.tw/branch/libraryBranch/detail/8aa9646575074db0a99c641a5f029ddb?branchId=6f4d0b6a06ea4e1dab0224428eaf4052',
   },
   'plis-461c4b474bd0eb749aaa': {
-    name: '6 樓自修室', ranges: [],
+    name: '6 樓自修室', ranges: newTaipeiEvening,
     url: 'https://www.library.ntpc.gov.tw/branch/libraryBranch/detail/8aa9646575074db0a99c641a5f029ddb?branchId=c8f73b16416c4bf5a00d18b2791b134b',
   },
   'plis-52b31760b5c01701738f': {
