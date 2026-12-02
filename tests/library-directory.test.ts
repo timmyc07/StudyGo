@@ -212,7 +212,7 @@ test('專室時段採館方資料，施工閉館可排除查詢', () => {
   assert.equal(gukeng.studyRoom, false);
   assert.equal(gukeng.areas.length, 3);
   assert(gukeng.areas.every(({ kind, slots, equipment }) => kind === 'reading' && slots?.length === 6 && equipment.outlet === false));
-  assert.equal(scheduled.length, 295);
+  assert.equal(scheduled.length, 296);
   const shanhua = libraries.find(({ id }) => id === 'plis-9cc6fe4291e642996d87')!;
   assert(shanhua.closures.some(({ from, until }) => from === '2026-09-29' && until === '2026-12-31'));
   const newTaipeiMain = libraries.find(({ id }) => id === 'plis-ebb42497618c005f1223')!;

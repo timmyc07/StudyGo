@@ -1638,7 +1638,7 @@ const localAdditionalAreas: Record<string, Area | Area[] | undefined> = {
     equipment: { laptop: true, outlet: true, wifi: true },
     sources: [newTaipeiHoursSource, 'https://www.library.ntpc.gov.tw/branch/libraryBranch/detail/8aa9646575074db0a99c641a5f029ddb?branchId=87666d0966844572bc4bf24c9f706ed4'],
   },
-  'plis-a094b0d4aa7d7722fd03': {
+  'plis-a094b0d4aa7d7722fd03': [{
     name: '3 樓行動裝置座位區', kind: 'reading', seats: 50,
     slots: [0, 2, 3, 4, 5, 6].map((day) => ({ day, start: minutes('08:00'), end: minutes('21:00') })),
     access: 'card', regionalCard: 'nationalTaiwan', reservation: 'https://ireserve.ntl.edu.tw/sm/home_web.do',
@@ -1646,7 +1646,15 @@ const localAdditionalAreas: Record<string, Area | Area[] | undefined> = {
     equipment: { laptop: true, outlet: true, wifi: true },
     sources: ['https://www.ntl.edu.tw/wSite/ct?ctNode=3195&mp=1&xItem=87056',
       'https://www.ntl.edu.tw/wSite/ct?ctNode=1711&mp=1&xItem=58536', nationalTaiwanWifi],
-  },
+  }, {
+    name: '4 樓閱覽區自修座位', kind: 'reading', seats: 118, access: 'walk-in',
+    slots: [0, 2, 3, 4, 5, 6].map((day) => ({ day, start: minutes('09:00'), end: minutes(day === 0 || day === 6 ? '17:00' : '21:00') })),
+    equipment: { laptop: true, wifi: true, outlet: false },
+    entryNote: '從館前門排隊入館，人多時依現場號碼牌入場。使用筆電請自備電力。',
+    sources: ['https://www.ntl.edu.tw/wSite/ct?ctNode=1746&mp=1&xItem=87059',
+      'https://www.ntl.edu.tw/wSite/ct?ctNode=3195&mp=1&xItem=79497',
+      'https://www.ntl.edu.tw/wSite/ct?ctNode=3193&mp=1&xItem=49384', nationalTaiwanWifi],
+  }],
   'plis-116d6ca137065aaf1b89': {
     name: '3 樓筆記型電腦區', kind: 'reading', seats: 8, slots: newTaipeiReadingSlots('21:00'), access: null,
     equipment: { laptop: true, wifi: true },
