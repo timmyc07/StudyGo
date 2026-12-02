@@ -1038,17 +1038,19 @@ const localFacilityLists: Record<string, { url: string; facilities: string[] } |
   },
 };
 const nationalTaiwanWifi = 'https://www.ntl.edu.tw/wSite/ct?ctNode=3233&mp=1&xItem=7930';
+const nationalTaiwanReadingSlots = [0, 2, 3, 4, 5, 6].map((day) => ({ day, start: minutes('09:00'), end: minutes('21:00') }));
 const nationalTaiwanLaptopSeats: Area[] = [
-  { name: '1 樓筆電專用座位', seats: 21, slots: null, entryNote: '一樓各服務區開放時間不同，座位時段請洽館方。' },
+  { name: '1 樓筆電專用座位', seats: 21, slots: nationalTaiwanReadingSlots, entryNote: '筆電席位於一樓資訊檢索區靠外牆側。' },
   { name: '2、3 樓筆電專用座位', seats: 54,
-    slots: [0, 2, 3, 4, 5, 6].map((day) => ({ day, start: minutes('09:00'), end: minutes('21:00') })),
+    slots: nationalTaiwanReadingSlots,
     entryNote: '限攜帶筆電者使用。二樓 44 席（書庫區 28 席），三樓閱覽區 4 席、青少年悅讀區 6 席。' },
   { name: '5、6 樓筆電專用座位', seats: 26,
     slots: [0, 2, 3, 4, 5, 6].map((day) => ({ day, start: minutes('09:00'), end: minutes(day === 0 || day === 6 ? '17:00' : '21:00') })),
     entryNote: '五樓 16 席，六樓 10 席。' },
 ].map((area) => ({ ...area, kind: 'reading', access: 'walk-in', equipment: { laptop: true, outlet: true, wifi: true },
   sources: ['https://www.ntl.edu.tw/wSite/ct?ctNode=3193&mp=1&xItem=49384',
-    'https://www.ntl.edu.tw/wSite/ct?ctNode=3187&mp=1&xItem=58536', nationalTaiwanWifi] }));
+    'https://www.ntl.edu.tw/wSite/ct?ctNode=3187&mp=1&xItem=58536',
+    'https://www.ntl.edu.tw/wSite/ct?ctNode=2904&mp=1&xItem=3367', nationalTaiwanWifi] }));
 function taoyuanReadingSlots(tuesdayToSaturdayEnd: string) {
   return Array.from({ length: 7 }, (_, day) => ({
     day, start: minutes('08:30'), end: minutes(day <= 1 ? '17:00' : tuesdayToSaturdayEnd),

@@ -212,7 +212,7 @@ test('專室時段採館方資料，施工閉館可排除查詢', () => {
   assert.equal(gukeng.studyRoom, false);
   assert.equal(gukeng.areas.length, 3);
   assert(gukeng.areas.every(({ kind, slots, equipment }) => kind === 'reading' && slots?.length === 6 && equipment.outlet === false));
-  assert.equal(scheduled.length, 296);
+  assert.equal(scheduled.length, 297);
   const shanhua = libraries.find(({ id }) => id === 'plis-9cc6fe4291e642996d87')!;
   assert(shanhua.closures.some(({ from, until }) => from === '2026-09-29' && until === '2026-12-31'));
   const newTaipeiMain = libraries.find(({ id }) => id === 'plis-ebb42497618c005f1223')!;
@@ -1076,7 +1076,7 @@ test('年度休館按館方範圍套用，部分開放與跨年時段各自判�
   const laptopSeats = ntl.areas.filter(({ name }) => name.endsWith('筆電專用座位'));
   assert.equal(laptopSeats.reduce((count, area) => count + area.seats!, 0), 101);
   assert.deepEqual(laptopSeats.map((area) => area.slots?.find(({ day }) => day === 6)?.end),
-    [undefined, minutes('21:00'), minutes('17:00')]);
+    [minutes('21:00'), minutes('21:00'), minutes('17:00')]);
   const ntlStudy = ntl.areas.find(({ kind }) => kind === 'study')!;
   assert.equal(evaluate(ntl, ntlStudy, { ...taipeiQuery, date: '2026-02-20' }).status, 'unknown');
   const deviceSeats = ntl.areas.find(({ name }) => name === '3 樓行動裝置座位區')!;
