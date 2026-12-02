@@ -1212,8 +1212,8 @@ const localAdditionalAreas: Record<string, Area | Area[] | undefined> = {
     sources: [newTaipeiHoursSource, 'https://www.library.ntpc.gov.tw/branch/libraryBranch/detail/8aa9646575074db0a99c641a5f029ddb?branchId=7ab6eefb8a0542c591c242c79fb36989'],
   },
   'plis-c488aeda8f5a5cec86b1': {
-    name: '2 樓閱覽區', kind: 'reading', seats: 22, slots: newTaipeiReadingSlots('21:00'), access: null, equipment: {},
-    sources: [newTaipeiHoursSource, 'https://www.library.ntpc.gov.tw/branch/libraryBranch/detail/8aa9646575074db0a99c641a5f029ddb?branchId=60713de7e75a4a6dbdd45deaf4d5c44e'],
+    name: '2 樓閱覽區', kind: 'reading', seats: 22, slots: newTaipeiReadingSlots('21:00'), access: null, equipment: { laptop: true },
+    sources: [newTaipeiReadingRule, newTaipeiHoursSource, 'https://www.library.ntpc.gov.tw/branch/libraryBranch/detail/8aa9646575074db0a99c641a5f029ddb?branchId=60713de7e75a4a6dbdd45deaf4d5c44e'],
   },
   'plis-c770870780f2e3994cd2': [{
     name: '7 樓筆電區', kind: 'reading', seats: 10, slots: newTaipeiReadingSlots('21:00'), access: null, equipment: { laptop: true },
@@ -1235,15 +1235,15 @@ const localAdditionalAreas: Record<string, Area | Area[] | undefined> = {
     sources: [newTaipeiHoursSource, 'https://www.library.ntpc.gov.tw/branch/libraryBranch/detail/8aa9646575074db0a99c641a5f029ddb?branchId=bfc1b820203c4aae9ea7cf4d99827c87'],
   },
   'plis-86ecd986295f288ae207': {
-    name: '3 樓閱覽區', kind: 'reading', seats: 34, slots: newTaipeiReadingSlots('17:00'), access: null, equipment: {},
-    sources: [newTaipeiHoursSource, 'https://www.library.ntpc.gov.tw/branch/libraryBranch/detail/8aa9646575074db0a99c641a5f029ddb?branchId=3b471135eea9495cb54e933a109758dc'],
+    name: '3 樓閱覽區', kind: 'reading', seats: 34, slots: newTaipeiReadingSlots('17:00'), access: null, equipment: { laptop: true },
+    sources: [newTaipeiReadingRule, newTaipeiHoursSource, 'https://www.library.ntpc.gov.tw/branch/libraryBranch/detail/8aa9646575074db0a99c641a5f029ddb?branchId=3b471135eea9495cb54e933a109758dc'],
   },
   'plis-ec2cb456e1874e3e9846': {
     name: '一般圖書區', kind: 'reading', seats: 10, slots: Array.from({ length: 7 }, (_, day) => ({
       day, start: minutes(day >= 2 && day <= 5 ? '13:00' : '09:00'), end: minutes(day <= 1 ? '17:00' : '21:00'),
-    })), access: null, equipment: {},
+    })), access: null, equipment: { laptop: true },
     entryNote: '另有 10 席兒童座位。',
-    sources: [newTaipeiHoursSource, 'https://www.library.ntpc.gov.tw/branch/libraryBranch/detail/8aa9646575074db0a99c641a5f029ddb?branchId=3e47ccfc8da94afea87f97e66f0e566e'],
+    sources: [newTaipeiReadingRule, newTaipeiHoursSource, 'https://www.library.ntpc.gov.tw/branch/libraryBranch/detail/8aa9646575074db0a99c641a5f029ddb?branchId=3e47ccfc8da94afea87f97e66f0e566e'],
   },
   'plis-6795e066a4aada80de3b': [{
     name: '2 樓期刊閱報區', kind: 'reading', seats: 36, slots: newTaipeiReadingSlots('17:00'), access: null, equipment: { laptop: true },
@@ -1264,9 +1264,9 @@ const localAdditionalAreas: Record<string, Area | Area[] | undefined> = {
     sources: [newTaipeiReadingRule, 'https://www.library.ntpc.gov.tw/branch/libraryBranch/detail/8aa9646575074db0a99c641a5f029ddb?branchId=0d4af45bd6114740b224eceee40d4daf'],
   }],
   'plis-bb7748d0af74c7cc9180': {
-    name: '4、5 樓閱覽區', kind: 'reading', slots: newTaipeiReadingSlots('21:00'), access: null, equipment: {},
+    name: '4、5 樓閱覽區', kind: 'reading', slots: newTaipeiReadingSlots('21:00'), access: null, equipment: { laptop: true },
     closures: [{ from: '2026-12-04', until: '2026-12-07', reason: '閱覽區因公安改善工程暫停開放。', url: fuyingConstruction }],
-    sources: [newTaipeiHoursSource, fuyingConstruction],
+    sources: [newTaipeiReadingRule, newTaipeiHoursSource, fuyingConstruction],
   },
   'plis-6178fec7a54e55fdd3ff': {
     name: '5 樓開架閱覽區', kind: 'reading', slots: newTaipeiReadingSlots('21:00'), access: null, equipment: { laptop: true, outlet: true, wifi: true },
@@ -1292,9 +1292,9 @@ const localAdditionalAreas: Record<string, Area | Area[] | undefined> = {
     sources: ['https://www.cycab.gov.tw/wSite/ct?ctNode=6267&mp=1&xItem=9931', chiayiCountyReadingRules],
   },
   'plis-ebb42497618c005f1223': {
-    name: '一般閱覽座位', kind: 'reading', slots: newTaipeiReadingSlots('21:00'), access: 'walk-in', equipment: {},
+    name: '一般閱覽座位', kind: 'reading', slots: newTaipeiReadingSlots('21:00'), access: 'walk-in', equipment: { laptop: true },
     entryNote: '自由入座，請勿預佔。納入座位管理系統的座位及空間另依各區規則。',
-    sources: [newTaipeiHoursSource, 'https://www.library.ntpc.gov.tw/singlehtml/e81f432c17614ea4b732e114c365e29b?cntId=05f2edcca862459391c398d20c470a05'],
+    sources: [newTaipeiReadingRule, newTaipeiHoursSource, 'https://www.library.ntpc.gov.tw/singlehtml/e81f432c17614ea4b732e114c365e29b?cntId=05f2edcca862459391c398d20c470a05'],
   },
   'plis-1b4fab4fae6901d46c23': {
     name: '一般閱覽座位', kind: 'reading', access: 'walk-in', equipment: { wifi: true },
@@ -1397,8 +1397,8 @@ const localAdditionalAreas: Record<string, Area | Area[] | undefined> = {
     sources: ['https://www.shlin.gov.tw/cp.aspx?n=40784'],
   },
   'plis-8616f8eb019058a7080c': {
-    name: '2 樓書庫閱覽區', kind: 'reading', seats: 14, slots: newTaipeiReadingSlots('21:00'), access: null, equipment: {},
-    sources: [newTaipeiHoursSource, 'https://www.library.ntpc.gov.tw/branch/libraryBranch/detail/8aa9646575074db0a99c641a5f029ddb?branchId=7ce26c583dfd45f896e4f02548c888f5'],
+    name: '2 樓書庫閱覽區', kind: 'reading', seats: 14, slots: newTaipeiReadingSlots('21:00'), access: null, equipment: { laptop: true },
+    sources: [newTaipeiReadingRule, newTaipeiHoursSource, 'https://www.library.ntpc.gov.tw/branch/libraryBranch/detail/8aa9646575074db0a99c641a5f029ddb?branchId=7ce26c583dfd45f896e4f02548c888f5'],
   },
   'plis-3f6ed064ed62a36e4b9b': {
     name: '5 樓行動裝置座位區', kind: 'reading', access: null,
@@ -1416,8 +1416,8 @@ const localAdditionalAreas: Record<string, Area | Area[] | undefined> = {
         'https://tpml.gov.taipei/News_toggle.aspx?n=B64082F5678B94B1&sms=D0034AF4F8239B65'] },
   ],
   'plis-bd1ae9a8fe9b769cd7e7': {
-    name: '2 樓一般閱覽及書報期刊區', kind: 'reading', seats: 8, slots: newTaipeiReadingSlots('21:00'), access: null, equipment: {},
-    sources: [newTaipeiHoursSource, 'https://www.library.ntpc.gov.tw/branch/libraryBranch/detail/8aa9646575074db0a99c641a5f029ddb?branchId=a0aa6231771f4746b8523c02ee652977'],
+    name: '2 樓一般閱覽及書報期刊區', kind: 'reading', seats: 8, slots: newTaipeiReadingSlots('21:00'), access: null, equipment: { laptop: true },
+    sources: [newTaipeiReadingRule, newTaipeiHoursSource, 'https://www.library.ntpc.gov.tw/branch/libraryBranch/detail/8aa9646575074db0a99c641a5f029ddb?branchId=a0aa6231771f4746b8523c02ee652977'],
   },
   'plis-9cc6fe4291e642996d87': [
     { name: '3 樓筆電使用區', kind: 'reading', slots: shanhuaReadingSlots, access: null, equipment: { laptop: true },
@@ -1750,8 +1750,8 @@ const localAdditionalAreas: Record<string, Area | Area[] | undefined> = {
     sources: ['https://www.library.ntpc.gov.tw/branch/libraryBranch/detail/8aa9646575074db0a99c641a5f029ddb?branchId=1096d82768304ebf8d5a14a403a535e0'],
   }],
   'plis-058be989d22b992c5b8a': [
-    { name: '1 樓心靈處方閱讀專區', kind: 'reading', seats: 2, slots: newTaipeiReadingSlots('19:00'), access: null, equipment: {}, sources: [newTaipeiHoursSource, jinshanLibrary] },
-    { name: '1 樓閱覽區', kind: 'reading', seats: 56, slots: newTaipeiReadingSlots('19:00'), access: null, equipment: {}, sources: [newTaipeiHoursSource, jinshanLibrary] },
+    { name: '1 樓心靈處方閱讀專區', kind: 'reading', seats: 2, slots: newTaipeiReadingSlots('19:00'), access: null, equipment: { laptop: true }, sources: [newTaipeiReadingRule, newTaipeiHoursSource, jinshanLibrary] },
+    { name: '1 樓閱覽區', kind: 'reading', seats: 56, slots: newTaipeiReadingSlots('19:00'), access: null, equipment: { laptop: true }, sources: [newTaipeiReadingRule, newTaipeiHoursSource, jinshanLibrary] },
     { name: '1 樓資訊檢索與數位資源區筆電席', kind: 'reading', seats: 8, slots: newTaipeiReadingSlots('19:00'), access: null,
       equipment: { laptop: true, outlet: true }, sources: [jinshanLibrary] },
   ],
