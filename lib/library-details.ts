@@ -2790,7 +2790,9 @@ function localStudyRoom(id: string, area: Area): Area {
     return { ...area, seats: 24 };
   }
   if (id === 'plis-687f7b5047ffb263f313') {
-    return { ...area, entryNote: '縣府資料列出 4 至 9 月週二至週四 17:00–19:00 的自修時段，該時段暫停借還書。' };
+    return { ...area, slots: area.slots!.map((slot) => slot.day >= 2 && slot.day <= 4
+      ? { ...slot, seasonalExtension: { fromMonth: 4, throughMonth: 9, end: minutes('19:00') } } : slot),
+      entryNote: '縣府資料列出 4 至 9 月週二至週四 17:00–19:00 的自修時段，該時段暫停借還書。' };
   }
   if (id === 'plis-859b54d11aaf9ac7b9be') {
     return { ...area, name: '1 樓自修室', seats: 46,

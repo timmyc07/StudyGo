@@ -194,7 +194,7 @@ test('專室時段採館方資料，施工閉館可排除查詢', () => {
   assert.match(banqiao.openingHours!, /臨時據點/);
   const gongliao = libraries.find(({ id }) => id === 'plis-5700fc946f2296c185af')!;
   assert(gongliao.closures.some(({ from, until }) => from === '2026-08-27' && until === '2027-01-06'));
-  assert.equal(scheduled.length, 275);
+  assert.equal(scheduled.length, 276);
   const shanhua = libraries.find(({ id }) => id === 'plis-9cc6fe4291e642996d87')!;
   assert(shanhua.closures.some(({ from, until }) => from === '2026-09-29' && until === '2026-12-31'));
   const newTaipeiMain = libraries.find(({ id }) => id === 'plis-ebb42497618c005f1223')!;
@@ -441,6 +441,12 @@ test('專室時段採館方資料，施工閉館可排除查詢', () => {
   const beigang = supplemented.find(({ id }) => id === 'local-yunlin-beigang-learning-center')!;
   const midday = { kind: 'study' as const, date: '2026-12-02', start: minutes('11:45'), duration: 60, required: [] };
   assert.equal(evaluate(xiluo, xiluo.areas[0], midday).status, 'no');
+  const gongguan = libraries.find(({ id }) => id === 'plis-687f7b5047ffb263f313')!;
+  for (const [date, extended] of [['2026-04-01', true], ['2026-09-30', true],
+    ['2026-10-01', false], ['2026-04-03', false]] as const) {
+    const result = evaluate(gongguan, gongguan.areas[0], { ...midday, date, start: minutes('16:45') });
+    assert.equal(result.reasons.includes('開放時段無法涵蓋整段使用時間'), !extended);
+  }
   const cleaningDay = { ...midday, date: '2027-01-29' };
   assert.equal(evaluate(xiluo, xiluo.areas[0], { ...cleaningDay, start: minutes('10:00') }).closure?.time?.end, minutes('12:00'));
   assert.equal(evaluate(xiluo, xiluo.areas[0], { ...midday, date: '2026-12-06' }).status, 'unknown');

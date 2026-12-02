@@ -180,7 +180,7 @@ const studyHours: Record<string, StudyHours | undefined> = {
     url: 'https://www.houlong.gov.tw/cp.aspx?n=4134',
   },
   'plis-687f7b5047ffb263f313': {
-    name: '3 樓自修室', ranges: [], url: 'https://opendata.miaoli.gov.tw/OpenDataDetail.aspx?n=9404&s=1811',
+    name: '3 樓自修室', ranges: [['023456', '08:30', '17:00']], url: 'https://opendata.miaoli.gov.tw/OpenDataDetail.aspx?n=9404&s=1811',
   },
   'plis-eaf18916c54c8e1fffc3': {
     name: '自修室', ranges: [], url: 'https://libstat.ncl.edu.tw/libraryDataDetail/L5229000',

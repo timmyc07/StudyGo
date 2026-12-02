@@ -13,7 +13,10 @@ export const regionalCards = {
 };
 export type Facility = keyof typeof facilities;
 export type DocumentRequirement = keyof typeof documentLabels;
-export type Slot = { day: number; start: number; end: number };
+export type Slot = {
+  day: number; start: number; end: number;
+  seasonalExtension?: { fromMonth: number; throughMonth: number; end: number };
+};
 export type Area = {
   closures?: Closure[];
   name: string;
@@ -104,6 +107,12 @@ export function coversCalendarYear(library: Library, year: number) {
   return library.calendarYear === year || library.calendarYears?.includes(year) === true;
 }
 
+export function slotHours(slot: Slot) {
+  const extension = slot.seasonalExtension;
+  const hours = clock(slot.start) + '–' + clock(slot.end);
+  return extension ? hours + '（' + extension.fromMonth + ' 至 ' + extension.throughMonth + ' 月延長至 ' + clock(extension.end) + '）' : hours;
+}
+
 export function entryDocumentRequirement(area: Area | undefined): DocumentRequirement {
   if (area?.entryDocuments) return area.entryDocuments;
   if (area?.access === 'card') return 'required';
@@ -143,9 +152,12 @@ export function evaluate(library: Library, area: Area | undefined, query: Query)
     const day = new Date(query.date + 'T00:00:00Z').getUTCDay();
     if (!area.slots || outsidePeriod || area.unconfirmedWeekdays?.includes(day)) missing.push('空間時段待確認');
     else if (!changed) {
+      const month = Number(query.date.slice(5, 7));
       for (const slot of area.slots) {
-        if (slot.day === day && slot.start <= query.start && slot.end >= end) {
-          openUntil = Math.max(openUntil ?? 0, slot.end);
+        const extension = slot.seasonalExtension;
+        const closes = extension && month >= extension.fromMonth && month <= extension.throughMonth ? extension.end : slot.end;
+        if (slot.day === day && slot.start <= query.start && closes >= end) {
+          openUntil = Math.max(openUntil ?? 0, closes);
         }
       }
       if (openUntil === undefined) failed.push('開放時段無法涵蓋整段使用時間');

@@ -1,4 +1,4 @@
-import { clock, coversCalendarYear, weekdays } from './study.ts';
+import { slotHours, coversCalendarYear, weekdays } from './study.ts';
 import type { Library, Slot } from './study.ts';
 
 export const fieldLabels = {
@@ -18,7 +18,7 @@ function key({ libraryId, area, field }: FieldKey) {
 function formatSlots(slots: Slot[]) {
   const week = weekdays.map((_, day) => slots.filter((slot) => slot.day === day)
     .sort((a, b) => a.start - b.start || a.end - b.end)
-    .map((slot) => clock(slot.start) + '–' + clock(slot.end)).join('、'));
+    .map(slotHours).join('、'));
   const groups = new Map<string, string[]>();
   week.forEach((hours, day) => {
     if (hours) groups.set(hours, [...(groups.get(hours) ?? []), weekdays[day]]);

@@ -16,7 +16,7 @@ import directory from '../../public/datasets/library-directory.json';
 import { libraryCatalog, type RegionalLibrary } from '../../lib/library-catalog.ts';
 import { directionsUrl, distanceKm, parseCoordinates } from '../../lib/distance.ts';
 import { backupLibraries, clock, documentLabels, entryDocumentRequirement, evaluate, facilities, kindLabels,
-  regionalCards, weekdays } from '../../lib/study.ts';
+  regionalCards, slotHours, weekdays } from '../../lib/study.ts';
 import type { Area, DocumentRequirement, Facility, Query, Slot } from '../../lib/study.ts';
 import { pilotVisit } from '../../lib/taichung-visits.ts';
 import { libraryPhotoCredits, type LibraryPhotoCredit } from '../../lib/mongodb.ts';
@@ -206,8 +206,8 @@ async function LibraryPhoto({ library, photos }: { library: RegionalLibrary; pho
 }
 
 function HoursList({ slots }: { slots: Slot[] }) {
-  return <ul className="hours-list" role="list">{slots.map(({ day, start, end }) =>
-    <li key={day + ':' + start}><span>週{weekdays[day]}</span> <strong>{clock(start)}–{clock(end)}</strong></li>)}</ul>;
+  return <ul className="hours-list" role="list">{slots.map((slot) =>
+    <li key={slot.day + ':' + slot.start}><span>週{weekdays[slot.day]}</span> <strong>{slotHours(slot)}</strong></li>)}</ul>;
 }
 
 function AnnouncedHours({ hours }: { hours: string }) {
