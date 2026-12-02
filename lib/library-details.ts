@@ -2285,10 +2285,11 @@ export function withLibraryDetail<T extends Library>(library: T, detail: Library
   }
   if (library.id === 'plis-14aad42b37ccee310fd2' && library.address === '南投縣南投市漳興巷51號') {
     const address = '南投縣南投市平和里信義街101號';
-    library = { ...library, address, phone: undefined, fax: undefined,
+    library = { ...library, address, phone: '049-2226156', fax: undefined,
       coordinates: { latitude: 23.9122498, longitude: 120.6908138 },
       accessNote: '南投市立圖書館原址重建後於 2026 年 9 月 16 日啟用，請前往信義街 101 號。',
-      sources: [...library.sources,
+      sources: [...library.sources, 'https://libstat.ncl.edu.tw/libraryDataDetail/L5315000',
+        'https://data.gov.tw/dataset/12063',
         'https://www.nantou.gov.tw/getfile.php?path=upload%2FsbGr7gpLBb7YER2m.pdf',
         'https://www.cna.com.tw/news/aloc/202609160145.aspx'] };
     detail = { address,
