@@ -1553,8 +1553,11 @@ const localAdditionalAreas: Record<string, Area | Area[] | undefined> = {
     sources: ['https://lib.bocach.gov.tw/cp.aspx?n=1218'],
   },
   'plis-946f82daf9ca97d241ba': {
-    name: '地下室閱覽區', kind: 'reading', seats: 40, slots: null, access: 'walk-in', equipment: {},
-    entryNote: hsinchuReadingSeatNote, sources: [hsinchuCountyRules, 'https://hcplibrary.hchcc.gov.tw/wSite/sp?idPath=4292_4295&mp=1&orgId=010&xdUrl=%2FwSite%2FApBlock%2FLibrary.jsp'],
+    name: '地下室閱覽區', kind: 'reading', seats: 40, access: 'walk-in', equipment: {},
+    slots: [2, 3, 4, 5].map((day) => ({ day, start: minutes('08:00'), end: minutes('17:00') })),
+    unconfirmedWeekdays: [0, 6],
+    entryNote: hsinchuReadingSeatNote + '週末兩份公告的起始時間分別是 08:00 與 08:30，建議 08:30 後到館。',
+    sources: [hsinchuCountyRules, 'https://plisnet.nlpi.edu.tw/Frontend/LibraryFamily/LibraryDetail?LIID=Lib0000161', 'https://hcplibrary.hchcc.gov.tw/wSite/sp?idPath=4292_4295&mp=1&orgId=010&xdUrl=%2FwSite%2FApBlock%2FLibrary.jsp'],
   },
   'plis-898020f5dd3a533a9ee3': {
     name: '臨時館閱覽區', kind: 'reading', seats: 50, slots: null, access: null, equipment: {},
