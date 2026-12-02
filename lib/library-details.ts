@@ -1521,6 +1521,8 @@ const localAdditionalAreas: Record<string, Area | Area[] | undefined> = {
     { name: '8 樓筆記型電腦區', kind: 'reading', seats: 6, slots: null, access: null,
       equipment: { laptop: true, outlet: true }, sources: [zhongshanLibrary,
         'https://tpml.gov.taipei/News_toggle.aspx?n=B64082F5678B94B1&sms=D0034AF4F8239B65'] },
+    { name: '8 樓報紙閱覽區、期刊區', kind: 'reading', seats: 40, slots: taipeiStandardSlots, access: 'walk-in',
+      equipment: { wifi: true }, sources: [zhongshanLibrary, taipeiReadingHours, taipeiWifiSource] },
   ],
   'plis-f837393150c2835dca29': {
     name: '書刊閱覽座位', kind: 'reading', seats: 95, slots: kaohsiungReadingSlots([2, 3, 4, 5, 6]), access: null, equipment: {},
