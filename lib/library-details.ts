@@ -1062,6 +1062,7 @@ const kaohsiungWirelessOutletRules = 'https://www.ksml.edu.tw/faq/index.aspx?Par
 const kaohsiungBranchReadingRules = 'https://www.ksml.edu.tw/form/Details.aspx?Parser=2%2C8%2C97%2C50%2C%2C%2C1499';
 const kaohsiungMainReadingRules = 'https://www.ksml.edu.tw/form/Details.aspx?Parser=2%2C8%2C872%2C%2C%2C%2C688';
 const jinshanLibrary = 'https://www.library.ntpc.gov.tw/branch/libraryBranch/detail/8aa9646575074db0a99c641a5f029ddb?branchId=099812be491c45e59238adcaf69d3443';
+const fengbinLibrary = 'https://www.feng-bin.gov.tw/News.aspx?n=34748&sms=26484';
 const yuliLibrary = 'https://www.hlyl.gov.tw/cl.aspx?n=20261';
 const yuliReadingRules = 'https://www.hlyl.gov.tw/cl.aspx?n=21246';
 const fuyingConstruction = 'https://www.library.ntpc.gov.tw/singlehtml/Info?cntId=1da385d409b34035a99acb2ca0a6237a';
@@ -2116,6 +2117,10 @@ const localHours: Record<string, { url: string; hours: string; studyRoom?: boole
     hours: '書庫、兒童室、期刊區及視聽室週三至週日 09:00–21:00。讀者自修室週一、週二 08:30–17:30，週三至週日 08:30–21:00。自修室於國定假日及每月最後一個星期二休館。',
     supersedesDirectory: true,
   },
+  'plis-5f90dc166325a66eef1c': {
+    url: fengbinLibrary, supersedesDirectory: true,
+    hours: '週二至週四 08:00–17:00，週末 09:00–17:00，中午開放。週五 08:00 開館，晚間時段依活動公告。館方列週一及國定假日休館，全國名錄另列週一開放。',
+  },
   'plis-1d71cbf4cd1d410256ad': {
     url: 'https://www.ji-an.gov.tw/library/data/5?cate=14',
     hours: '週三至週五 08:30–20:30，週二、週日 08:30–17:00。週六 08:30 開館；館方開放時間表列 20:30 閉館，頁尾列 17:00，週六傍晚請先洽館方。週一及國定紀念日休館。',
@@ -2606,6 +2611,16 @@ const newTaipeiStudySeats: Record<string, { branchId: string; seats: number; nam
 };
 
 function localStudyRoom(id: string, area: Area): Area {
+  if (id === 'plis-5f90dc166325a66eef1c') {
+    return { ...area, name: '2 樓閱覽室（自修室兼會議室）', access: 'walk-in', equipment: { ...area.equipment, laptop: true },
+      unconfirmedWeekdays: [1, 5],
+      slots: [0, 2, 3, 4, 6].map((day) => ({
+        day, start: minutes(day === 0 || day === 6 ? '09:00' : '08:00'), end: minutes('17:00'),
+      })),
+      entryNote: '六歲以下須由成人陪同，團體須先申請。可使用筆電或平板；離席超過兩小時，館方可釋出座位。週五晚間請先確認活動時段。',
+      sources: [...area.sources, fengbinLibrary,
+        'https://ws.hl.gov.tw/Download.ashx?icon=..pdf&n=6Iqx6JOu57ij6LGQ5r%2Bx6YSJ56uL5ZyW5pu46aSo5L2%2F55So566h55CG6KaP5YmHKOaguOWumjExMzA1MzHkv67oqILnmbzluIMpLnBkZg%3D%3D&u=LzAwMS9VcGxvYWQvNDIxL3JlbGZpbGUvMjU5MDkvMTI1MzIzLzBjY2E4NzFhLWJjMmMtNDdkYi1hZTc5LTY4OWQ1MDI3YTAyZi5wZGY%3D'] };
+  }
   if (id === 'plis-1d71cbf4cd1d410256ad') {
     return { ...area, name: '2 樓書庫閱覽及自修區', unconfirmedWeekdays: [6],
       slots: [0, 2, 3, 4, 5].map((day) => ({
