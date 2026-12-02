@@ -875,6 +875,10 @@ test('雙北入座規則依館別保留證件與登記要求', () => {
   assert.equal(evaluate(get('新北市立圖書館新莊福營分館'), fuying, december5).closure, undefined);
   assert.match(dongshiStudy.entryNote!, /約 130 席/);
   const linkou = get('新北市立圖書館林口分館');
+  const linkouReading = linkou.areas.find(({ kind }) => kind === 'reading')!;
+  assert.equal(linkouReading.equipment.outlet, true);
+  assert.equal(linkouReading.equipment.laptop, true);
+  assert.equal(linkouReading.closures?.[0].until, '2026-11-14');
   assert.equal(evaluate(linkou, linkou.areas[0], { ...request, date: '2026-11-14' }).closure?.until, '2026-11-14');
   assert.equal(evaluate(linkou, linkou.areas[0], { ...request, date: '2026-11-15' }).closure, undefined);
   assert.equal(evaluate(linkou, linkou.areas[0], { ...request, date: '2026-11-27' }).closure?.reason, '圖書盤點休館');

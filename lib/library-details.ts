@@ -4,7 +4,7 @@ import { chiayiCountyReadingRules, kinmenStudyClosures, kinmenStudyHoursUrl, lib
   tainanTuchengUrl, yuanlinLibraryRules } from './library-calendars.ts';
 import { kaohsiungHoursSource, kaohsiungStudyRoom } from './kaohsiung-study-rules.ts';
 import { tainanMainServices, tainanStudyRoom } from './tainan-study-rules.ts';
-import { taipeiStandardSlots, taipeiStudyRoom } from './taipei-study-rules.ts';
+import { linkouFifthFloorClosure, taipeiStandardSlots, taipeiStudyRoom } from './taipei-study-rules.ts';
 import nclStudyRooms from './ncl-study-rooms.json' with { type: 'json' };
 
 export type LibraryDetail = { url: string; address: string; hours?: string; facilities?: string[] };
@@ -1085,6 +1085,12 @@ const shanhuaReadingSlots = Array.from({ length: 7 }, (_, day) => {
 const taimaliRules = 'https://www.taimali.gov.tw/home/index.php/2020-04-16-07-15-03/category/31-2020-06-15-03-43-34.html?download=18%3A2020-06-15-03-50-18';
 const taimaliReadingSlots = libraryStudyHours('plis-949d8708d5597baaf12e')!.slots;
 const localAdditionalAreas: Record<string, Area | Area[] | undefined> = {
+  'plis-e1f47e046250c8795b4f': {
+    name: '5 樓閱覽區', kind: 'reading', slots: null, access: 'walk-in', equipment: { laptop: true, outlet: true },
+    closures: [linkouFifthFloorClosure],
+    sources: ['https://www.library.ntpc.gov.tw/branch/libraryBranch/detail/8aa9646575074db0a99c641a5f029ddb?branchId=91abada1bb444350bf78bdb97ab30ce7',
+      linkouFifthFloorClosure.url],
+  },
   'plis-34ea4e3647b8191ffef9': {
     name: '2 樓期刊室無線上網區', kind: 'reading', seats: 8, access: 'card',
     slots: libraryStudyHours('plis-34ea4e3647b8191ffef9')!.slots,

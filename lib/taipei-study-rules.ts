@@ -21,6 +21,10 @@ const taipeiStudyWifi = new Set([
 ]);
 const newTaipeiRule = 'https://www.library.ntpc.gov.tw/singlehtml/e81f432c17614ea4b732e114c365e29b?cntId=26b1530a3e724f44892b6cb0c7c7c5ed';
 const newTaipeiReadingRule = 'https://www.library.ntpc.gov.tw/singlehtml/e81f432c17614ea4b732e114c365e29b?cntId=d52799f735b74dafbb11ecb8b87a4360';
+export const linkouFifthFloorClosure: Closure = {
+  from: '2026-10-12', until: '2026-11-14', reason: '5 樓空調汰換暫停開放，11 月 15 日提前恢復。',
+  url: 'https://www.library.ntpc.gov.tw/singlehtml/Info?cntId=b47b17fa993d4cd29cc8d73f72d5d085',
+};
 const studyConstruction: Record<string, { name: string; closure: Closure; sources?: string[] } | undefined> = {
   'plis-5e3e0d107165abbc64e5': {
     name: '4 樓自修室',
@@ -45,10 +49,7 @@ const studyConstruction: Record<string, { name: string; closure: Closure; source
   },
   'plis-e1f47e046250c8795b4f': {
     name: '5 樓自修室',
-    closure: {
-      from: '2026-10-12', until: '2026-11-14', reason: '5 樓空調汰換暫停開放，11 月 15 日提前恢復。',
-      url: 'https://www.library.ntpc.gov.tw/singlehtml/Info?cntId=b47b17fa993d4cd29cc8d73f72d5d085',
-    },
+    closure: linkouFifthFloorClosure,
     sources: ['https://www.library.ntpc.gov.tw/singlehtml/Info?cntId=8a5229ac1d3f453a8d50b87469c3fba8'],
   },
 };
