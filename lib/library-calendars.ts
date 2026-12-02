@@ -422,6 +422,16 @@ export function libraryCalendar(library: Library): Pick<Library, 'calendarYears'
       ...closureDates(2027, url, ['01-01'], '依館方國定假日休館規定，開國紀念日休館'),
     ] };
   }
+  if (library.id === 'plis-482c2d7ffce11506ef81') {
+    const notice = 'https://www.cultural.pthg.gov.tw/library/News_Content.aspx?n=AF3B1C001CA6BAC5&s=';
+    return { closures: [
+      { from: '2026-06-25', until: '2026-06-25', time: { start: minutes('14:00'), end: 24 * 60 },
+        reason: '屏東總圖自 14:00 起休館', url: notice + 'D86ECC28BD9481AC' },
+      ...closureDates(2026, notice + '54119AAAFD17FD0A', ['06-26'], '屏東總圖公告全天休館'),
+      ...closureDates(2026, notice + '2547019C24B095B6', ['07-11'], '屏東總圖公告全天休館'),
+      ...closureDates(2026, notice + 'C2D904DF853FB961', ['11-28'], '地方公職人員選舉休館'),
+    ] };
+  }
   if (['plis-7c0a137506047d6ccd3d', 'plis-5931f90c2b78f1094592', 'plis-f115f1f71be7cccd30e1'].includes(library.id)) {
     const url = library.id === 'plis-7c0a137506047d6ccd3d'
       ? 'https://plisnet.nlpi.edu.tw/Frontend/LibraryFamily/LibraryDetail?LIID=Lib0000436'
