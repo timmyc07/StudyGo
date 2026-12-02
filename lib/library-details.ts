@@ -2859,6 +2859,10 @@ const newTaipeiStudySeats: Record<string, { branchId: string; seats: number; nam
 };
 
 function localStudyRoom(id: string, area: Area): Area {
+  if (id === 'plis-6e467a9c4adf0c8924f2') {
+    return { ...area, name: '地下 1 樓個人閱覽區', equipment: { ...area.equipment, outlet: true },
+      sources: [...area.sources, 'https://library.hccc.gov.tw/sp.asp?ctNode=1025&mp=20&xItem=6890&xdurl=mp200ap/branch.asp'] };
+  }
   if (id === 'plis-b096b4bf57169ce03390' || id === 'plis-6a5fcd9a247ae993c036') {
     return { ...area, slots: newTaipeiReadingSlots('21:00') };
   }
