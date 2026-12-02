@@ -1098,8 +1098,8 @@ const taoyuanCultureWifi = 'https://culture.tycg.gov.tw/News_Content.aspx?n=1112
 const localAdditionalAreas: Record<string, Area | Area[] | undefined> = {
   'plis-aadc3dc00e5a64262aae': {
     name: '3 樓一般閱覽區', kind: 'reading', slots: newTaipeiReadingSlots('21:00'), access: null,
-    equipment: { outlet: true, wifi: true }, entryNote: '每個閱覽座位都有插座及無線網路。',
-    sources: [newTaipeiHoursSource, 'https://www.library.ntpc.gov.tw/branch/libraryBranch/detail/8aa9646575074db0a99c641a5f029ddb?branchId=74b66aa193f04492b1b9732e5a1b733b'],
+    equipment: { laptop: true, outlet: true, wifi: true }, entryNote: '每個閱覽席都有插座及無線網路。使用筆電請勿干擾其他讀者。',
+    sources: [newTaipeiHoursSource, 'https://www.library.ntpc.gov.tw/singlehtml/e81f432c17614ea4b732e114c365e29b?cntId=d52799f735b74dafbb11ecb8b87a4360', 'https://www.library.ntpc.gov.tw/branch/libraryBranch/detail/8aa9646575074db0a99c641a5f029ddb?branchId=74b66aa193f04492b1b9732e5a1b733b'],
   },
   'plis-12709174f1c9a6d7c4c1': {
     name: '4 樓大眾閱讀區', kind: 'reading', access: null, equipment: {},
@@ -1233,8 +1233,8 @@ const localAdditionalAreas: Record<string, Area | Area[] | undefined> = {
     sources: [newTaipeiHoursSource, fuyingConstruction],
   },
   'plis-6178fec7a54e55fdd3ff': {
-    name: '5 樓開架閱覽區', kind: 'reading', slots: newTaipeiReadingSlots('21:00'), access: null, equipment: { outlet: true, wifi: true },
-    entryNote: '開架閱覽區有可使用插座的座位，館內提供免費 Wi-Fi。',
+    name: '5 樓開架閱覽區', kind: 'reading', slots: newTaipeiReadingSlots('21:00'), access: null, equipment: { laptop: true, outlet: true, wifi: true },
+    entryNote: '閱覽席備有插座供筆電等設備充電，全館提供免費 Wi-Fi。',
     sources: [newTaipeiHoursSource, 'https://www.library.ntpc.gov.tw/branch/libraryBranch/detail/8aa9646575074db0a99c641a5f029ddb?branchId=12a6af39e58141d48e4af250720ba636'],
   },
   'plis-216cea038dcd5ebbfa28': {
