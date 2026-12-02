@@ -121,5 +121,8 @@
   "plis-0f495639312343ec173e": {"address": "宜蘭縣壯圍鄉吉祥村中央路二段358號", "code": "L5160000", "studyRoom": false},
   "plis-f17aae2dc318faaa5ad4": {"address": "澎湖縣七美鄉中和村4鄰3-1號", "code": "L3456000", "studyRoom": true},
   "plis-0f447bbe2c470b97e41a": {"address": "連江縣莒光鄉東莒大坪村57-1號", "code": "L5352000", "studyRoom": false},
-  "plis-fe9c622fb1bdd5279ec1": {"address": "連江縣莒光鄉青帆村73之1號", "code": "L5053000", "studyRoom": true}
+  "plis-fe9c622fb1bdd5279ec1": {"address": "連江縣莒光鄉青帆村73之1號", "code": "L5053000", "studyRoom": true},
+  "plis-1d6597e85cc64095d63e": {"address": "新北市三峽區學成路396號3-4樓", "code": "L4999017", "studyRoom": false},
+  "plis-a2efc5dfbc94ad322d3d": {"address": "新北市新店區中正路275巷17-1號", "code": "L5087000", "studyRoom": false},
+  "plis-c67d288ae7bc24b7b25c": {"address": "新北市樹林區中和街38號1樓", "code": "L4999010", "studyRoom": false}
 }
