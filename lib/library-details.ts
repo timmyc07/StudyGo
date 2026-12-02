@@ -1105,6 +1105,21 @@ const taimaliRules = 'https://www.taimali.gov.tw/home/index.php/2020-04-16-07-15
 const taimaliReadingSlots = libraryStudyHours('plis-949d8708d5597baaf12e')!.slots;
 const taoyuanCultureWifi = 'https://culture.tycg.gov.tw/News_Content.aspx?n=11129&s=1470563';
 const localAdditionalAreas: Record<string, Area | Area[] | undefined> = {
+  'plis-65e63bfdbf5ce145d999': {
+    name: '3 樓筆電區', kind: 'reading', slots: libraryStudyHours('plis-65e63bfdbf5ce145d999')!.slots,
+    access: null, equipment: { laptop: true },
+    sources: ['https://plisnet.nlpi.edu.tw/Frontend/LibraryFamily/LibraryDetail?LIID=Lib0000256'],
+  },
+  'plis-61f904e8f436ea8fc25d': {
+    name: '3 樓資訊閱讀區', kind: 'reading', access: 'walk-in', equipment: { laptop: true, outlet: true },
+    slots: [0, 1, 2, 3, 4, 5, 6].map((day) => ({
+      day, start: minutes(day === 1 ? '17:30' : '08:00'), end: minutes(day === 0 || day === 6 ? '17:30' : '21:00'),
+    })),
+    entryNote: '依資訊閱讀區專用規則自由入座，筆電或平板可接電，每個插座限接一台。館方一般開放時間頁列有較早的三樓自修室閉館時間，晚間到館前請先電洽。',
+    sources: ['https://ctrl.chcg.gov.tw/main/main_act3/mainV2.aspx?act_id=45&main_id=33233',
+      'https://ctrl.chcg.gov.tw/files/1.彰化縣伸港鄉立圖書館閱覽服務規則_67_1090814_2025.pdf',
+      'https://ctrl.chcg.gov.tw/main/main_act3/main.aspx?act_id=45&main_id=3428'],
+  },
   'plis-4b5e39e13cd44319599f': {
     name: '2 樓筆電區', kind: 'reading', seats: 4, slots: newTaipeiReadingSlots('21:00'), access: null,
     equipment: { laptop: true, outlet: true, wifi: true },

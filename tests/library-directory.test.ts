@@ -212,7 +212,7 @@ test('專室時段採館方資料，施工閉館可排除查詢', () => {
   assert.equal(gukeng.studyRoom, false);
   assert.equal(gukeng.areas.length, 3);
   assert(gukeng.areas.every(({ kind, slots, equipment }) => kind === 'reading' && slots?.length === 6 && equipment.outlet === false));
-  assert.equal(scheduled.length, 315);
+  assert.equal(scheduled.length, 317);
   const tianzhong = libraries.find(({ id }) => id === 'plis-f935063eced556c94ad8')!;
   assert.deepEqual(tianzhong.areas.map(({ seats, equipment }) => [seats, equipment.laptop, equipment.outlet]),
     [[38, false, false], [10, true, false]]);
@@ -600,6 +600,10 @@ test('專室時段採館方資料，施工閉館可排除查詢', () => {
   assert.equal(changhua.closures[0].until, '2026-12-15');
   assert.equal(changhua.closures[1].time?.end, minutes('11:00'));
   const shengang = libraries.find(({ id }) => id === 'plis-61f904e8f436ea8fc25d')!;
+  const shengangLaptop = shengang.areas.find(({ name }) => name === '3 樓資訊閱讀區')!;
+  assert.equal(shengangLaptop.access, 'walk-in');
+  assert.deepEqual(shengangLaptop.equipment, { laptop: true, outlet: true });
+  assert.equal(shengangLaptop.slots?.find(({ day }) => day === 1)?.start, minutes('17:30'));
   assert.equal(shengang.areas[0].access, 'walk-in');
   assert.equal(shengang.areas[0].equipment.laptop, false);
   assert.equal(shengang.areas[0].equipment.outlet, false);
