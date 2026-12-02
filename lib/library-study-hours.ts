@@ -25,6 +25,8 @@ const studyHours: Record<string, StudyHours | undefined> = {
   'plis-150e321d181fa2d97261': { name: '3 樓自修室', ranges: newTaipeiEvening, url: newTaipeiHoursUrl },
   'plis-fc879c8531bf43aae2ef': { name: '5 樓自修區', ranges: newTaipeiEvening, url: newTaipeiHoursUrl },
   'plis-6178fec7a54e55fdd3ff': { name: '3 樓自修室', ranges: newTaipeiEvening, url: newTaipeiHoursUrl },
+  'plis-49c73b57188489998e49': { name: '4 樓開放式景觀閱讀區', ranges: newTaipeiEvening,
+    url: 'https://plisnet.nlpi.edu.tw/Frontend/LibraryFamily/LibraryDetail?LIID=Lib0000068' },
   'plis-e1f47e046250c8795b4f': { name: '5 樓自修室', ranges: newTaipeiEvening, url: newTaipeiHoursUrl },
   'plis-11aa3de99bcc8b6d545d': { name: '4 樓自修室', ranges: newTaipeiEvening, url: newTaipeiHoursUrl },
   'plis-5ca7b8662f3ee724afdb': { name: '3 樓自修室', ranges: newTaipeiEvening, url: newTaipeiHoursUrl },

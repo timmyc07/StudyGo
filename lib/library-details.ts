@@ -1209,10 +1209,10 @@ const localAdditionalAreas: Record<string, Area | Area[] | undefined> = {
     sources: [newTaipeiReadingRule, 'https://www.library.ntpc.gov.tw/branch/libraryBranch/detail/8aa9646575074db0a99c641a5f029ddb?branchId=e0e31da1018c4ec581b9a6b9d56eaeaf'],
   },
   'plis-e1f47e046250c8795b4f': {
-    name: '5 樓閱覽區', kind: 'reading', slots: null, access: 'walk-in', equipment: { laptop: true, outlet: true },
+    name: '5 樓閱覽區', kind: 'reading', slots: newTaipeiReadingSlots('21:00'), access: 'walk-in', equipment: { laptop: true, outlet: true },
     closures: [linkouFifthFloorClosure],
     sources: ['https://www.library.ntpc.gov.tw/branch/libraryBranch/detail/8aa9646575074db0a99c641a5f029ddb?branchId=91abada1bb444350bf78bdb97ab30ce7',
-      linkouFifthFloorClosure.url],
+      linkouFifthFloorClosure.url, 'https://plisnet.nlpi.edu.tw/Frontend/LibraryFamily/LibraryDetail?LIID=Lib0000070'],
   },
   'plis-34ea4e3647b8191ffef9': {
     name: '2 樓期刊室無線上網區', kind: 'reading', seats: 8, access: 'card',
