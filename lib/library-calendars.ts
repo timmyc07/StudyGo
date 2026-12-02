@@ -272,7 +272,6 @@ export const kinmenStudyClosures = closureDates(2027, kinmenStudyHoursUrl, ['01-
 const tainanCleaningBranches: Record<string, string | undefined> = {
   'plis-c9599dab12b05bf49162': 'u5258534016076988173',
   'plis-524fbb8d8cdb1804a640': 'u4703329710266206191',
-  'plis-e1e2bc4b4c8213751baa': 'u4874045035169792199',
 };
 const tainanBranchDirectory = 'https://www.tnpl.tn.edu.tw/page/EachPavilionList.aspx';
 
@@ -323,6 +322,18 @@ export function libraryCalendar(library: Library): Pick<Library, 'calendarYears'
       ...closureDates(2027, url, ['01-01'], '依館方國定假日規定，元旦休館'),
       ...[2026, 2027].flatMap(year => monthlyClosures(year, 5, url, '月末週五 13:00 前清潔休館')
         .map(closure => ({ ...closure, time: { start: 0, end: minutes('13:00') } }))),
+    ] };
+  }
+  if (library.id === 'plis-1a144e1832868d76bc0a' || library.id === 'plis-e1e2bc4b4c8213751baa') {
+    const url = 'https://culture.tainan.gov.tw/table/index?Parser=4,7,363,50,,,,,,,2';
+    const cleaning = library.id === 'plis-e1e2bc4b4c8213751baa'
+      ? [2026, 2027].flatMap(year => monthlyClosures(year, 5, url, '每月最後一個週五清潔休館'))
+      : [];
+    return { closures: [
+      { from: '2026-02-15', until: '2026-02-21', reason: '春節小年夜至初五休館', url },
+      ...closureDates(2026, url, ['12-25'], '依館方國定假日規定，行憲紀念日休館'),
+      ...closureDates(2027, url, ['01-01'], '依館方國定假日規定，元旦休館'),
+      ...cleaning.filter(({ from }) => from !== '2026-12-25'),
     ] };
   }
   if (tainanCleaningBranch) {
