@@ -2696,6 +2696,10 @@ const newTaipeiStudySeats: Record<string, { branchId: string; seats: number; nam
 };
 
 function localStudyRoom(id: string, area: Area): Area {
+  if (id === 'plis-9100bd367dadfa7bb6ed') {
+    return { ...area, name: '1 樓兒童閱讀自修區',
+      sources: [...area.sources, 'https://plisnet.nlpi.edu.tw/Frontend/LibraryFamily/LibraryDetail?LIID=Lib0000244'] };
+  }
   if (id === 'plis-740c2304a9a259e92df2') {
     return { ...area, name: '2 樓閱覽區（可自修）',
       slots: [
