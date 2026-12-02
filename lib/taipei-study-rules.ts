@@ -190,7 +190,7 @@ export function taipeiStudyRoom(library: Library, area: Area, listed: boolean): 
   }
   const taipeiListed = ['plis-2795b0ebc2c7f0ecfff2', 'plis-edeec13b64c0ca4d0965',
     'plis-744dd53a547fde48cb19'].includes(library.id);
-  if (library.name.startsWith('臺北市立圖書館') && (listed || seats || taipeiListed)
+  if (library.name.startsWith('臺北市立圖書館') && (listed || seats || taipeiListed || library.id === 'plis-c326876c7e0206c1aba1')
     && !['plis-0a7bdfab9e0c217b4951', 'plis-a52a74385fa7b184d15f'].includes(library.id)) {
     return {
       ...withSeats, slots: standardSlots, access: 'walk-in', entryDocuments: 'unknown',
