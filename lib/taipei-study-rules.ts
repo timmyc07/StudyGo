@@ -117,7 +117,7 @@ const branchSeats: Record<string, { count?: number; name?: string; note?: string
   'plis-ae4afb661db999589383': { count: 56, url: 'https://tpml.gov.taipei/News_Content.aspx?n=4F66F55F388033A7&s=4B8B65E4D1706DE2' },
   'plis-a146c2d061529bbf111d': { count: 120, wifi: true, url: 'https://tpml.gov.taipei/News_Content.aspx?n=4F66F55F388033A7&s=832D048C62A0F697' },
   'plis-a670c69b2a2a96a3d9fa': { count: 196, url: 'https://tpml.gov.taipei/News_Content.aspx?n=4F66F55F388033A7&s=AEF69C260CB4B876' },
-  'plis-c815a0be3c424a669f14': { count: 268, url: 'https://tpml.gov.taipei/News_Content.aspx?n=4F66F55F388033A7&s=4EEDC7CB3FB6C19E' },
+  'plis-c815a0be3c424a669f14': { name: '5 樓自修室', count: 268, url: 'https://tpml.gov.taipei/News_Content.aspx?n=4F66F55F388033A7&s=4EEDC7CB3FB6C19E' },
   'plis-0ea807d14456081b105f': { count: 93, url: 'https://tpml.gov.taipei/News_Content.aspx?n=4F66F55F388033A7&s=92FAAE794AC2B476' },
   'plis-3c8e68ee422733123905': { count: 82, url: 'https://tpml.gov.taipei/News_Content.aspx?n=4F66F55F388033A7&s=FB486AC6B571E022&sms=CFFFC938B352678A' },
   'plis-5ca7b8662f3ee724afdb': { name: '3 樓自修室', count: 160, url: 'https://www.library.ntpc.gov.tw/branch/libraryBranch/detail/8aa9646575074db0a99c641a5f029ddb?branchId=dc82ae43841f4a7580a7da987fe9635a' },

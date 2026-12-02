@@ -212,7 +212,7 @@ test('專室時段採館方資料，施工閉館可排除查詢', () => {
   assert.equal(gukeng.studyRoom, false);
   assert.equal(gukeng.areas.length, 3);
   assert(gukeng.areas.every(({ kind, slots, equipment }) => kind === 'reading' && slots?.length === 6 && equipment.outlet === false));
-  assert.equal(scheduled.length, 323);
+  assert.equal(scheduled.length, 324);
   const tianzhong = libraries.find(({ id }) => id === 'plis-f935063eced556c94ad8')!;
   assert.deepEqual(tianzhong.areas.map(({ seats, equipment }) => [seats, equipment.laptop, equipment.outlet]),
     [[38, false, false], [10, true, false]]);

@@ -1107,6 +1107,10 @@ const taimaliRules = 'https://www.taimali.gov.tw/home/index.php/2020-04-16-07-15
 const taimaliReadingSlots = libraryStudyHours('plis-949d8708d5597baaf12e')!.slots;
 const taoyuanCultureWifi = 'https://culture.tycg.gov.tw/News_Content.aspx?n=11129&s=1470563';
 const localAdditionalAreas: Record<string, Area | Area[] | undefined> = {
+  'plis-c815a0be3c424a669f14': {
+    name: '9 樓筆記型電腦區', kind: 'reading', slots: null, access: null, equipment: { laptop: true, outlet: true },
+    sources: ['https://tpml.gov.taipei/News_Content.aspx?n=4F66F55F388033A7&s=4EEDC7CB3FB6C19E', taipeiReadingRules],
+  },
   'plis-65e63bfdbf5ce145d999': {
     name: '3 樓筆電區', kind: 'reading', slots: libraryStudyHours('plis-65e63bfdbf5ce145d999')!.slots,
     access: null, equipment: { laptop: true },
@@ -2725,7 +2729,9 @@ export function withLibraryDetail<T extends Library>(library: T, detail: Library
     .filter((area): area is Area => Boolean(area && !library.areas.some(({ name }) => name === area.name)))
     .map((area): Area => {
       if (library.name.startsWith('臺北市立圖書館') && area.name.endsWith('筆記型電腦區') && !area.slots) {
-        return { ...area, slots: taipeiStandardSlots, sources: [...area.sources, taipeiLaptopRule] };
+        return { ...area, slots: taipeiStandardSlots,
+          entryNote: area.entryNote ?? '請依現場公告入座。人工管理區可自行入座；採座位系統的區域須持個人借閱證登記，並在 15 分鐘內報到。館員查位時可要求出示借閱證。',
+          sources: [...area.sources, taipeiLaptopRule] };
       }
       if (!/^高雄市立圖書館.*分館$/.test(library.name) || area.kind !== 'reading' || area.access !== null
           || !/閱覽|閱讀/.test(area.name) || area.entryNote || area.reservation) return area;
