@@ -15,8 +15,6 @@ const hepingOpening = 'https://www.heping.taichung.gov.tw/4086049/post';
 const hepingRules = 'https://www.heping.taichung.gov.tw/media/1324681/臺中市和平區立圖書館閱覽使用須知.pdf';
 const xinsheGuide = citySite + 'lib/content/index?Parser=1,147,615';
 const xinsheIntro = citySite + 'lib/Introduction/index?Parser=99,147,614';
-const xinsheReopening = 'https://www.taichung.gov.tw/3413311/post';
-const xinsheNovemberProgram = 'https://www.facebook.com/photo/?fbid=1582573100576059';
 const tanziReopening = citySite + 'latestevent/Details?Parser=9,3,41,27,,,1941';
 const tanziGuide = citySite + 'lib/content/index?Parser=1,140,545';
 const tanziIntro = citySite + 'lib/Introduction/index?Parser=99,140,544';
@@ -134,16 +132,6 @@ const priorityReviews = [
     sources: [citySite + 'lib/content/index?Parser=1,149,720', citySite + 'lib/Introduction/index?Parser=99,149,719'],
   },
   {
-    libraryId: 'tc-147', area: '', field: 'studyRoom', value: null,
-    note: '市府 11 月 13 日復館新聞確認青少年閱讀與開架閱覽空間。樓層導覽最後更新於 2025 年 8 月 19 日，分館介紹仍載整修前的 32 席。3 樓獨立自習室是否保留或開放仍待確認。',
-    sources: [xinsheReopening, xinsheGuide, xinsheIntro],
-  },
-  {
-    libraryId: 'tc-147', area: '3 樓自習室', field: 'studyHours', value: null,
-    note: '11 月 14 日館方海報列 14:00–16:00 講座使用多功能活動室。當晚複查館方公告、粉專及公開到館紀錄，3 樓原自習室對一般讀者的開放狀態與固定時段仍待確認。全館週二至週日 08:30–17:30。',
-    sources: [xinsheReopening, xinsheGuide, citySite + 'lib/active/index?Parser=51,147,613', xinsheNovemberProgram],
-  },
-  {
     libraryId: 'tc-140', area: '', field: 'studyRoom', value: null,
     note: '11 月 14 日仍在試營運，日常閱覽開放 1 樓，11 月 17 日預定全面開放。整修前的樓層導覽列 2 樓開架閱覽、3 樓青少年閱覽及討論室，分館介紹的自習座位數為空白。B1 展覽使用多功能活動室。全面開放後有無獨立自習室待確認。',
     sources: [tanziReopening, tanziGuide, tanziIntro, tanziExhibit],
@@ -180,7 +168,7 @@ const reviewedGaps = {
     'tc-121': ['一般閱覽座位'], 'tc-136': ['一般閱覽座位'], 'tc-145': ['一般閱覽座位'],
     'tc-127': ['一般閱覽座位'], 'tc-149': ['2 樓自修室（開放待確認）'], 'tc-132': ['一般閱覽座位'],
     'tc-130': ['一般閱覽座位'], 'tc-131': ['一般閱覽座位'], 'tc-125': ['一般閱覽座位'],
-    'tc-147': ['3 樓自習室', '一般閱覽座位'], 'tc-148': ['一般閱覽座位'],
+    'tc-147': ['一般閱覽座位'], 'tc-148': ['一般閱覽座位'],
     'ncl-a37723154b3ab4dc': ['自習室'], 'tc-140': ['一般閱覽座位'], 'tc-143': ['一般閱覽座位'],
     'tc-117-a': ['1 樓客家書區閱覽座位'], 'tc-117': ['1 樓一般閱覽區'], 'tc-119': ['一般閱覽座位'],
     'tc-139': ['一般閱覽座位'],
@@ -244,5 +232,9 @@ export function taichungFieldReviews(libraries: Library[], importedAt: string): 
     return [{ libraryId, area, field, value, note, sources: official, checkedOn }];
   });
   const explicit = priorityReviews.map((review) => ({ ...review, checkedOn }));
-  return [...gaps, ...explicit];
+  return [...gaps, ...explicit, {
+    libraryId: 'tc-147', area: '', field: 'studyRoom', value: '無', checkedOn: '2026-12-02',
+    note: '復館後的分館介紹列自習室 0 席、一般閱覽 142 席。樓層導覽列 3 樓為多功能活動室、展示區、開架圖書與辦公室。',
+    sources: [xinsheIntro, xinsheGuide],
+  }];
 }

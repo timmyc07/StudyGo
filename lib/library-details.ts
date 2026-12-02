@@ -2087,6 +2087,10 @@ const keelungExtendedHours = {
   supersedesDirectory: true,
 } as const;
 const localHours: Record<string, { url: string; hours: string; studyRoom?: boolean; supersedesDirectory?: true } | undefined> = {
+  'plis-8d4fb94c3b6532d80e88': {
+    url: 'https://www.library.taichung.gov.tw/lib/Introduction/index?Parser=99,147,614',
+    hours: '週二至週日 08:30–17:30，週一及國定假日休館。', studyRoom: false, supersedesDirectory: true,
+  },
   'plis-16f42e8535b3da2a2fd2': {
     url: 'https://ehlg.yunlin.gov.tw/cp.aspx?n=21967', supersedesDirectory: true,
     hours: '週二至週五 08:00–12:00、13:30–17:30；週六、日 09:00–17:00。週一及國定假日休館。',
