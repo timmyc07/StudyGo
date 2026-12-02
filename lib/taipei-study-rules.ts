@@ -183,6 +183,11 @@ const singleFloorNewTaipeiWifi = new Set([
 ]);
 
 export function taipeiStudyRoom(library: Library, area: Area, listed: boolean): Area | undefined {
+  // 這四館的樓層表明列閱覽、自修共用座位，適用市圖閱覽服務規定。
+  if (['plis-8616f8eb019058a7080c', 'plis-8eaae46ec5451900d003',
+    'plis-8716facbfc53c13918c1', 'plis-6795e066a4aada80de3b'].includes(library.id)) {
+    area = { ...area, equipment: { ...area.equipment, laptop: true } };
+  }
   const seats = branchSeats[library.id];
   const hotspot = taipeiStudyWifi.has(library.id);
   const withSeats = {
