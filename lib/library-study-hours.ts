@@ -10,6 +10,10 @@ const hsinchuLate: WeeklyRange[] = [['2345', '09:00', '21:00'], ['06', '09:00', 
 
 // 館舍詳情明列的專室時段。各範圍以 0 至 6 代表週日至週六。
 const studyHours: Record<string, StudyHours | undefined> = {
+  'plis-fae0d6704655a10d32b6': {
+    name: '地下室自修室', ranges: [['2345', '08:00', '21:00'], ['06', '08:00', '17:00']],
+    url: 'https://ws.yunlin.gov.tw/Download.ashx?n=MTA55bm05bqm5paX5Y2X6Y6u5YWs5omA56ys5LqM5qyh5bel5L2c5aCx5ZGKLnBkZg%3D%3D&u=LzAwMS9VcGxvYWQvNTA0L3JlbGZpbGUvMTQzNTAvNDI2MjMzLzgwM2UxMTczLWM2ZWEtNDUzNy04N2MyLWJmNGY5M2I4NzkxMy5wZGY%3D#page=33',
+  },
   'plis-eb3e95a67263e5cbf917': {
     name: '2 樓自修室', ranges: [], url: 'https://bjgov.yunlin.gov.tw/cp.aspx?n=6174',
   },
