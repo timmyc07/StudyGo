@@ -1224,6 +1224,10 @@ const localAdditionalAreas: Record<string, Area | Area[] | undefined> = {
     slots: [2, 3, 4, 5, 6].map((day) => ({ day, start: minutes('09:00'), end: minutes('17:00') })),
     sources: ['https://kllib.klcg.gov.tw/cp.aspx?n=7936', keelungLibraryPolicy],
   },
+  'plis-8169499cbbba67f6a2a9': {
+    name: '2 樓自修區', kind: 'study', access: null, slots: null, equipment: {},
+    sources: ['https://lib.ylccb.gov.tw/wSite/sp?ctNode=6218&mp=1&orgId=005&xdUrl=%2FwSite%2FApBlock%2FLibrary.jsp'],
+  },
   'plis-bdad3aa0558bd2be752e': {
     name: '1 樓自修區', kind: 'study', access: null, slots: null, equipment: {},
     sources: ['https://lib.ylccb.gov.tw/wSite/sp?ctNode=6218&mp=1&orgId=011&xdUrl=%2FwSite%2FApBlock%2FLibrary.jsp'],
@@ -2113,6 +2117,10 @@ const localHours: Record<string, { url: string; hours: string; studyRoom?: boole
     url: 'https://www.penghu.gov.tw/phhcc/home.jsp?id=67',
     hours: '書庫、兒童室、期刊區及視聽室週三至週日 09:00–21:00。讀者自修室週一、週二 08:30–17:30，週三至週日 08:30–21:00。自修室於國定假日及每月最後一個星期二休館。',
     supersedesDirectory: true,
+  },
+  'plis-8169499cbbba67f6a2a9': {
+    url: 'https://www.swcoast-nsa.gov.tw/zh-tw/attraction/details/34', supersedesDirectory: true,
+    hours: '週二至週日 08:00–17:30，週一及國定假日休館。雲嘉南濱海國家風景區另列 12:00–13:30 午休，中午到館請先洽 05-7894134。',
   },
   'plis-5f90dc166325a66eef1c': {
     url: fengbinLibrary, supersedesDirectory: true,

@@ -14,6 +14,10 @@ const studyHours: Record<string, StudyHours | undefined> = {
     name: '地下室自修室', ranges: [['2345', '08:00', '21:00'], ['06', '08:00', '17:00']],
     url: 'https://ws.yunlin.gov.tw/Download.ashx?n=MTA55bm05bqm5paX5Y2X6Y6u5YWs5omA56ys5LqM5qyh5bel5L2c5aCx5ZGKLnBkZg%3D%3D&u=LzAwMS9VcGxvYWQvNTA0L3JlbGZpbGUvMTQzNTAvNDI2MjMzLzgwM2UxMTczLWM2ZWEtNDUzNy04N2MyLWJmNGY5M2I4NzkxMy5wZGY%3D#page=33',
   },
+  'plis-8169499cbbba67f6a2a9': {
+    name: '1 樓自修區', ranges: [],
+    url: 'https://lib.ylccb.gov.tw/wSite/sp?ctNode=6218&mp=1&orgId=005&xdUrl=%2FwSite%2FApBlock%2FLibrary.jsp',
+  },
   'plis-eb3e95a67263e5cbf917': {
     name: '2 樓自修室', ranges: [], url: 'https://bjgov.yunlin.gov.tw/cp.aspx?n=6174',
   },
