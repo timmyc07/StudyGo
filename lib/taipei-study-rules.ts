@@ -66,7 +66,9 @@ const branchSeats: Record<string, { count?: number; name?: string; note?: string
   'plis-2795b0ebc2c7f0ecfff2': { count: 45, name: '3 樓自修座位',
     laptopSeats: '自修座位均可使用筆電或平板。',
     url: 'https://tpml.gov.taipei/News_Content.aspx?n=4F66F55F388033A7&s=84CAF73F014CA323&sms=CFFFC938B352678A' },
-  'plis-5700fc946f2296c185af': { name: '3 樓閱覽與自修區',
+  'plis-6d00200944a62fe5325d': { name: '3 樓閱覽暨自修區', laptopSeats: '依市圖閱覽服務規定，使用自備筆電請保持安靜，避免干擾其他讀者。',
+    url: 'https://www.library.ntpc.gov.tw/branch/libraryBranch/detail/8aa9646575074db0a99c641a5f029ddb?branchId=c9baa76a62c14087b16cd8f8a1e7bba4' },
+  'plis-5700fc946f2296c185af': { name: '3 樓閱覽與自修區', laptopSeats: '依市圖閱覽服務規定，使用自備筆電請保持安靜，避免干擾其他讀者。',
     url: 'https://www.library.ntpc.gov.tw/branch/libraryBranch/detail/8aa9646575074db0a99c641a5f029ddb?branchId=49bddcd1aefb4384b3f376e4ec31e780' },
   'plis-1dee29e3f2257c15c1cd': {
     count: 140,
