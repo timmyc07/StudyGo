@@ -1172,10 +1172,14 @@ const localAdditionalAreas: Record<string, Area | Area[] | undefined> = {
     sources: ['https://tpml.gov.taipei/News_Content.aspx?n=4F66F55F388033A7&s=6CE4E65B3438B4F7&sms=CFFFC938B352678A',
       'https://tpml.gov.taipei/cp.aspx?n=107BEFF4F9BA20D4&s=25CDEF581F472F13'],
   },
-  'plis-7b95877ab74c89a1e379': ['普通閱覽室', '報紙期刊閱覽室'].map((name) => ({
-    name, kind: 'reading', slots: null, access: null, equipment: {},
+  'plis-7b95877ab74c89a1e379': ['普通閱覽室', '1 樓報紙期刊閱覽室'].map((name) => ({
+    name, kind: 'reading', access: null, equipment: {},
+    slots: name === '普通閱覽室' ? null : [0, 2, 3, 4, 5, 6].map((day) => ({
+      day, start: minutes('09:00'), end: minutes('18:00'),
+    })),
     entryNote: '請勿預佔座位，離開閱覽室時請帶走個人物品。',
-    sources: ['https://www.puli.gov.tw/Tag/PostDoc?AspxAutoDetectCookieSupport=1&ID=10016'],
+    sources: ['https://www.puli.gov.tw/Tag/PostDoc?AspxAutoDetectCookieSupport=1&ID=10016',
+      'https://www.puli.gov.tw/Tag?AspxAutoDetectCookieSupport=1&ID=27'],
   })),
   'plis-00259e7a928da5c62131': {
     name: '3 樓一般民眾閱覽室', kind: 'reading', access: 'walk-in', equipment: { wifi: true },
@@ -2547,6 +2551,11 @@ function localStudyRoom(id: string, area: Area): Area {
     return { ...area, access: 'walk-in', equipment: { ...area.equipment, wifi: true },
       entryNote: '通常自由入座，不得預占。館方必要時可採預約、訂位或號牌。離座逾 1 小時未歸視同放棄座位。',
       sources: [...area.sources, keelungLibraryPolicy, 'https://kllib.klcg.gov.tw/cp.aspx?n=7807'] };
+  }
+  if (id === 'plis-4a539874367204fb4bd3') {
+    return { ...area, name: '共同學習區', access: 'walk-in',
+      entryNote: '自由入座，離座超過 1 小時館方可釋出座位。請勿自行接用館內電源，用電需求請洽館員。',
+      sources: [...area.sources, 'https://www.tnpl.tn.edu.tw/GetFile.ashx?ID=5470919969725430704'] };
   }
   if (id === 'plis-7f6f1af1d74f76b8b82a') {
     return { ...area, equipment: { ...area.equipment, wifi: true }, entryNote: '供讀者自修，也作為研習活動場地。',
