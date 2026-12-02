@@ -225,5 +225,10 @@ export function taipeiStudyRoom(library: Library, area: Area, listed: boolean): 
         ...(construction ? [construction.closure.url, ...(construction.sources ?? [])] : [])],
     };
   }
+  if (library.name.startsWith('新北市立圖書館') && area.name !== '自修室' && area.name.includes('自修')) {
+    return { ...withSeats, access: 'walk-in',
+      entryNote: '每人一席，開館前如發放號碼牌，須依序領牌入場。離座逾一小時，館方得釋出座位。',
+      sources: [...withSeats.sources, newTaipeiRule, newTaipeiReadingRule] };
+  }
   return seats ? withSeats : undefined;
 }
