@@ -2979,13 +2979,14 @@ function localStudyRoom(id: string, area: Area): Area {
         'https://ws.hl.gov.tw/Download.ashx?icon=..pdf&n=6Iqx6JOu57ij6LGQ5r%2Bx6YSJ56uL5ZyW5pu46aSo5L2%2F55So566h55CG6KaP5YmHKOaguOWumjExMzA1MzHkv67oqILnmbzluIMpLnBkZg%3D%3D&u=LzAwMS9VcGxvYWQvNDIxL3JlbGZpbGUvMjU5MDkvMTI1MzIzLzBjY2E4NzFhLWJjMmMtNDdkYi1hZTc5LTY4OWQ1MDI3YTAyZi5wZGY%3D'] };
   }
   if (id === 'plis-1d71cbf4cd1d410256ad') {
-    return { ...area, name: '2 樓書庫閱覽及自修區', unconfirmedWeekdays: [6],
+    return { ...area, name: '2 樓書庫閱覽及自修區', access: 'walk-in', unconfirmedWeekdays: [6],
+      equipment: { ...area.equipment, laptop: true, wifi: true },
       slots: [0, 2, 3, 4, 5].map((day) => ({
         day, start: minutes('08:30'), end: minutes(day === 0 || day === 2 ? '17:00' : '20:30'),
       })),
-      entryNote: '書庫於開館時間開放閱覽。週六 08:30 開館，17:00 後的開放情形請洽館方。',
+      entryNote: '書庫於開館時間開放閱覽，可自備筆電使用全館無線網路。週六 08:30 開館，17:00 後的開放情形請洽館方。',
       sources: [...area.sources, 'https://www.ji-an.gov.tw/library/data/5?cate=14',
-        'https://www.ji-an.gov.tw/library/data/3?cate=10',
+        'https://www.ji-an.gov.tw/library/data/3?cate=11',
         'https://www.nlpi.edu.tw/FileDownLoad/LibraryPublication/20250418113405207289356.pdf'] };
   }
   if (id === 'plis-0e2e6054759e486c6edf') {
