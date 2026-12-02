@@ -1918,7 +1918,8 @@ const serviceUpdates: Record<string, { url: string; note: string; additionalSour
   },
   'plis-898020f5dd3a533a9ee3': {
     url: 'https://library.hccc.gov.tw/ct.asp?ctNode=1051&mp=20&xItem=7450',
-    note: '文化局臨時館公告列有 24 小時預約取書櫃及還書箱，館內設自助借書機，並提供縣內 13 鄉鎮市跨館預約取書服務。',
+    additionalSource: 'https://www.hccc.gov.tw/Utility/DisplayFile?id=12834',
+    note: '原館 3 樓自習室已隨原館關閉，臨時館提供 50 個閱覽座位。文化局臨時館公告列有 24 小時預約取書櫃及還書箱，館內設自助借書機，並提供縣內 13 鄉鎮市跨館預約取書服務。',
   },
   'plis-c45011eb98a75a2b9c10': {
     url: 'https://www.lotong.gov.tw/News_Content.aspx?_CSN=4895&n=17722&s=339113&sms=16265',
@@ -2775,9 +2776,11 @@ export function withLibraryDetail<T extends Library>(library: T, detail: Library
   const closure = buildingClosures[library.id];
   const study = libraryStudyHours(library.id);
   const reported = (nclStudyRooms as Record<string, { address: string; code: string; studyRoom: boolean } | undefined>)[library.id];
-  const nclReport = reported && faxLocation(reported.address) === faxLocation(library.address) ? reported : undefined;
+  // 臨時館與已關閉的原館共用門牌，名錄的三樓自修室及設備屬於原館。
+  const hualienTemporary = library.id === 'plis-898020f5dd3a533a9ee3' && detail.hours?.includes('臨時館');
+  const nclReport = reported && !hualienTemporary && faxLocation(reported.address) === faxLocation(library.address) ? reported : undefined;
   const nclSource = nclReport ? 'https://libstat.ncl.edu.tw/libraryDataDetail/' + nclReport.code : undefined;
-  const listed = Boolean(detail.facilities?.some((facility) => /^自[修習]室$/.test(facility)));
+  const listed = !hualienTemporary && Boolean(detail.facilities?.some((facility) => /^自[修習]室$/.test(facility)));
   const area: Area = {
     name: study?.name ?? '自修室', kind: 'study', slots: study?.slots ?? null, access: null, equipment: {},
     sources: [study?.url ?? (local?.studyRoom ? local.url : listed ? detail.url : nclSource ?? detail.url)],
@@ -2822,7 +2825,7 @@ export function withLibraryDetail<T extends Library>(library: T, detail: Library
   const readingOnly = hsinchuReadingOnly.has(library.id);
   const noStudyRoom = local?.studyRoom === false || readingOnly || library.id === 'plis-02957c7615629150a28b';
   const localFacilities = localFacilityLists[library.id];
-  const baseFacilities = library.facilities ?? detail.facilities;
+  const baseFacilities = library.facilities ?? (hualienTemporary ? undefined : detail.facilities);
   const hasTainanHotspot = tainanLibraryHotspots.has(library.id);
   const facilities = localFacilities || hasTainanHotspot
     ? [...new Set([...(baseFacilities ?? []), ...(localFacilities?.facilities ?? []),
