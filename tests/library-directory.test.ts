@@ -194,7 +194,7 @@ test('專室時段採館方資料，施工閉館可排除查詢', () => {
   assert.match(banqiao.openingHours!, /臨時據點/);
   const gongliao = libraries.find(({ id }) => id === 'plis-5700fc946f2296c185af')!;
   assert(gongliao.closures.some(({ from, until }) => from === '2026-08-27' && until === '2027-01-06'));
-  assert.equal(scheduled.length, 199);
+  assert.equal(scheduled.length, 218);
   const newTaipeiMain = libraries.find(({ id }) => id === 'plis-ebb42497618c005f1223')!;
   assert.match(newTaipeiMain.openingHours!, /閉館後不開放夜讀/);
   assert.equal(newTaipeiMain.areas.find(({ name }) => name === '4 樓自修室')?.slots?.find(({ day }) => day === 0)?.end, minutes('17:00'));
@@ -730,19 +730,19 @@ test('高雄以館方自修室欄決定席次與時段，總館和分館依公�
   assert.equal(caogong.areas.find(({ kind }) => kind === 'study')?.seats, 36);
   assert.equal(caogong.closures.find(({ from }) => from === '2026-01-12')?.until, '2026-11-06');
   assert.match(caogong.accessNote!, /11 月 7 日重新開館/);
-  for (const [id, seats] of [
-    ['plis-f1eea7fcf8a4cde646ee', 136],
-    ['plis-ba0ab6ac6ab1829d39fc', 42],
-    ['plis-3b8c4a64ab4b313ed42f', 48],
-    ['plis-3e5d2c6ce6577c063ff7', 242],
-    ['plis-2743e51569604910aa7d', 51],
-    ['plis-a0dd6959841927ca7597', 44],
-    ['plis-3b604bb555eaf744251d', 50],
+  for (const [id, seats, saturdayEnd] of [
+    ['plis-f1eea7fcf8a4cde646ee', 136, 17],
+    ['plis-ba0ab6ac6ab1829d39fc', 42, 17],
+    ['plis-3b8c4a64ab4b313ed42f', 48, 17],
+    ['plis-3e5d2c6ce6577c063ff7', 242, 21],
+    ['plis-2743e51569604910aa7d', 51, 17],
+    ['plis-a0dd6959841927ca7597', 44, 17],
+    ['plis-3b604bb555eaf744251d', 50, 21],
   ] as const) {
     const library = libraries.find((library) => library.id === id)!;
     const reading = library.areas.find(({ kind }) => kind === 'reading')!;
     assert.equal(reading.seats, seats);
-    assert.equal(reading.slots, null);
+    assert.equal(reading.slots?.find(({ day }) => day === 6)?.end, saturdayEnd * 60);
     assert.equal(reading.access, 'walk-in');
   }
   const cuiping = libraries.find(({ id }) => id === 'plis-793de43144ebd1a7578c')!;

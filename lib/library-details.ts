@@ -1036,6 +1036,11 @@ const kangzhuangLibrary = 'https://www.typl.gov.tw/zh-tw/About/Introduce/04';
 const ziguanBranchGuide = 'https://www.ksml.edu.tw/lib/content/index.aspx?Parser=1,54,554,548';
 const fugangLibrary = 'https://www.typl.gov.tw/zh-tw/About/Introduce/015';
 const lanzhouLibrary = 'https://tpml.gov.taipei/News_Content.aspx?n=4F66F55F388033A7&s=A3B82F4BECD6CD1C&sms=CFFFC938B352678A';
+function kaohsiungReadingSlots(eveningDays: number[]) {
+  return [0, 2, 3, 4, 5, 6].map((day) => ({
+    day, start: minutes('09:00'), end: minutes(eveningDays.includes(day) ? '21:00' : '17:00'),
+  }));
+}
 const kaohsiungWirelessSeat = {
   equipment: { laptop: true, wifi: true, outlet: true },
   entryNote: '供自備筆電等裝置上網使用，請勿占位自修。可用高市圖借閱帳號登入，或至櫃檯登記領取當日帳號。',
@@ -1202,15 +1207,15 @@ const localAdditionalAreas: Record<string, Area | Area[] | undefined> = {
     sources: ['https://www.cultural.pthg.gov.tw/library/cp.aspx?n=0C8682E5E2075EEE'],
   },
   'plis-38b264704ba919b0a591': [
-    { name: '2 樓閱讀區', kind: 'reading', seats: 30, slots: null, access: null, equipment: {},
-      sources: ['https://www.ksml.edu.tw/lib/content/index.aspx?Parser=1,72,753,746'] },
+    { name: '2 樓閱讀區', kind: 'reading', seats: 30, slots: kaohsiungReadingSlots([2, 3, 4, 5]), access: null, equipment: {},
+      sources: [kaohsiungHoursSource, 'https://www.ksml.edu.tw/lib/content/index.aspx?Parser=1,72,753,746'] },
     { name: '2 樓無線上網區', kind: 'reading', seats: 6, slots: null, access: null, ...kaohsiungWirelessSeat,
       sources: ['https://www.ksml.edu.tw/lib/content/index.aspx?Parser=1,72,753,746',
         kaohsiungWirelessOutletRules, kaohsiungWirelessRules] },
   ],
   'plis-10ddca249245164caff7': {
-    name: '4 樓閱覽區', kind: 'reading', seats: 50, slots: null, access: null, equipment: {},
-    sources: ['https://www.ksml.edu.tw/lib/content/index.aspx?Parser=1,66,687,680'],
+    name: '4 樓閱覽區', kind: 'reading', seats: 50, slots: kaohsiungReadingSlots([2, 3, 4, 5]), access: null, equipment: {},
+    sources: [kaohsiungHoursSource, 'https://www.ksml.edu.tw/lib/content/index.aspx?Parser=1,66,687,680'],
   },
   'plis-7ef01c27698fc303f21c': {
     name: '開架閱覽區', kind: 'reading', slots: null, access: null, equipment: {},
@@ -1304,8 +1309,8 @@ const localAdditionalAreas: Record<string, Area | Area[] | undefined> = {
       'https://tpml.gov.taipei/News_toggle.aspx?n=B64082F5678B94B1&sms=D0034AF4F8239B65'],
   },
   'plis-bffc737f45f33bf2784f': {
-    name: '開放閱覽區', kind: 'reading', seats: 74, slots: null, access: null, equipment: {},
-    sources: ['https://www.ksml.edu.tw/lib/content/index.aspx?Parser=1,61,631,625'],
+    name: '開放閱覽區', kind: 'reading', seats: 74, slots: kaohsiungReadingSlots([]), access: null, equipment: {},
+    sources: [kaohsiungHoursSource, 'https://www.ksml.edu.tw/lib/content/index.aspx?Parser=1,61,631,625'],
   },
   'plis-424ebe1541690abe5b92': {
     name: '2 樓優靜倚窗閱覽區', kind: 'reading', seats: 8, slots: null, access: null, equipment: {},
@@ -1316,20 +1321,20 @@ const localAdditionalAreas: Record<string, Area | Area[] | undefined> = {
     sources: [fugangLibrary],
   },
   'plis-f1eea7fcf8a4cde646ee': {
-    name: '閱覽座位', kind: 'reading', seats: 136, slots: null, access: null, equipment: {},
-    sources: ['https://www.ksml.edu.tw/lib/content/index.aspx?Parser=1,73,763,757'],
+    name: '閱覽座位', kind: 'reading', seats: 136, slots: kaohsiungReadingSlots([2, 3, 4, 5]), access: null, equipment: {},
+    sources: [kaohsiungHoursSource, 'https://www.ksml.edu.tw/lib/content/index.aspx?Parser=1,73,763,757'],
   },
   'plis-ba0ab6ac6ab1829d39fc': {
-    name: '閱覽區', kind: 'reading', seats: 42, slots: null, access: null, equipment: {},
-    sources: [ziguanBranchGuide],
+    name: '閱覽區', kind: 'reading', seats: 42, slots: kaohsiungReadingSlots([2, 3, 4, 5]), access: null, equipment: {},
+    sources: [kaohsiungHoursSource, ziguanBranchGuide],
   },
   'plis-3b8c4a64ab4b313ed42f': {
-    name: '閱覽區', kind: 'reading', seats: 48, slots: null, access: null, equipment: {},
-    sources: [ziguanBranchGuide],
+    name: '閱覽區', kind: 'reading', seats: 48, slots: kaohsiungReadingSlots([]), access: null, equipment: {},
+    sources: [kaohsiungHoursSource, ziguanBranchGuide],
   },
   'plis-3e5d2c6ce6577c063ff7': {
-    name: '閱覽座位', kind: 'reading', seats: 242, slots: null, access: null, equipment: {},
-    sources: ['https://www.ksml.edu.tw/lib/content/index.aspx?Parser=1,51,521,515'],
+    name: '閱覽座位', kind: 'reading', seats: 242, slots: kaohsiungReadingSlots([2, 3, 4, 5, 6]), access: null, equipment: {},
+    sources: [kaohsiungHoursSource, 'https://www.ksml.edu.tw/lib/content/index.aspx?Parser=1,51,521,515'],
   },
   'plis-9df366887a25b0673ee7': [
     { name: '閱覽區', kind: 'reading', seats: 59, slots: null, access: null, equipment: {}, sources: [kangzhuangLibrary] },
@@ -1337,16 +1342,16 @@ const localAdditionalAreas: Record<string, Area | Area[] | undefined> = {
     { name: '筆電區', kind: 'reading', seats: 5, slots: null, access: null, equipment: { laptop: true }, sources: [kangzhuangLibrary] },
   ],
   'plis-2743e51569604910aa7d': {
-    name: '閱覽座位', kind: 'reading', seats: 51, slots: null, access: null, equipment: {},
-    sources: ['https://www.ksml.edu.tw/lib/content/index.aspx?Parser=1,59,609,603'],
+    name: '閱覽座位', kind: 'reading', seats: 51, slots: kaohsiungReadingSlots([2, 3, 4, 5]), access: null, equipment: {},
+    sources: [kaohsiungHoursSource, 'https://www.ksml.edu.tw/lib/content/index.aspx?Parser=1,59,609,603'],
   },
   'plis-a0dd6959841927ca7597': {
-    name: '閱覽座位', kind: 'reading', seats: 44, slots: null, access: null, equipment: {},
-    sources: [mituoSeatDirectory],
+    name: '閱覽座位', kind: 'reading', seats: 44, slots: kaohsiungReadingSlots([]), access: null, equipment: {},
+    sources: [kaohsiungHoursSource, mituoSeatDirectory],
   },
   'plis-3b604bb555eaf744251d': {
-    name: '閱覽座位', kind: 'reading', seats: 50, slots: null, access: null, equipment: {},
-    sources: [mituoSeatDirectory],
+    name: '閱覽座位', kind: 'reading', seats: 50, slots: kaohsiungReadingSlots([2, 3, 4, 5, 6]), access: null, equipment: {},
+    sources: [kaohsiungHoursSource, mituoSeatDirectory],
   },
   'plis-99799da6e29815c7da11': [
     { name: '1 樓一般閱覽區', kind: 'reading', seats: 12, slots: null, access: null, equipment: {}, sources: [dagangLibrary] },
@@ -1360,12 +1365,12 @@ const localAdditionalAreas: Record<string, Area | Area[] | undefined> = {
         'https://tpml.gov.taipei/News_toggle.aspx?n=B64082F5678B94B1&sms=D0034AF4F8239B65'] },
   ],
   'plis-f837393150c2835dca29': {
-    name: '書刊閱覽座位', kind: 'reading', seats: 95, slots: null, access: null, equipment: {},
-    sources: ['https://www.ksml.edu.tw/lib/content/index.aspx?Parser=1,34,335,328'],
+    name: '書刊閱覽座位', kind: 'reading', seats: 95, slots: kaohsiungReadingSlots([2, 3, 4, 5, 6]), access: null, equipment: {},
+    sources: [kaohsiungHoursSource, 'https://www.ksml.edu.tw/lib/content/index.aspx?Parser=1,34,335,328'],
   },
   'plis-777d6726d52d0b28eb51': {
-    name: '閱覽座位', kind: 'reading', seats: 70, slots: null, access: null, equipment: {},
-    sources: ['https://www.ksml.edu.tw/lib/content/index.aspx?Parser=1,38,379,372'],
+    name: '閱覽座位', kind: 'reading', seats: 70, slots: kaohsiungReadingSlots([2, 3, 4, 5, 6]), access: null, equipment: {},
+    sources: [kaohsiungHoursSource, 'https://www.ksml.edu.tw/lib/content/index.aspx?Parser=1,38,379,372'],
   },
   'plis-539f7d3d76b9f2ee658a': {
     name: '全館閱覽座位', kind: 'reading', seats: 250, slots: null, access: null, equipment: {},
@@ -1373,16 +1378,16 @@ const localAdditionalAreas: Record<string, Area | Area[] | undefined> = {
     sources: ['https://www.cna.com.tw/postwrite/chi/444234'],
   },
   'plis-ae1d09fa9a4aa5086830': {
-    name: '一般閱覽區', kind: 'reading', seats: 37, slots: null, access: null, equipment: {},
-    sources: ['https://www.ksml.edu.tw/lib/content/index.aspx?Parser=1,64,664,658'],
+    name: '一般閱覽區', kind: 'reading', seats: 37, slots: kaohsiungReadingSlots([2, 3, 4, 5, 6]), access: null, equipment: {},
+    sources: [kaohsiungHoursSource, 'https://www.ksml.edu.tw/lib/content/index.aspx?Parser=1,64,664,658'],
   },
   'plis-515c0f5154d80f9e4043': {
-    name: '1 至 3 樓書庫閱覽區', kind: 'reading', seats: 71, slots: null, access: null, equipment: {},
-    sources: ['https://www.ksml.edu.tw/lib/content/index.aspx?Parser=1,74,775,768'],
+    name: '1 至 3 樓書庫閱覽區', kind: 'reading', seats: 71, slots: kaohsiungReadingSlots([]), access: null, equipment: {},
+    sources: [kaohsiungHoursSource, 'https://www.ksml.edu.tw/lib/content/index.aspx?Parser=1,74,775,768'],
   },
   'plis-7d5b8a2a5cd7961f1a5d': {
-    name: '書庫閱覽座位', kind: 'reading', seats: 148, slots: null, access: null, equipment: {},
-    sources: ['https://www.ksml.edu.tw/lib/content/index.aspx?Parser=1,71,741,735'],
+    name: '書庫閱覽座位', kind: 'reading', seats: 148, slots: kaohsiungReadingSlots([2, 3, 4, 5]), access: null, equipment: {},
+    sources: [kaohsiungHoursSource, 'https://www.ksml.edu.tw/lib/content/index.aspx?Parser=1,71,741,735'],
   },
   'plis-b208b8b3efcd2c80cbaa': [
     { name: '閱覽區', kind: 'reading', seats: 28, slots: null, access: null, equipment: {}, sources: [hongmeiLibrary] },
@@ -1390,20 +1395,20 @@ const localAdditionalAreas: Record<string, Area | Area[] | undefined> = {
     { name: '筆電區', kind: 'reading', seats: 12, slots: null, access: null, equipment: { laptop: true }, sources: [hongmeiLibrary] },
   ],
   'plis-722fa1747d59f1487f9a': {
-    name: '書庫閱覽座位', kind: 'reading', seats: 114, slots: null, access: null, equipment: {},
-    sources: ['https://www.ksml.edu.tw/lib/content/index.aspx?Parser=1,39,389,383'],
+    name: '書庫閱覽座位', kind: 'reading', seats: 114, slots: kaohsiungReadingSlots([2, 3, 4, 5, 6]), access: null, equipment: {},
+    sources: [kaohsiungHoursSource, 'https://www.ksml.edu.tw/lib/content/index.aspx?Parser=1,39,389,383'],
   },
   'plis-88c4b0b28fd9dc888207': {
-    name: '書庫閱覽座位', kind: 'reading', seats: 15, slots: null, access: null, equipment: {},
-    sources: ['https://www.ksml.edu.tw/lib/content/index.aspx?Parser=1,70,730,724'],
+    name: '書庫閱覽座位', kind: 'reading', seats: 15, slots: kaohsiungReadingSlots([2, 3, 4, 5]), access: null, equipment: {},
+    sources: [kaohsiungHoursSource, 'https://www.ksml.edu.tw/lib/content/index.aspx?Parser=1,70,730,724'],
   },
   'plis-d624fdace694450c004a': {
-    name: '1 樓閱覽座位', kind: 'reading', seats: 26, slots: null, access: null, equipment: {},
-    sources: ['https://www.ksml.edu.tw/lib/content/index.aspx?Parser=1,32,313,306'],
+    name: '1 樓閱覽座位', kind: 'reading', seats: 26, slots: kaohsiungReadingSlots([]), access: null, equipment: {},
+    sources: [kaohsiungHoursSource, 'https://www.ksml.edu.tw/lib/content/index.aspx?Parser=1,32,313,306'],
   },
   'plis-746d36c88f898d0e8c07': {
-    name: '3 樓書庫區', kind: 'reading', seats: 134, slots: null, access: null, equipment: {},
-    sources: ['https://www.ksml.edu.tw/lib/content/index.aspx?Parser=1,43,434,427'],
+    name: '3 樓書庫區', kind: 'reading', seats: 134, slots: kaohsiungReadingSlots([2, 3, 4, 5, 6]), access: null, equipment: {},
+    sources: [kaohsiungHoursSource, 'https://www.ksml.edu.tw/lib/content/index.aspx?Parser=1,43,434,427'],
   },
   'plis-06504d756c4ec047d449': {
     name: '1 樓報紙期刊區（夜間自修區）', kind: 'study',
