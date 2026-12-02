@@ -1325,7 +1325,8 @@ const localAdditionalAreas: Record<string, Area | Area[] | undefined> = {
     sources: [kaohsiungHoursSource, 'https://www.ksml.edu.tw/lib/content/index.aspx?Parser=1,61,631,625'],
   },
   'plis-424ebe1541690abe5b92': {
-    name: '2 樓優靜倚窗閱覽區', kind: 'reading', seats: 8, slots: null, access: null, equipment: {},
+    name: '2 樓優靜倚窗閱覽區', kind: 'reading', seats: 8, access: null, equipment: {},
+    slots: [0, 2, 3, 4, 5, 6].map((day) => ({ day, start: minutes('08:00'), end: minutes('17:00') })),
     sources: ['https://www.chcg.gov.tw/TSO/Puxin/07other/main.aspx?main_id=12367'],
   },
   'plis-b4d4a98c101cbfdc3b6d': {
@@ -1443,7 +1444,11 @@ const localAdditionalAreas: Record<string, Area | Area[] | undefined> = {
     sources: ['https://library.hccc.gov.tw/sp.asp?ctNode=1025&mp=20&xItem=6890&xdurl=mp200ap%2Fbranch.asp'],
   },
   'plis-2b1932820682ee253f7e': {
-    name: '樂齡館閱覽座位', kind: 'reading', seats: 35, slots: null, access: null, equipment: {},
+    name: '樂齡館閱覽座位', kind: 'reading', seats: 35, access: null, equipment: {},
+    slots: [0, 2, 3, 4, 5, 6].flatMap((day) => [
+      { day, start: minutes('08:30'), end: minutes('12:00') },
+      { day, start: minutes('13:30'), end: minutes('17:00') },
+    ]),
     sources: ['https://library.hccc.gov.tw/sp.asp?ctNode=1025&mp=20&xItem=6890&xdurl=mp200ap%2Fbranch.asp'],
   },
   'plis-4f772c9702962d95b0f8': {
