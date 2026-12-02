@@ -58,6 +58,10 @@ const taipeiReservation = new Set([
   'plis-7decf0dff68a9e8b198d', 'plis-0ea807d14456081b105f', 'plis-d14f3a24d79c22efd2da',
 ]);
 const branchSeats: Record<string, { count?: number; name?: string; note?: string; url: string; poweredSeats?: string; laptopSeats?: string; wifi?: true } | undefined> = {
+  'plis-d4a372e3044256cc569b': { count: 4, name: '自修區',
+    url: 'https://tpml.gov.taipei/News_Content.aspx?n=4F66F55F388033A7&s=11E1368E3BDE143B&sms=CFFFC938B352678A' },
+  'plis-235cf5117c19f3df0087': { name: '自修區',
+    url: 'https://tpml.gov.taipei/News_Content.aspx?n=4F66F55F388033A7&s=5885A582B271E3C7&sms=CFFFC938B352678A' },
   'plis-2795b0ebc2c7f0ecfff2': { count: 45, name: '3 樓自修座位',
     laptopSeats: '自修座位均可使用筆電或平板。',
     url: 'https://tpml.gov.taipei/News_Content.aspx?n=4F66F55F388033A7&s=84CAF73F014CA323&sms=CFFFC938B352678A' },
@@ -182,11 +186,6 @@ export function taipeiStudyRoom(library: Library, area: Area, listed: boolean): 
       slots: standardSlots,
       sources: [...withSeats.sources, taipeiRule],
     };
-  }
-  if (library.id === 'plis-d4a372e3044256cc569b' || library.id === 'plis-235cf5117c19f3df0087') {
-    return { ...withSeats, name: '自修區', slots: standardSlots,
-      ...(library.id === 'plis-d4a372e3044256cc569b' ? { seats: 4 } : {}),
-      sources: [...withSeats.sources, ...(library.website ? [library.website] : []), taipeiManualRule] };
   }
   const taipeiListed = ['plis-2795b0ebc2c7f0ecfff2', 'plis-edeec13b64c0ca4d0965',
     'plis-744dd53a547fde48cb19'].includes(library.id);

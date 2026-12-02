@@ -240,7 +240,8 @@ test('專室時段採館方資料，施工閉館可排除查詢', () => {
   ] as const) {
     const area = libraries.find((library) => library.id === id)!.areas.find(({ kind }) => kind === 'study')!;
     assert.equal(area.seats, seats);
-    assert.equal(area.access, null);
+    assert.equal(area.access, 'walk-in');
+    assert.equal(area.entryDocuments, 'unknown');
     assert.equal(area.slots?.length, 7);
     assert.deepEqual(area.slots?.find(({ day }) => day === 2),
       { day: 2, start: minutes('08:30'), end: minutes('21:00') });
