@@ -194,7 +194,7 @@ test('專室時段採館方資料，施工閉館可排除查詢', () => {
   assert.match(banqiao.openingHours!, /臨時據點/);
   const gongliao = libraries.find(({ id }) => id === 'plis-5700fc946f2296c185af')!;
   assert(gongliao.closures.some(({ from, until }) => from === '2026-08-27' && until === '2027-01-06'));
-  assert.equal(scheduled.length, 196);
+  assert.equal(scheduled.length, 197);
   const newTaipeiMain = libraries.find(({ id }) => id === 'plis-ebb42497618c005f1223')!;
   assert.match(newTaipeiMain.openingHours!, /閉館後不開放夜讀/);
   assert.equal(newTaipeiMain.areas.find(({ name }) => name === '4 樓自修室')?.slots?.find(({ day }) => day === 0)?.end, minutes('17:00'));
@@ -651,6 +651,7 @@ test('臺南溫書窩採專室入場及設備規則，其他館舍的入座方�
   const area = main.areas[0];
   assert.equal(area.name, 'B1 溫書窩');
   assert.equal(area.seats, 130);
+  assert.equal(area.equipment.wifi, true);
   assert.equal(area.equipment.laptop, false);
   const query = {
     date: '2026-11-28', start: minutes('14:00'), duration: 120, kind: 'study' as const, required: [],

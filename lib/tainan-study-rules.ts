@@ -1,5 +1,6 @@
 import type { Area } from './study.ts';
 
+export const tainanMainServices = 'https://www.tnpl.tn.edu.tw/u5042927796331720111/a1';
 const locations = 'https://www.tnpl.tn.edu.tw/page/EachPavilionList.aspx';
 const studyRoomLocations = new Set([
   'plis-27e5ed75c8013b01c228', 'plis-1a144e1832868d76bc0a', 'plis-f84b77b25e9ffc2013e9',
@@ -13,6 +14,10 @@ const studyRoomLocations = new Set([
 export function tainanStudyRoom(id: string, area: Area): Area | undefined {
   if (!studyRoomLocations.has(id)) return;
   const sources = [...new Set([...area.sources, locations])];
+  if (id === 'plis-1a144e1832868d76bc0a') {
+    return { ...area, equipment: { ...area.equipment, wifi: true },
+      sources: [...sources, 'https://www.tnpl.tn.edu.tw/u5217064153558806552/a1'] };
+  }
   if (id === 'plis-0cbbf1735c46d0a6488b') {
     return {
       ...area, entryNote: '市圖館舍名錄列有自修室，國家圖書館名錄則列無自修室。館方樓層介紹列有 2 樓一般閱覽區，獨立自修室及其使用方式請向館方確認。',
@@ -31,9 +36,10 @@ export function tainanStudyRoom(id: string, area: Area): Area | undefined {
   }
   if (id === 'plis-c9599dab12b05bf49162') {
     return {
-      ...area, name: '2 樓多功能研習教室', access: 'conditional',
+      ...area, name: '2 樓多功能研習教室', access: 'conditional', equipment: { ...area.equipment, wifi: true },
       entryNote: '無館方活動時開放自修。每月雙數週的週六原則上供活動使用，實際開放依館方公告。',
-      sources: [...sources, 'https://w3fs.tainan.gov.tw/Download.ashx?icon=.pdf&n=5L2z6YeM5Y2A5ZyW5pu46aSo6Ieq5L%2Bu5a6k5L2%2F55So6KaP56%2BELnBkZg%3D%3D&u=LzAwMS9VcGxvYWQvNTMvY2tmaWxlL2I2YmYwZWY3LTllYWMtNDk3Ni04NjgwLTFhMTkxYjMwN2YzNS5wZGY%3D'],
+      sources: [...sources, 'https://www.tnpl.tn.edu.tw/u4853932904732932136/a1',
+        'https://w3fs.tainan.gov.tw/Download.ashx?icon=.pdf&n=5L2z6YeM5Y2A5ZyW5pu46aSo6Ieq5L%2Bu5a6k5L2%2F55So6KaP56%2BELnBkZg%3D%3D&u=LzAwMS9VcGxvYWQvNTMvY2tmaWxlL2I2YmYwZWY3LTllYWMtNDk3Ni04NjgwLTFhMTkxYjMwN2YzNS5wZGY%3D'],
     };
   }
   if (id === 'plis-f84b77b25e9ffc2013e9') {
@@ -46,10 +52,10 @@ export function tainanStudyRoom(id: string, area: Area): Area | undefined {
   }
   if (id === 'plis-1b4fab4fae6901d46c23') {
     return {
-      ...area, access: 'card', regionalCard: 'tainan', seats: 130, equipment: { laptop: false },
+      ...area, access: 'card', regionalCard: 'tainan', seats: 130, equipment: { laptop: false, wifi: true },
       entryNote: '持臺南市公共圖書館借閱證。100 席供線上預約、30 席供現場登記，開始後 20 分鐘內刷證報到。',
       reservation: 'https://ireserve.tnml.tn.edu.tw/',
-      sources,
+      sources: [...sources, tainanMainServices],
     };
   }
   if (id === 'plis-0c2ace2641b37f2a19ac') {
