@@ -13,6 +13,15 @@ const hsinchuLate: WeeklyRange[] = [['2345', '09:00', '21:00'], ['06', '09:00', 
 
 // 館舍詳情明列的專室時段。各範圍以 0 至 6 代表週日至週六。
 const studyHours: Record<string, StudyHours | undefined> = {
+  'plis-a40a9a0b96d74b54147e': {
+    name: '4 樓自修室', ranges: [['23456', '08:30', '18:00'], ['01', '08:30', '17:00']], url: newTaipeiHoursUrl,
+  },
+  'plis-45e2769173fd5cf565ff': { name: '5 樓自修室', ranges: newTaipeiEvening, url: newTaipeiHoursUrl },
+  'plis-eaf4c3b42e1346a4f7e0': {
+    name: '地下 1 樓自修室', ranges: newTaipeiEvening,
+    url: 'https://www.library.ntpc.gov.tw/branch/libraryBranch/detail/8aa9646575074db0a99c641a5f029ddb?branchId=7093ce7b5a42406aaabf30ee52f60cd4',
+  },
+  'plis-bb7748d0af74c7cc9180': { name: '3 樓自修室', ranges: newTaipeiEvening, url: newTaipeiHoursUrl },
   'plis-fbaad21dca36d8e7e69b': { name: '3 樓自修室', ranges: newTaipeiEvening, url: newTaipeiHoursUrl },
   'plis-2a4837295385011e4ddd': { name: '3 樓自修室', ranges: newTaipeiEvening, url: newTaipeiHoursUrl },
   'plis-e560724330a3485ec121': { name: '3 樓自修室', ranges: newTaipeiEvening, url: newTaipeiHoursUrl },
