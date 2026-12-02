@@ -1049,6 +1049,7 @@ function newTaipeiReadingSlots(tuesdayToSaturdayEnd: string) {
     day, start: minutes('08:30'), end: minutes(day <= 1 ? '17:00' : tuesdayToSaturdayEnd),
   }));
 }
+const keelungLibraryPolicy = 'https://isp.ncl.edu.tw/files/file_pool/1/0N145526053482078305/基隆市公共圖書館政策白皮書.pdf';
 const taipeiReadingHours = 'https://tpml.gov.taipei/cp.aspx?n=141EFA8D46038957';
 const taipeiLaptopRule = 'https://www-ws.gov.taipei/001/Upload/430/relfile/37517/7096240/67641781-eb0d-42fc-a498-80f398a77130.pdf';
 const localAdditionalAreas: Record<string, Area | Area[] | undefined> = {
@@ -1176,8 +1177,9 @@ const localAdditionalAreas: Record<string, Area | Area[] | undefined> = {
     sources: ['https://www.puli.gov.tw/Tag/PostDoc?AspxAutoDetectCookieSupport=1&ID=10016'],
   })),
   'plis-00259e7a928da5c62131': {
-    name: '一般民眾閱覽室', kind: 'reading', slots: null, access: null, equipment: {},
-    sources: ['https://kllib.klcg.gov.tw/cp.aspx?n=7936'],
+    name: '3 樓一般民眾閱覽室', kind: 'reading', access: 'walk-in', equipment: { wifi: true },
+    slots: [2, 3, 4, 5, 6].map((day) => ({ day, start: minutes('09:00'), end: minutes('17:00') })),
+    sources: ['https://kllib.klcg.gov.tw/cp.aspx?n=7936', keelungLibraryPolicy],
   },
   'plis-7d3a7de84e59a626b045': ['2 樓閱讀室', '地下 1 樓閱讀室'].map((name): Area => ({
     name, kind: 'reading', slots: null, access: null, equipment: {},
@@ -2541,9 +2543,9 @@ function localStudyRoom(id: string, area: Area): Area {
   if (['plis-995a90f8387d2668be41', 'plis-2065ea3c3619a2597356',
     'plis-d5b8a42994a660f05102', 'plis-65dcee6860c52419f419',
     'plis-2efbf4bcfe8e68151f65', 'plis-fb0648ec4fff7472b345', 'plis-79f7f1447d98ee4e2917'].includes(id)) {
-    return { ...area, access: 'walk-in',
+    return { ...area, access: 'walk-in', equipment: { ...area.equipment, wifi: true },
       entryNote: '通常自由入座，不得預占。館方必要時可採預約、訂位或號牌。離座逾 1 小時未歸視同放棄座位。',
-      sources: [...area.sources, 'https://kllib.klcg.gov.tw/cp.aspx?n=7807'] };
+      sources: [...area.sources, keelungLibraryPolicy, 'https://kllib.klcg.gov.tw/cp.aspx?n=7807'] };
   }
   if (id === 'plis-7f6f1af1d74f76b8b82a') {
     return { ...area, entryNote: '供讀者自修，也作為研習活動場地。',
@@ -2802,10 +2804,10 @@ function localStudyRoom(id: string, area: Area): Area {
   }
   if (id === 'plis-6c9e30dc1c6abf7a17d4') {
     return {
-      ...area, access: 'card', regionalCard: 'keelung', seats: 109,
+      ...area, access: 'card', regionalCard: 'keelung', seats: 109, equipment: { ...area.equipment, wifi: true },
       entryNote: '持基隆市圖個人借閱證。A 區 61 席供線上預約，B 區 48 席供現場登記，席次分配以座位系統為準。每次原則為 1–3 小時，現場零星時段至少 30 分鐘。',
       reservation: 'https://ireserve.klccab.gov.tw/',
-      sources: [...area.sources, 'https://kllib.klcg.gov.tw/cp.aspx?n=9043',
+      sources: [...area.sources, keelungLibraryPolicy, 'https://kllib.klcg.gov.tw/cp.aspx?n=9043',
         'https://kllib.klcg.gov.tw/News_Content.aspx?_CSN=150&n=7789&s=18148&sms=12521',
         'https://ireserve.klccab.gov.tw/sm/display_news_web_new.do?newsId=600960'],
     };

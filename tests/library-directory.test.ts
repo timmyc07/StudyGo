@@ -147,8 +147,8 @@ test('館舍詳情須同址，館舍開館及設備資料不當成自修室規�
   assert.equal(enriched.openingHours, detail.hours);
   assert.equal(enriched.studyRoom, true);
   assert.deepEqual(enriched.areas, [{
-    name: '自修室', kind: 'study', slots: null, access: 'walk-in', equipment: {},
-    sources: [detail.url, 'https://kllib.klcg.gov.tw/cp.aspx?n=7807'],
+    name: '自修室', kind: 'study', slots: null, access: 'walk-in', equipment: { wifi: true },
+    sources: [detail.url, 'https://isp.ncl.edu.tw/files/file_pool/1/0N145526053482078305/基隆市公共圖書館政策白皮書.pdf', 'https://kllib.klcg.gov.tw/cp.aspx?n=7807'],
     entryNote: '通常自由入座，不得預占。館方必要時可採預約、訂位或號牌。離座逾 1 小時未歸視同放棄座位。',
   }]);
   assert.equal(withLibraryDetail(library, { ...detail, address: '基隆市中正區信一路190號' }), library);
@@ -194,7 +194,7 @@ test('專室時段採館方資料，施工閉館可排除查詢', () => {
   assert.match(banqiao.openingHours!, /臨時據點/);
   const gongliao = libraries.find(({ id }) => id === 'plis-5700fc946f2296c185af')!;
   assert(gongliao.closures.some(({ from, until }) => from === '2026-08-27' && until === '2027-01-06'));
-  assert.equal(scheduled.length, 195);
+  assert.equal(scheduled.length, 196);
   const newTaipeiMain = libraries.find(({ id }) => id === 'plis-ebb42497618c005f1223')!;
   assert.match(newTaipeiMain.openingHours!, /閉館後不開放夜讀/);
   assert.equal(newTaipeiMain.areas.find(({ name }) => name === '4 樓自修室')?.slots?.find(({ day }) => day === 0)?.end, minutes('17:00'));
