@@ -1202,9 +1202,11 @@ const localAdditionalAreas: Record<string, Area | Area[] | undefined> = {
     sources: [yuliLibrary, yuliReadingRules],
   })),
   'plis-482c2d7ffce11506ef81': {
-    name: '總館閱覽區', kind: 'reading', slots: null, access: 'walk-in', equipment: {},
+    name: '總館閱覽區', kind: 'reading', access: 'walk-in', equipment: {},
+    slots: [0, 2, 3, 4, 5, 6].map((day) => ({ day, start: minutes('09:00'), end: minutes('21:00') })),
     entryNote: '閱覽席自由入座，請勿佔座。張貼離席提醒單逾 60 分鐘後仍未入座，館方可釋出座位。',
-    sources: ['https://www.cultural.pthg.gov.tw/library/cp.aspx?n=0C8682E5E2075EEE'],
+    sources: ['https://www.cultural.pthg.gov.tw/library/cp.aspx?n=0C8682E5E2075EEE',
+      'https://www.cultural.pthg.gov.tw/library/cp.aspx?n=5B852E5F906467DD'],
   },
   'plis-38b264704ba919b0a591': [
     { name: '2 樓閱讀區', kind: 'reading', seats: 30, slots: kaohsiungReadingSlots([2, 3, 4, 5]), access: null, equipment: {},
