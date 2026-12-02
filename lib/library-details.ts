@@ -1043,6 +1043,7 @@ const jinshanLibrary = 'https://www.library.ntpc.gov.tw/branch/libraryBranch/det
 const yuliLibrary = 'https://www.hlyl.gov.tw/cl.aspx?n=20261';
 const yuliReadingRules = 'https://www.hlyl.gov.tw/cl.aspx?n=21246';
 const fuyingConstruction = 'https://www.library.ntpc.gov.tw/singlehtml/Info?cntId=1da385d409b34035a99acb2ca0a6237a';
+const taipeiReadingHours = 'https://tpml.gov.taipei/cp.aspx?n=141EFA8D46038957';
 const taipeiLaptopRule = 'https://www-ws.gov.taipei/001/Upload/430/relfile/37517/7096240/67641781-eb0d-42fc-a498-80f398a77130.pdf';
 const localAdditionalAreas: Record<string, Area | Area[] | undefined> = {
   'plis-89ca1a138e029a9ff0be': {
@@ -1151,8 +1152,8 @@ const localAdditionalAreas: Record<string, Area | Area[] | undefined> = {
     sources: ['https://www.tnpl.tn.edu.tw/n15361206559179021249/n1Content'],
   },
   'plis-2795b0ebc2c7f0ecfff2': {
-    name: '3 樓一般閱覽座位', kind: 'reading', seats: 80, slots: null, access: null, equipment: {},
-    sources: ['https://tpml.gov.taipei/News_Content.aspx?n=4F66F55F388033A7&s=84CAF73F014CA323&sms=CFFFC938B352678A'],
+    name: '3 樓一般閱覽座位', kind: 'reading', seats: 80, slots: taipeiStandardSlots, access: 'walk-in', equipment: {},
+    sources: [taipeiReadingHours, 'https://tpml.gov.taipei/News_Content.aspx?n=4F66F55F388033A7&s=84CAF73F014CA323&sms=CFFFC938B352678A'],
   },
   'plis-9f8e62981180e7c9a7d3': {
     name: '2 樓筆記型電腦區', kind: 'reading', seats: 24, slots: null, access: null,
@@ -1218,8 +1219,8 @@ const localAdditionalAreas: Record<string, Area | Area[] | undefined> = {
     equipment: { outlet: true }, sources: [kaohsiungMainReadingRules],
   },
   'plis-7371f9f4c01f228d896e': [
-    { name: '一般閱覽區', kind: 'reading', seats: 88, slots: null, access: null, equipment: {}, sources: [lanzhouLibrary] },
-    { name: '兒童閱覽區', kind: 'reading', seats: 24, slots: null, access: null, equipment: {}, sources: [lanzhouLibrary] },
+    { name: '一般閱覽區', kind: 'reading', seats: 88, slots: taipeiStandardSlots, access: 'walk-in', equipment: {}, sources: [taipeiReadingHours, lanzhouLibrary] },
+    { name: '兒童閱覽區', kind: 'reading', seats: 24, slots: taipeiStandardSlots, access: 'walk-in', equipment: {}, entryNote: '6 歲以下兒童須由家長陪同。', sources: [taipeiReadingHours, lanzhouLibrary] },
     { name: '筆記型電腦區', kind: 'reading', seats: 7, slots: null, access: null,
       equipment: { laptop: true, outlet: true }, sources: [lanzhouLibrary,
         'https://tpml.gov.taipei/News_toggle.aspx?n=B64082F5678B94B1&sms=D0034AF4F8239B65'] },
@@ -1328,8 +1329,8 @@ const localAdditionalAreas: Record<string, Area | Area[] | undefined> = {
     { name: '2 樓閱報區', kind: 'reading', seats: 8, slots: null, access: null, equipment: {}, sources: [dagangLibrary] },
   ],
   'plis-4a5392763b505085c4b0': [
-    { name: '8 樓閱覽區', kind: 'reading', seats: 16, slots: null, access: null,
-      equipment: {}, sources: [zhongshanLibrary] },
+    { name: '8 樓閱覽區', kind: 'reading', seats: 16, slots: taipeiStandardSlots, access: 'walk-in',
+      equipment: {}, sources: [taipeiReadingHours, zhongshanLibrary] },
     { name: '8 樓筆記型電腦區', kind: 'reading', seats: 6, slots: null, access: null,
       equipment: { laptop: true, outlet: true }, sources: [zhongshanLibrary,
         'https://tpml.gov.taipei/News_toggle.aspx?n=B64082F5678B94B1&sms=D0034AF4F8239B65'] },
@@ -1456,14 +1457,14 @@ const localAdditionalAreas: Record<string, Area | Area[] | undefined> = {
     sources: ['https://hcplibrary.hchcc.gov.tw/wSite/sp?orgId=006&xdUrl=%2FwSite%2FApBlock%2FLibrary.jsp'],
   },
   'plis-e9169e5ae78a7cac791b': {
-    name: '3 樓一般閱覽區', kind: 'reading', seats: 49, slots: null, access: null,
+    name: '3 樓一般閱覽區', kind: 'reading', seats: 49, slots: taipeiStandardSlots, access: 'walk-in',
     equipment: {}, entryNote: '同樓層另有期刊區 24 席、兒童室 21 席。',
-    sources: ['https://tpml.gov.taipei/News_Content.aspx?n=4F66F55F388033A7&s=E00BDD309B7F8D33&sms=CFFFC938B352678A'],
+    sources: [taipeiReadingHours, 'https://tpml.gov.taipei/News_Content.aspx?n=4F66F55F388033A7&s=E00BDD309B7F8D33&sms=CFFFC938B352678A'],
   },
   'plis-372455894f315cbbad48': {
-    name: '5 樓一般閱覽區', kind: 'reading', seats: 80, slots: null, access: null,
+    name: '5 樓一般閱覽區', kind: 'reading', seats: 80, slots: taipeiStandardSlots, access: 'walk-in',
     equipment: {}, entryNote: '4 樓兒童閱覽區另有 39 席。',
-    sources: ['https://tpml.gov.taipei/News_Content.aspx?n=4F66F55F388033A7&s=6B2D15D39F90119B&sms=CFFFC938B352678A'],
+    sources: [taipeiReadingHours, 'https://tpml.gov.taipei/News_Content.aspx?n=4F66F55F388033A7&s=6B2D15D39F90119B&sms=CFFFC938B352678A'],
   },
   'plis-52b31760b5c01701738f': {
     name: '3 樓一般閱覽區', kind: 'reading', seats: 94, slots: null, access: null,

@@ -194,7 +194,7 @@ test('專室時段採館方資料，施工閉館可排除查詢', () => {
   assert.match(banqiao.openingHours!, /臨時據點/);
   const gongliao = libraries.find(({ id }) => id === 'plis-5700fc946f2296c185af')!;
   assert(gongliao.closures.some(({ from, until }) => from === '2026-08-27' && until === '2027-01-06'));
-  assert.equal(scheduled.length, 174);
+  assert.equal(scheduled.length, 180);
   const qingjiang = libraries.find(({ id }) => id === 'plis-89ca1a138e029a9ff0be')!;
   const laptop = qingjiang.areas.find(({ name }) => name === '3 樓筆記型電腦區')!;
   assert.deepEqual(laptop.equipment, { laptop: true, outlet: true, wifi: true });
