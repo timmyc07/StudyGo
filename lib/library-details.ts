@@ -3263,7 +3263,7 @@ function localStudyRoom(id: string, area: Area): Area {
   if (id === 'plis-6c9e30dc1c6abf7a17d4') {
     return {
       ...area, access: 'card', regionalCard: 'keelung', seats: 109, equipment: { ...area.equipment, wifi: true, outlet: true },
-      entryNote: '持基隆市圖個人借閱證。A 區 61 席供線上預約，B 區 48 席供現場登記，席次分配以座位系統為準。每次原則為 1–3 小時，現場零星時段至少 30 分鐘。座位設有插座，請勿私接延長線。',
+      entryNote: '持基隆市圖個人借閱證。A 區 61 席可預約含當日在內 7 天的座位，B 區 48 席現場登記，實際席次以系統為準。閉館前 30 分鐘停止受理。每次原則為 1–3 小時，現場零星時段至少 30 分鐘。請在時段開始後 15 分鐘內刷證報到；取消線上預約須在開始前至少 10 分鐘辦理。座位設有插座，請勿私接延長線。',
       reservation: 'https://ireserve.klccab.gov.tw/',
       sources: [...area.sources, keelungLibraryPolicy, 'https://kllib.klcg.gov.tw/cp.aspx?n=9043',
         'https://klctb.klcg.gov.tw/News_Content.aspx?n=7466&s=18077&sms=12270',
