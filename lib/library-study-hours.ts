@@ -62,8 +62,14 @@ const studyHours: Record<string, StudyHours | undefined> = {
     url: 'https://w3fs.tainan.gov.tw/Download.ashx?n=TElOSzIucGRm&u=LzAwMS9VcGxvYWQvNTUvcmVsZmlsZS8xMDk4Ny80MjI3NTAwLzM5ZmE4MGU0LTExOGEtNGM1Yi04MDFiLTVmNDhiZDZiODcxNS5wZGY%3D',
   },
   'plis-e236f05575016f72b791': { name: '3 樓自修區', ranges: newTaipeiEvening, url: newTaipeiHoursUrl },
-  'plis-f6701d622c9bbfa1dd39': { name: '2 樓自修區', ranges: newTaipeiEvening, url: newTaipeiHoursUrl },
-  'plis-e2ead3dfd0dc3c336fa2': { name: '2 樓自修室', ranges: newTaipeiEvening, url: newTaipeiHoursUrl },
+  'plis-f6701d622c9bbfa1dd39': {
+    name: '2 樓自修區', ranges: newTaipeiEvening,
+    url: 'https://www.library.ntpc.gov.tw/branch/libraryBranch/detail/8aa9646575074db0a99c641a5f029ddb?branchId=7640156b5cc64f61be0839afb3c97cd0',
+  },
+  'plis-e2ead3dfd0dc3c336fa2': {
+    name: '2 樓自修室', ranges: newTaipeiEvening,
+    url: 'https://www.library.ntpc.gov.tw/branch/libraryBranch/detail/8aa9646575074db0a99c641a5f029ddb?branchId=f6228a8566af4f7ab5c5276941dd6265',
+  },
   'plis-c91fb11bd56bbbfda65a': { name: '2 樓自修區', ranges: newTaipeiEvening },
   'plis-12e793940725863678f5': { name: '3 樓自修區', ranges: newTaipeiEvening },
   'plis-49a9a08d63a7140714e4': { name: '3 樓自修區', ranges: newTaipeiEvening },
