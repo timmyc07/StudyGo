@@ -1091,6 +1091,7 @@ function newTaipeiReadingSlots(tuesdayToSaturdayEnd: string) {
   }));
 }
 const keelungLibraryPolicy = 'https://isp.ncl.edu.tw/files/file_pool/1/0N145526053482078305/基隆市公共圖書館政策白皮書.pdf';
+const taipeiReadingRules = 'https://tpml.gov.taipei/News_Content.aspx?n=B64082F5678B94B1&s=56BD927456FE5EF7&sms=D0034AF4F8239B65';
 const taipeiReadingHours = 'https://tpml.gov.taipei/cp.aspx?n=141EFA8D46038957';
 const taipeiLaptopRule = 'https://www-ws.gov.taipei/001/Upload/430/relfile/37517/7096240/67641781-eb0d-42fc-a498-80f398a77130.pdf';
 const shixianSeatPortal = 'https://spaceme.chiayi.gov.tw/';
@@ -1662,13 +1663,13 @@ const localAdditionalAreas: Record<string, Area | Area[] | undefined> = {
   },
   'plis-e9169e5ae78a7cac791b': {
     name: '3 樓一般閱覽區', kind: 'reading', seats: 49, slots: taipeiStandardSlots, access: 'walk-in',
-    equipment: { wifi: true }, entryNote: '同樓層另有期刊區 24 席、兒童室 21 席。',
-    sources: [taipeiWifiSource, taipeiReadingHours, 'https://tpml.gov.taipei/News_Content.aspx?n=4F66F55F388033A7&s=E00BDD309B7F8D33&sms=CFFFC938B352678A'],
+    equipment: { laptop: true, wifi: true }, entryNote: '可自備筆電，請勿影響其他讀者。同樓層另有期刊區 24 席、兒童室 21 席。',
+    sources: [taipeiReadingRules, taipeiWifiSource, taipeiReadingHours, 'https://tpml.gov.taipei/News_Content.aspx?n=4F66F55F388033A7&s=E00BDD309B7F8D33&sms=CFFFC938B352678A'],
   },
   'plis-372455894f315cbbad48': {
     name: '5 樓一般閱覽區', kind: 'reading', seats: 80, slots: taipeiStandardSlots, access: 'walk-in',
-    equipment: { wifi: true }, entryNote: '4 樓兒童閱覽區另有 39 席。',
-    sources: [taipeiWifiSource, taipeiReadingHours, 'https://tpml.gov.taipei/News_Content.aspx?n=4F66F55F388033A7&s=6B2D15D39F90119B&sms=CFFFC938B352678A'],
+    equipment: { laptop: true, wifi: true }, entryNote: '可自備筆電，請勿影響其他讀者。4 樓兒童閱覽區另有 39 席。',
+    sources: [taipeiReadingRules, taipeiWifiSource, taipeiReadingHours, 'https://tpml.gov.taipei/News_Content.aspx?n=4F66F55F388033A7&s=6B2D15D39F90119B&sms=CFFFC938B352678A'],
   },
   'plis-52b31760b5c01701738f': {
     name: '3 樓一般閱覽區', kind: 'reading', seats: 94, slots: newTaipeiReadingSlots('21:00'), access: null,
