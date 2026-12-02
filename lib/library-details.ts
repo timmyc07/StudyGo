@@ -1083,6 +1083,7 @@ const kaohsiungBranchReadingRules = 'https://www.ksml.edu.tw/form/Details.aspx?P
 const kaohsiungMainReadingRules = 'https://www.ksml.edu.tw/form/Details.aspx?Parser=2%2C8%2C872%2C%2C%2C%2C688';
 const jinshanLibrary = 'https://www.library.ntpc.gov.tw/branch/libraryBranch/detail/8aa9646575074db0a99c641a5f029ddb?branchId=099812be491c45e59238adcaf69d3443';
 const fengbinLibrary = 'https://www.feng-bin.gov.tw/News.aspx?n=34748&sms=26484';
+const yuliSeatNote = '使用筆電須自備電池，館內不供電。離座逾 30 分鐘未歸，館方得取消該座位的使用權。';
 const yuliLibrary = 'https://www.hlyl.gov.tw/cl.aspx?n=20261';
 const yuliReadingRules = 'https://www.hlyl.gov.tw/cl.aspx?n=21246';
 const fuyingConstruction = 'https://www.library.ntpc.gov.tw/singlehtml/Info?cntId=1da385d409b34035a99acb2ca0a6237a';
@@ -1401,12 +1402,12 @@ const localAdditionalAreas: Record<string, Area | Area[] | undefined> = {
     sources: ['https://plisnet.nlpi.edu.tw/Frontend/LibraryFamily/LibraryDetail?LIID=Lib0000465'],
   })),
   'plis-7d3a7de84e59a626b045': ['2 樓閱讀室', '地下 1 樓閱讀室'].map((name): Area => ({
-    name, kind: 'reading', access: null, equipment: {},
+    name, kind: 'reading', access: null, equipment: { laptop: true, outlet: false },
     slots: [
       ...[2, 3, 4, 5].map((day) => ({ day, start: minutes('08:00'), end: minutes('20:00') })),
       ...[0, 6].map((day) => ({ day, start: minutes('09:00'), end: minutes('17:00') })),
     ],
-    entryNote: '離座逾 30 分鐘未歸，館方得取消該座位的使用權。',
+    entryNote: yuliSeatNote,
     sources: [yuliLibrary, yuliReadingRules],
   })),
   'plis-482c2d7ffce11506ef81': {
@@ -3177,6 +3178,10 @@ function localStudyRoom(id: string, area: Area): Area {
     area = { ...area, access: 'walk-in', entryNote: taoyuanReadingSeatNote,
       equipment: id === 'plis-62af35b79d7d88c393d7' ? area.equipment : { ...area.equipment, laptop: true },
       sources: [...area.sources, 'https://www.typl.gov.tw/zh-tw/Reader/RegulationContent/20', taoyuanSeatPortal] };
+  }
+  if (id === 'plis-7d3a7de84e59a626b045') {
+    return { ...area, equipment: { ...area.equipment, laptop: true, outlet: false },
+      entryNote: yuliSeatNote, sources: [...area.sources, yuliReadingRules] };
   }
   if (id === 'plis-942c78ab15d304c768e8') {
     return { ...area, equipment: { ...area.equipment, laptop: true, outlet: false },
