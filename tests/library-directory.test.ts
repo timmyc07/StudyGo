@@ -217,7 +217,7 @@ test('專室時段採館方資料，施工閉館可排除查詢', () => {
   assert.equal(gukeng.studyRoom, false);
   assert.equal(gukeng.areas.length, 3);
   assert(gukeng.areas.every(({ kind, slots, equipment }) => kind === 'reading' && slots?.length === 6 && equipment.outlet === false));
-  assert.equal(scheduled.length, 328);
+  assert.equal(scheduled.length, 330);
   const ligang = libraries.find(({ id }) => id === 'plis-b8bd9cf1d6684cef5d51')!;
   assert(ligang.areas[0].closures?.some(({ from, url }) => from === '2026-12-02' && url.includes('A801D599')));
   assert.equal(ligang.areas[0].slots, null);
@@ -339,7 +339,11 @@ test('專室時段採館方資料，施工閉館可排除查詢', () => {
   assert.deepEqual(fangliao.coordinates, { latitude: 22.3870345, longitude: 120.5945911 });
   assert.equal(fangliao.phone, '08-8782503');
   assert.equal(fangliao.fax, undefined);
-  assert.equal(fangliao.studyRoom, undefined);
+  assert.equal(fangliao.studyRoom, true);
+  assert.deepEqual(fangliao.areas[0].slots?.map(({ day }) => day), [2, 3, 4, 5, 6]);
+  const wutai = libraries.find(({ id }) => id === 'plis-0994bc506ae1e6185a9b')!;
+  assert.deepEqual(wutai.areas[0].slots?.filter(({ day }) => day === 2).map(({ start, end }) => [start, end]),
+    [[minutes('08:00'), minutes('12:00')], [minutes('12:30'), minutes('16:30')]]);
   assert.equal(fangliao.facilities, undefined);
   const jianshi = libraries.find(({ id }) => id === 'plis-0a0cb9e669998c949020')!;
   assert.equal(jianshi.address, '新竹縣尖石鄉嘉樂村2鄰64號');
