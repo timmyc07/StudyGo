@@ -422,6 +422,18 @@ export function libraryCalendar(library: Library): Pick<Library, 'calendarYears'
       ...closureDates(2027, url, ['01-01'], '依館方國定假日休館規定，開國紀念日休館'),
     ] };
   }
+  if (['plis-7c0a137506047d6ccd3d', 'plis-5931f90c2b78f1094592', 'plis-f115f1f71be7cccd30e1'].includes(library.id)) {
+    const url = library.id === 'plis-7c0a137506047d6ccd3d'
+      ? 'https://plisnet.nlpi.edu.tw/Frontend/LibraryFamily/LibraryDetail?LIID=Lib0000436'
+      : 'https://www.cultural.pthg.gov.tw/library/cp.aspx?n=CDFE6D1C65C796B9&s=EBBCF8C0C79D379A';
+    const reason = '依每月最後一個週四整架規定休館';
+    return { closures: [
+      ...closureDates(2026, url, ['12-31'], reason),
+      ...monthlyClosures(2027, 4, url, reason),
+      ...closureDates(2026, url, ['12-25'], '依館方國定假日規定休館'),
+      ...closureDates(2027, url, ['01-01'], '依館方國定假日規定休館'),
+    ] };
+  }
   const yearEndHolidayRule = yearEndHolidayRules[library.id];
   if (yearEndHolidayRule) {
     return { closures: [
