@@ -1705,6 +1705,10 @@ const newTaipeiEquipmentWork = {
   note: '2026 年 11 月 17 日至 12 月 9 日進行公共安全設備汰換，施工期間可能有噪音及異味。',
 };
 const serviceUpdates: Record<string, { url: string; note: string; additionalSource?: string } | undefined> = {
+  'plis-b096b4bf57169ce03390': {
+    url: 'https://www.library.ntpc.gov.tw/singlehtml/Info?cntId=15d20d9a4b9a4ab8b2a7012aef0ba6dc',
+    note: '2026 年 11 月 30 日至 12 月 11 日館內廁所（含無障礙廁所）施工，請至鄰近單位借用。自修室照常開放，鄰近工區的座位可能有噪音或局部管制。',
+  },
   'plis-539f7d3d76b9f2ee658a': {
     url: 'https://library.hccg.gov.tw/chhcml/app/data/view?id=18&module=userTerm&serno=60c961f1-8587-4460-9f9d-cb9862d4e41c',
     additionalSource: 'https://libseat.hccg.gov.tw/sm/make_reservation_select_area_web_new.do?areaId=3210',
