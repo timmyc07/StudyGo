@@ -1058,6 +1058,7 @@ function taoyuanReadingSlots(tuesdayToSaturdayEnd: string) {
     day, start: minutes('08:30'), end: minutes(day <= 1 ? '17:00' : tuesdayToSaturdayEnd),
   }));
 }
+const iTaiwanHotspots = 'https://itaiwan.gov.tw/ftp/upload/HotspotData/hotspotlist_tw.csv';
 const hongmeiLibrary = 'https://www.typl.gov.tw/zh-tw/About/Introduce/018';
 const zhongshanLibrary = 'https://tpml.gov.taipei/News_Content.aspx?n=4F66F55F388033A7&s=9D5E05FD2EDBBA72';
 const dagangLibrary = 'https://www.typl.gov.tw/zh-tw/About/Introduce/030';
@@ -1549,9 +1550,9 @@ const localAdditionalAreas: Record<string, Area | Area[] | undefined> = {
     sources: [kaohsiungHoursSource, 'https://www.ksml.edu.tw/lib/content/index.aspx?Parser=1,71,741,735'],
   },
   'plis-b208b8b3efcd2c80cbaa': [
-    { name: '閱覽區', kind: 'reading', seats: 28, slots: taoyuanReadingSlots('21:00'), access: null, equipment: {}, sources: [hongmeiLibrary] },
-    { name: '期刊閱報區', kind: 'reading', seats: 16, slots: taoyuanReadingSlots('21:00'), access: null, equipment: {}, sources: [hongmeiLibrary] },
-    { name: '筆電區', kind: 'reading', seats: 12, slots: taoyuanReadingSlots('21:00'), access: null, equipment: { laptop: true }, sources: [hongmeiLibrary] },
+    { name: '閱覽區', kind: 'reading', seats: 28, slots: taoyuanReadingSlots('21:00'), access: null, equipment: { wifi: true }, sources: [hongmeiLibrary, iTaiwanHotspots] },
+    { name: '期刊閱報區', kind: 'reading', seats: 16, slots: taoyuanReadingSlots('21:00'), access: null, equipment: { wifi: true }, sources: [hongmeiLibrary, iTaiwanHotspots] },
+    { name: '筆電區', kind: 'reading', seats: 12, slots: taoyuanReadingSlots('21:00'), access: null, equipment: { laptop: true, wifi: true }, sources: [hongmeiLibrary, iTaiwanHotspots] },
   ],
   'plis-722fa1747d59f1487f9a': {
     name: '書庫閱覽座位', kind: 'reading', seats: 114, slots: kaohsiungReadingSlots([2, 3, 4, 5, 6]), access: null, equipment: {},
@@ -1623,8 +1624,8 @@ const localAdditionalAreas: Record<string, Area | Area[] | undefined> = {
     sources: ['https://library.hccc.gov.tw/sp.asp?ctNode=1025&mp=20&xItem=6890&xdurl=mp200ap%2Fbranch.asp'],
   },
   'plis-4f772c9702962d95b0f8': {
-    name: '閱覽區', kind: 'reading', seats: 32, slots: taoyuanReadingSlots('21:00'), access: null, equipment: {},
-    sources: ['https://www.typl.gov.tw/zh-tw/About/Introduce/029'],
+    name: '閱覽區', kind: 'reading', seats: 32, slots: taoyuanReadingSlots('21:00'), access: null, equipment: { wifi: true },
+    sources: ['https://www.typl.gov.tw/zh-tw/About/Introduce/029', iTaiwanHotspots],
   },
   'plis-793de43144ebd1a7578c': {
     name: '閱覽區', kind: 'reading', seats: 36,
@@ -2350,7 +2351,6 @@ const pudingOpening = 'https://news.tycg.gov.tw/News_Content.aspx?n=5016&s=19353
 const taoyuanOpeningHours = 'https://www.tycg.gov.tw/News_Content.aspx?n=97&s=1554331';
 const taoyuanSeatPortal = 'https://spaceme.typl.gov.tw/';
 const taoyuanSeatRules = 'https://www.typl.gov.tw/zh-tw/Reader/RegulationContent/6';
-const iTaiwanHotspots = 'https://itaiwan.gov.tw/ftp/upload/HotspotData/hotspotlist_tw.csv';
 const hsinchuNandaContact = 'https://dgservice.hccg.gov.tw/serviceNotice.do?id=1329&rule=guest';
 const hsinchuNandaOpening = 'https://www.cna.com.tw/postwrite/chi/448883';
 const hsinchuReadingOnly = new Set([
@@ -2780,6 +2780,15 @@ const taoyuanSeatSystem: Record<string, { url?: string; seats?: number; name?: s
 };
 
 const localStudyWifi: Record<string, string | undefined> = {
+  'plis-0d8617adcdaa013618d9': iTaiwanHotspots,
+  'plis-0670e73215c152add507': iTaiwanHotspots,
+  'plis-67ab5e6b0d8d6c9a2e25': iTaiwanHotspots,
+  'plis-e13b542aa05bf70e234a': iTaiwanHotspots,
+  'plis-d18f1f50681abea8ac93': iTaiwanHotspots,
+  'plis-917334d7cea0e59828e0': iTaiwanHotspots,
+  'plis-4f772c9702962d95b0f8': iTaiwanHotspots,
+  'plis-76fd541d0ef4efcbb6ab': iTaiwanHotspots,
+  'plis-f9aa2d362caa1f76eec4': iTaiwanHotspots,
   'plis-47d9eb53677ef9688a15': 'https://www.nlpi.edu.tw/StaticPage/internet-access',
   'plis-62eb0222ac5626717a13': iTaiwanHotspots,
   'plis-eec71326733024bf68f9': iTaiwanHotspots,
