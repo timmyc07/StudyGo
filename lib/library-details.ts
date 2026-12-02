@@ -1138,14 +1138,14 @@ const localAdditionalAreas: Record<string, Area | Area[] | undefined> = {
     sources: [newTaipeiHoursSource, 'https://www.library.ntpc.gov.tw/branch/libraryBranch/detail/8aa9646575074db0a99c641a5f029ddb?branchId=98439f27b16c43298a0f0c1a55373dde'],
   }],
   'plis-905b4e6153cd14ee8ad5': [{
-    name: '4 樓閱覽室', kind: 'reading', seats: 44, slots: null, access: null, equipment: {},
+    name: '4 樓閱覽室', kind: 'reading', seats: 44, slots: newTaipeiReadingSlots('17:00'), access: null, equipment: {},
     entryNote: '此室也供講座、研習及場地租借。',
     sources: ['https://www.library.ntpc.gov.tw/branch/libraryBranch/detail/8aa9646575074db0a99c641a5f029ddb?branchId=0d4af45bd6114740b224eceee40d4daf'],
   }, {
-    name: '4 樓樂齡學習資源區', kind: 'reading', seats: 10, slots: null, access: null, equipment: {},
+    name: '4 樓樂齡學習資源區', kind: 'reading', seats: 10, slots: newTaipeiReadingSlots('17:00'), access: null, equipment: {},
     sources: ['https://www.library.ntpc.gov.tw/branch/libraryBranch/detail/8aa9646575074db0a99c641a5f029ddb?branchId=0d4af45bd6114740b224eceee40d4daf'],
   }, {
-    name: '4 樓觀海區', kind: 'reading', seats: 14, slots: null, access: null, equipment: {},
+    name: '4 樓觀海區', kind: 'reading', seats: 14, slots: newTaipeiReadingSlots('17:00'), access: null, equipment: {},
     sources: ['https://www.library.ntpc.gov.tw/branch/libraryBranch/detail/8aa9646575074db0a99c641a5f029ddb?branchId=0d4af45bd6114740b224eceee40d4daf'],
   }],
   'plis-bb7748d0af74c7cc9180': {
@@ -1554,17 +1554,17 @@ const localAdditionalAreas: Record<string, Area | Area[] | undefined> = {
     equipment: {}, sources: ['https://www.library.ntpc.gov.tw/branch/libraryBranch/detail/8aa9646575074db0a99c641a5f029ddb?branchId=2ba325ce4a9a497faf1090779e598b2f'],
   }],
   'plis-5b5fc3a61599de8068a6': [{
-    name: '吧檯筆電區', kind: 'reading', seats: 14, slots: null, access: null,
+    name: '吧檯筆電區', kind: 'reading', seats: 14, slots: newTaipeiReadingSlots('21:00'), access: null,
     equipment: { laptop: true, wifi: true, outlet: true },
     sources: ['https://www.library.ntpc.gov.tw/branch/libraryBranch/detail/8aa9646575074db0a99c641a5f029ddb?branchId=1096d82768304ebf8d5a14a403a535e0'],
   }, {
-    name: '2 樓咖啡書香區', kind: 'reading', seats: 10, slots: null, access: null, equipment: {},
+    name: '2 樓咖啡書香區', kind: 'reading', seats: 10, slots: newTaipeiReadingSlots('21:00'), access: null, equipment: {},
     sources: ['https://www.library.ntpc.gov.tw/branch/libraryBranch/detail/8aa9646575074db0a99c641a5f029ddb?branchId=1096d82768304ebf8d5a14a403a535e0'],
   }],
   'plis-058be989d22b992c5b8a': [
     { name: '1 樓心靈處方閱讀專區', kind: 'reading', seats: 2, slots: newTaipeiReadingSlots('19:00'), access: null, equipment: {}, sources: [newTaipeiHoursSource, jinshanLibrary] },
     { name: '1 樓閱覽區', kind: 'reading', seats: 56, slots: newTaipeiReadingSlots('19:00'), access: null, equipment: {}, sources: [newTaipeiHoursSource, jinshanLibrary] },
-    { name: '1 樓資訊檢索與數位資源區筆電席', kind: 'reading', seats: 8, slots: null, access: null,
+    { name: '1 樓資訊檢索與數位資源區筆電席', kind: 'reading', seats: 8, slots: newTaipeiReadingSlots('19:00'), access: null,
       equipment: { laptop: true, outlet: true }, sources: [jinshanLibrary] },
   ],
   'plis-cbce401033404caad835': {
