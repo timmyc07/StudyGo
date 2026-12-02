@@ -161,6 +161,8 @@ const branchSeats: Record<string, { count?: number; name?: string; note?: string
     url: 'https://www.library.ntpc.gov.tw/branch/libraryBranch/detail/8aa9646575074db0a99c641a5f029ddb?branchId=88af75ac838f4c518e0b46e351323e78' },
   'plis-c91fb11bd56bbbfda65a': { name: '2 樓自修區', count: 24, wifi: true, laptopSeats: '自修區設有筆電使用區。館方列二樓閱覽室提供 Wi-Fi。館方樓層表列 24 席，分館簡介另列 38 席。',
     url: 'https://www.library.ntpc.gov.tw/branch/libraryBranch/detail/8aa9646575074db0a99c641a5f029ddb?branchId=37914dcbf04f454e91bad2aa085ef688' },
+  'plis-57ce48850b70b219cfa1': { note: '教室亦供講座與影片欣賞使用，活動期間請先確認自習座位。',
+    url: 'https://www.library.ntpc.gov.tw/branch/libraryBranch/detail/8aa9646575074db0a99c641a5f029ddb?branchId=8fec3684dcb7495e806ca992256af652' },
   'plis-49c73b57188489998e49': { name: '4 樓開放式景觀閱讀區',
     poweredSeats: '區內電腦及自修座位合計 26 席，提供插座供自備設備使用。',
     url: 'https://www.library.ntpc.gov.tw/branch/libraryBranch/detail/8aa9646575074db0a99c641a5f029ddb?branchId=707cf3fbd7b549aab651bee868612fb1' },

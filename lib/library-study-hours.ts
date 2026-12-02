@@ -29,6 +29,8 @@ const studyHours: Record<string, StudyHours | undefined> = {
     url: 'https://plisnet.nlpi.edu.tw/Frontend/LibraryFamily/LibraryDetail?LIID=Lib0000101' },
   'plis-8c917529e3822d3a0ece': { name: '4 樓多功能教室（自修室）', ranges: newTaipeiEvening,
     url: 'https://plisnet.nlpi.edu.tw/Frontend/LibraryFamily/LibraryDetail?LIID=Lib0000102' },
+  'plis-57ce48850b70b219cfa1': { name: '2 樓多功能教室（自習）', ranges: [['0123456', '08:30', '17:00']],
+    url: 'https://plisnet.nlpi.edu.tw/Frontend/LibraryFamily/LibraryDetail?LIID=Lib0000072' },
   'plis-49c73b57188489998e49': { name: '4 樓開放式景觀閱讀區', ranges: newTaipeiEvening,
     url: 'https://plisnet.nlpi.edu.tw/Frontend/LibraryFamily/LibraryDetail?LIID=Lib0000068' },
   'plis-e1f47e046250c8795b4f': { name: '5 樓自修室', ranges: newTaipeiEvening, url: newTaipeiHoursUrl },
