@@ -1245,6 +1245,16 @@ const localAdditionalAreas: Record<string, Area | Area[] | undefined> = {
     entryNote: '另有 10 席兒童座位。',
     sources: [newTaipeiReadingRule, newTaipeiHoursSource, 'https://www.library.ntpc.gov.tw/branch/libraryBranch/detail/8aa9646575074db0a99c641a5f029ddb?branchId=3e47ccfc8da94afea87f97e66f0e566e'],
   },
+  'plis-85f7a6ce9e0a4091966e': {
+    name: '3 樓書香咖啡區', kind: 'reading', slots: newTaipeiReadingSlots('19:00'), access: null,
+    equipment: { laptop: true, outlet: true }, entryNote: '吧檯桌提供電源及 USB 插座，可使用筆電或平板。',
+    sources: [newTaipeiReadingRule, newTaipeiHoursSource, 'https://www.library.ntpc.gov.tw/branch/libraryBranch/detail/8aa9646575074db0a99c641a5f029ddb?branchId=6f4d0b6a06ea4e1dab0224428eaf4052'],
+  },
+  'plis-8dca4ce01e0cbd22d089': {
+    name: '3 樓一般閱覽區', kind: 'reading', slots: newTaipeiReadingSlots('21:00'), access: null,
+    equipment: { laptop: true },
+    sources: [newTaipeiReadingRule, newTaipeiHoursSource, 'https://www.library.ntpc.gov.tw/branch/libraryBranch/detail/8aa9646575074db0a99c641a5f029ddb?branchId=bf4bb431f2664f10bae45978b4832954'],
+  },
   'plis-6795e066a4aada80de3b': [{
     name: '2 樓期刊閱報區', kind: 'reading', seats: 36, slots: newTaipeiReadingSlots('17:00'), access: null, equipment: { laptop: true },
     sources: [newTaipeiReadingRule, newTaipeiHoursSource, 'https://www.library.ntpc.gov.tw/branch/libraryBranch/detail/8aa9646575074db0a99c641a5f029ddb?branchId=98439f27b16c43298a0f0c1a55373dde'],
@@ -2838,6 +2848,7 @@ const taoyuanWalkInStudyRooms = new Set([
 ]);
 
 const newTaipeiStudySeats: Record<string, { branchId: string; seats: number; name?: string } | undefined> = {
+  'plis-85f7a6ce9e0a4091966e': { branchId: '6f4d0b6a06ea4e1dab0224428eaf4052', seats: 32 },
   'plis-8616f8eb019058a7080c': { branchId: '7ce26c583dfd45f896e4f02548c888f5', seats: 48, name: '2 樓自修閱覽區' },
   'plis-7f3cdf1da9a944e5be08': { branchId: '0770f83e977c4c0997b0b467783e314c', seats: 52, name: '3 樓自修室' },
   'plis-2f3bedb51e2b23a23a59': { branchId: 'f421a1684d454905b28688325bf5815f', seats: 38, name: '自修區' },

@@ -215,7 +215,14 @@ test('專室時段採館方資料，施工閉館可排除查詢', () => {
   assert.equal(gukeng.studyRoom, false);
   assert.equal(gukeng.areas.length, 3);
   assert(gukeng.areas.every(({ kind, slots, equipment }) => kind === 'reading' && slots?.length === 6 && equipment.outlet === false));
-  assert.equal(scheduled.length, 325);
+  assert.equal(scheduled.length, 327);
+  const shuangxi = libraries.find(({ id }) => id === 'plis-85f7a6ce9e0a4091966e')!;
+  const shuangxiStudy = shuangxi.areas.find(({ kind }) => kind === 'study')!;
+  const shuangxiCafe = shuangxi.areas.find(({ kind }) => kind === 'reading')!;
+  assert.equal(shuangxiStudy.seats, 32);
+  assert.equal(shuangxiStudy.equipment.outlet, undefined);
+  assert.equal(shuangxiCafe.equipment.outlet, true);
+  assert.equal(shuangxiCafe.slots?.find(({ day }) => day === 6)?.end, minutes('19:00'));
   const zhonglun = libraries.find(({ id }) => id === 'plis-c326876c7e0206c1aba1')!;
   const study = zhonglun.areas.find(({ name }) => name === '10 樓自修區')!;
   assert.equal(study.access, 'walk-in');
