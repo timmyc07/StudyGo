@@ -1109,6 +1109,15 @@ const taimaliRules = 'https://www.taimali.gov.tw/home/index.php/2020-04-16-07-15
 const taimaliReadingSlots = libraryStudyHours('plis-949d8708d5597baaf12e')!.slots;
 const taoyuanCultureWifi = 'https://culture.tycg.gov.tw/News_Content.aspx?n=11129&s=1470563';
 const localAdditionalAreas: Record<string, Area | Area[] | undefined> = {
+  'plis-e05db638ff1f09f7be82': {
+    name: '1 樓期刊報紙區', kind: 'reading', access: 'walk-in', equipment: {},
+    slots: [0, 2, 3, 4, 5, 6].map(day => ({
+      day, start: minutes('08:30'), end: minutes(day === 0 || day === 6 ? '17:00' : '20:00'),
+    })),
+    entryNote: '開館時間可入館閱覽，座位供閱讀館藏，不開放自修。',
+    sources: ['https://www.chcg.gov.tw/TSO/fuxing/07other/main.aspx?main_id=1505',
+      'https://www.chcg.gov.tw/TSO/getFile.aspx?did=1505&dir=fuxing&file=1&file_id=502038&type=3'],
+  },
   'plis-f69821d5ca7dbea81296': {
     name: '期刊書報區', kind: 'reading', access: null, equipment: { wifi: true },
     slots: [0, 3, 4, 5, 6].map(day => ({
@@ -3239,7 +3248,8 @@ function localStudyRoom(id: string, area: Area): Area {
   const changhuaMain = id === 'plis-b19f4a632868ac1ed335';
   if (changhuaMain || id === 'plis-f935063eced556c94ad8') {
     return { ...area, seats: changhuaMain ? 70 : 38, access: 'card', regionalCard: 'changhua',
-      entryNote: '持彰化縣公共圖書館個人借閱證線上預約或現場登記，須於時段開始後 30 分鐘內刷證報到。',
+      entryNote: '持彰化縣公共圖書館個人借閱證線上預約或現場登記，須於時段開始後 30 分鐘內刷證報到。'
+        + (changhuaMain ? '可預約含當日在內 8 天的座位，每次以半小時為單位。暫時離席以 1 小時為限，提前離館請在系統結束使用。請勿自行接用自習室電源，臨時充電請洽館員。' : ''),
       reservation: 'https://ireserve.toread.bocach.gov.tw/sm/home_web.do',
       sources: [...area.sources, changhuaMain ? 'https://lib.bocach.gov.tw/cp.aspx?n=933'
         : 'https://www.chcg.gov.tw/TSO/tianzhong/04bulletin/bulletin02_con.aspx?bull_id=392826'] };
