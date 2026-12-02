@@ -8,6 +8,7 @@ export const regionalCards = {
   keelung: '基隆市圖個人借閱證', taoyuan: '桃園市圖個人借閱證或市民卡',
   tainan: '臺南市公共圖書館借閱證',
   changhua: '彰化縣公共圖書館個人借閱證',
+  miaoli: '苗栗縣公共圖書館借書證',
   hsinchuCity: '新竹市圖書館借閱證',
   taitung: '臺東縣公共圖書館借閱證',
 };

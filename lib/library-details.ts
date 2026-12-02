@@ -3119,8 +3119,12 @@ function localStudyRoom(id: string, area: Area): Area {
         'https://hcplibrary.hchcc.gov.tw/wSite/ct?ctNode=4302&mp=1&xItem=8085'] };
   }
   if (id === 'plis-703e62be51f0cd3f7e93') {
-    return { ...area, entryNote: '自 2026 年 6 月 1 日起，國定假日 08:00–20:00 開放。',
-      sources: [...area.sources, 'https://mlc.edu.tw/System/mainedu/News/Detail.php?ID=53723'] };
+    return { ...area, access: 'card', regionalCard: 'miaoli', reservation: 'https://spaceme.miaoli.gov.tw',
+      equipment: { ...area.equipment, laptop: true, wifi: true },
+      entryNote: '可線上預約或現場登記，持苗栗縣公共圖書館借書證刷卡進出。使用筆電或平板學習可登記數位學習區。自 2026 年 6 月 1 日起，國定假日 08:00–20:00 開放。',
+      sources: [...area.sources, 'https://mlc.edu.tw/System/mainedu/News/Detail.php?ID=53723',
+        'https://spaceme.miaoli.gov.tw', 'https://newsday.tw/news/40537',
+        'https://www.nlpi.edu.tw/JournalDetailC003313.aspx?Cond=b8927dea-61bd-46f2-bcdf-e81d91f4c515'] };
   }
   if (id === 'plis-838b908932f56e7b1d22') {
     return { ...area, name: '1 樓自修區',
