@@ -2676,6 +2676,18 @@ export function withLibraryDetail<T extends Library>(library: T, detail: Library
       equipment: { ...localArea.equipment, laptop: true, outlet: true },
       sources: [...sources, taipeiReadingRules] });
   }
+  if (library.id === 'plis-f935063eced556c94ad8') {
+    const sources = [...localArea.sources,
+      'https://town.chcg.gov.tw/files/119_20240305092659644_1130305-田中鎮立圖書館閱覽規定-1130003522簽-確定.pdf#page=8'];
+    studyAreas[0] = { ...localArea, equipment: { ...localArea.equipment, laptop: false, outlet: false }, sources };
+    studyAreas.push({ ...localArea, kind: 'reading', name: '青少年專區筆電使用區', seats: 10,
+      equipment: { laptop: true, outlet: false },
+      slots: [0, 2, 3, 4, 5, 6].map((day) => ({
+        day, start: minutes('08:30'), end: minutes(day === 0 || day === 6 ? '16:30' : '18:30'),
+      })),
+      entryNote: localArea.entryNote + ' 筆電、平板與電子書閱讀器可在此使用。需充電請至服務台，每次以 30 分鐘為原則。',
+      sources: [...sources, 'https://www.chcg.gov.tw/TSO/getFile.aspx?did=392826&dir=tianzhong&file=2&file_id=466358&type=1'] });
+  }
   const studyRoom = Boolean(study || local?.studyRoom || listed || taipeiArea || tainanArea || kaohsiungArea || nclReport?.studyRoom);
   const calendar = libraryCalendar(library);
   const serviceUpdate = serviceUpdates[library.id];
