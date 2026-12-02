@@ -655,8 +655,19 @@ export function libraryCalendar(library: Library): Pick<Library, 'calendarYears'
     };
   }
   if (library.id === 'plis-f69821d5ca7dbea81296') {
-    return { closures: closureDates(2026, 'https://tkcc.tnc.gov.tw/ActivityInfoDetailC002100.aspx?Cond=a6b19fec-3a2a-4f47-b4c1-81a93d742595',
-      ['11-28'], '選舉日休館') };
+    const notice = 'https://tkcc.tnc.gov.tw/ActivitiesDetailC001100.aspx?Cond=';
+    return { closures: [
+      { from: '2026-02-15', until: '2026-02-21', reason: '春節休館', url: notice + '21046c11-d774-4203-a412-f76327a25b32' },
+      { from: '2026-04-04', until: '2026-04-07', reason: '清明連假及例行休館', url: notice + 'dc6bff3c-5469-4657-af40-7797a9278350' },
+      ...closureDates(2026, notice + 'afa57a61-6271-4559-b287-fae8395b573f', ['06-19'], '端午節休館'),
+      ...closureDates(2026, notice + '913d02b3-596a-43a3-b647-6567032a6dc6', ['06-26'], '鋒面強降雨休館'),
+      ...closureDates(2026, notice + '4496c12f-07ca-4641-8e17-ed79436563cf', ['07-11'], '巴威颱風休館'),
+      ...closureDates(2026, notice + '81c3146e-1b85-460a-8364-ebea6bbd0755', ['09-25'], '中秋節休館'),
+      ...closureDates(2026, notice + '97798d09-9a7e-4355-bfb7-053e273b5ea1', ['10-10'], '國慶日圖書館休館'),
+      ...closureDates(2026, notice + '9e44f84d-aaf5-4764-bc6a-d7f49b6bd3e1', ['10-23'], '薔琵颱風休館'),
+      ...closureDates(2026, 'https://tkcc.tnc.gov.tw/ActivityInfoDetailC002100.aspx?Cond=a6b19fec-3a2a-4f47-b4c1-81a93d742595',
+        ['11-28'], '選舉日休館'),
+    ] };
   }
   if (library.id === 'plis-f84b77b25e9ffc2013e9') {
     return { calendarYears: [2026], closures: [
