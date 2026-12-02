@@ -404,6 +404,9 @@ const studyHours: Record<string, StudyHours | undefined> = {
   'plis-1d5bc6bb745d6ead49e9': {
     name: '3 樓自修室', ranges: [['0123456', '08:00', '18:00']], url: 'https://www.chunan.gov.tw/cp.aspx?n=11120',
   },
+  'plis-708a19a863b754e58e04': {
+    name: '2 樓自修室', ranges: [], url: 'https://www.nlpi.edu.tw/FileDownload/LibraryPublication/20160316092629055547.pdf',
+  },
   'plis-79a601480d722cb58344': {
     name: '2 樓自修室', ranges: [['0123456', '08:00', '21:00']], url: 'https://www.chunan.gov.tw/cp.aspx?n=4539',
   },
