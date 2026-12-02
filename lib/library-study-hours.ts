@@ -10,6 +10,17 @@ const hsinchuLate: WeeklyRange[] = [['2345', '09:00', '21:00'], ['06', '09:00', 
 
 // 館舍詳情明列的專室時段。各範圍以 0 至 6 代表週日至週六。
 const studyHours: Record<string, StudyHours | undefined> = {
+  'plis-eb3e95a67263e5cbf917': {
+    name: '2 樓自修室', ranges: [], url: 'https://bjgov.yunlin.gov.tw/cp.aspx?n=6174',
+  },
+  'plis-e9b3e2917254313b6d65': {
+    name: '3 樓自習區', ranges: [],
+    url: 'https://lib.ylccb.gov.tw/wSite/sp?ctNode=6218&mp=1&orgId=016&xdUrl=%2FwSite%2FApBlock%2FLibrary.jsp',
+  },
+  'plis-bdad3aa0558bd2be752e': {
+    name: '2 樓自修區', ranges: [],
+    url: 'https://lib.ylccb.gov.tw/wSite/sp?ctNode=6218&mp=1&orgId=011&xdUrl=%2FwSite%2FApBlock%2FLibrary.jsp',
+  },
   'plis-ebb42497618c005f1223': {
     name: '4 樓自修室', ranges: [['23456', '08:30', '21:00'], ['01', '08:30', '17:00']],
     url: 'https://newtaipei.travel/zh-tw/attractions/detail/400300',
