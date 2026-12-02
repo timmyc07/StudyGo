@@ -1224,6 +1224,11 @@ const localAdditionalAreas: Record<string, Area | Area[] | undefined> = {
     slots: [2, 3, 4, 5, 6].map((day) => ({ day, start: minutes('09:00'), end: minutes('17:00') })),
     sources: ['https://kllib.klcg.gov.tw/cp.aspx?n=7936', keelungLibraryPolicy],
   },
+  'plis-6566fcec4f46617d8ca2': ['1 樓成人閱覽室', '1 樓兒童閱覽室'].map((name): Area => ({
+    name, kind: 'reading', access: null, equipment: {},
+    slots: [1, 2, 3, 4, 5, 6].map((day) => ({ day, start: minutes('08:00'), end: minutes('17:30') })),
+    sources: ['https://plisnet.nlpi.edu.tw/Frontend/LibraryFamily/LibraryDetail?LIID=Lib0000465'],
+  })),
   'plis-7d3a7de84e59a626b045': ['2 樓閱讀室', '地下 1 樓閱讀室'].map((name): Area => ({
     name, kind: 'reading', access: null, equipment: {},
     slots: [

@@ -1,4 +1,7 @@
 {
+  "plis-a15a3416a31bab1b611b": {"address": "屏東縣長治鄉繁華路171號", "code": "L3472000", "studyRoom": false},
+  "plis-b43cab28e604fed1ad99": {"address": "屏東縣泰武鄉佳平村169號", "code": "L3479000", "studyRoom": false},
+  "plis-6566fcec4f46617d8ca2": {"address": "屏東縣春日鄉春日村春日路322號", "code": "L3495000", "studyRoom": false},
   "plis-efe674464e6fce8f380e": {"address": "花蓮縣花蓮市進豐街115號", "code": "L3518001", "studyRoom": false},
   "plis-2b1932820682ee253f7e": {"address": "花蓮縣花蓮市中順街77號4樓", "code": "L3518002", "studyRoom": false},
   "plis-c601d6fcc4e455f93f93": {"address": "花蓮縣壽豐鄉壽豐村壽山路62號", "code": "L3523000", "studyRoom": true},
