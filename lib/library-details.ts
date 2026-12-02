@@ -2819,7 +2819,12 @@ function localStudyRoom(id: string, area: Area): Area {
     }], sources: [...area.sources, yuminCleaning] };
   }
   if (id === 'plis-05da96e29ca78b9de81a') {
-    return { ...area, name: '2 樓 K 書中心' };
+    return { ...area, name: '2 樓 K 書中心', access: 'walk-in',
+      slots: [2, 3, 4, 5, 6].map((day) => ({ day, start: minutes('09:00'), end: minutes('17:00') })),
+      entryNote: '館內閱覽免借書證。區公所的二樓問答列 08:00 開放，館舍公告列 09:00，09:00 前到館請先確認。',
+      sources: [...area.sources, fuxingLibraryServices,
+        'https://www.fuxing.tycg.gov.tw/News_Content.aspx?n=7118&s=1469556&sms=11763',
+        'https://www.fuxing.tycg.gov.tw/News_Content.aspx?n=7118&s=1469549'] };
   }
   if (id === 'plis-a382f4004c63510e6b53') {
     return { ...area, name: '2 樓自修室',
