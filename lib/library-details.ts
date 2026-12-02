@@ -2986,6 +2986,11 @@ function localStudyRoom(id: string, area: Area): Area {
   if (id === 'plis-9bee8536cf45c910547b') {
     return { ...area, entryNote: '研習教室供自修及研習課程使用。' };
   }
+  if (id === 'plis-24c304d8d8fc5bc58ab9') {
+    const rules = serviceUpdates[id]!;
+    return { ...area, access: 'walk-in', equipment: { ...area.equipment, laptop: true },
+      entryNote: rules.note, sources: [...area.sources, rules.url] };
+  }
   if (id === 'plis-5c096392579b74bd371a') {
     return { ...area, name: '2 樓右側閱覽室', entryNote: '閱覽室供讀者進修，也作為藝文活動場地。',
       sources: [...area.sources, 'https://jiaosi.e-land.gov.tw/cp.aspx?n=7775&s=2682'] };
