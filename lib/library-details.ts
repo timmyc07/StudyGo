@@ -116,6 +116,8 @@ const buildingClosures: Record<string, Library['closures'][number] | undefined> 
 const xinyuanUrl = 'https://www.cultural.pthg.gov.tw/library/cp.aspx?n=CDFE6D1C65C796B9&s=EBBCF8C0C79D379A';
 const minxiongRenovation = 'https://www.cycab.gov.tw/wSite/ct?ctNode=5231&mp=1&xItem=13575';
 const xinyuanHours = '週二至週日 08:00–12:00、13:00–17:00。週一、國定假日及每月最後一個星期四休館。';
+const jinhuHoursUrl = 'https://cabkc.kinmen.gov.tw/information?uid=9&pid=24';
+const jinningHoursUrl = 'https://cabkc.kinmen.gov.tw/information?uid=9&pid=23';
 const kinmenCollectionPolicy = 'https://isp.ncl.edu.tw/files/file_pool/1/0O065604454792753757/金門縣公共圖書館館藏發展政策.pdf';
 const jinshaReopening = 'https://www.kinmen.gov.tw/News_Content2.aspx?n=98E3CA7358C89100&s=CFD61B662D63D7C9&sms=BF7D6D478B935644';
 const nantouEarlyReading = 'https://www.nthcc.gov.tw/A7_1/content/31020';
@@ -1254,7 +1256,11 @@ const localAdditionalAreas: Record<string, Area | Area[] | undefined> = {
     sources: ['https://library.hccc.gov.tw/sp.asp?ctNode=1025&mp=20&xItem=6902&xdurl=mp200ap%2Fbranch.asp'],
   },
   'plis-f17aae2dc318faaa5ad4': {
-    name: '2 樓個人閱讀區', kind: 'reading', slots: null, access: null, equipment: {},
+    name: '2 樓個人閱讀區', kind: 'reading', access: null, equipment: {},
+    slots: [0, 2, 3, 4, 5, 6].flatMap((day) => [
+      { day, start: minutes('08:00'), end: minutes('12:00') },
+      { day, start: minutes('13:30'), end: minutes('17:30') },
+    ]),
     entryNote: '供民眾閱讀館藏及自修。',
     sources: ['https://www.phlib.nat.gov.tw/wSite/sp?ctNode=6223&mp=1&orgId=009&xdUrl=%2FwSite%2FApBlock%2FLibrary.jsp'],
   },
@@ -1577,10 +1583,14 @@ const localAdditionalAreas: Record<string, Area | Area[] | undefined> = {
       equipment: { laptop: true, outlet: true }, sources: [jinshanLibrary] },
   ],
   'plis-cbce401033404caad835': {
-    name: '2 樓閱覽室', kind: 'reading', slots: null, access: null, equipment: {}, sources: [kinmenCollectionPolicy],
+    name: '2 樓閱覽室', kind: 'reading', access: null, equipment: {},
+    slots: Array.from({ length: 7 }, (_, day) => ({ day, start: minutes('08:00'), end: minutes('21:30') })),
+    sources: [kinmenCollectionPolicy, jinhuHoursUrl],
   },
   'plis-722d54fbc98c7dc13cc0': {
-    name: '1 樓開放式閱讀室', kind: 'reading', slots: null, access: null, equipment: {}, sources: [kinmenCollectionPolicy],
+    name: '1 樓開放式閱讀室', kind: 'reading', access: null, equipment: {},
+    slots: [0, 2, 3, 4, 5, 6].map((day) => ({ day, start: minutes('08:00'), end: minutes('18:00') })),
+    sources: [kinmenCollectionPolicy, jinningHoursUrl],
   },
 };
 const newTaipeiEquipmentWork = {
@@ -1848,6 +1858,14 @@ const keelungExtendedHours = {
   supersedesDirectory: true,
 } as const;
 const localHours: Record<string, { url: string; hours: string; studyRoom?: boolean; supersedesDirectory?: true } | undefined> = {
+  'plis-cbce401033404caad835': {
+    url: jinhuHoursUrl, hours: '週一至週日 08:00–21:30，中午不休館。國定假日及民俗節日休館。',
+    supersedesDirectory: true,
+  },
+  'plis-722d54fbc98c7dc13cc0': {
+    url: jinningHoursUrl, hours: '週二至週日 08:00–18:00。週一、民族節慶、元旦及雙十節休館。',
+    supersedesDirectory: true,
+  },
   'plis-ebb42497618c005f1223': {
     hours: '週二至週六 08:30–21:00，週日、週一 08:30–17:00。1 樓及 4 樓自修室閉館後不開放夜讀。',
     supersedesDirectory: true, url: 'https://newtaipei.travel/zh-tw/attractions/detail/400300',
