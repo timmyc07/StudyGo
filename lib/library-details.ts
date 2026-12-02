@@ -1087,6 +1087,18 @@ const taimaliRules = 'https://www.taimali.gov.tw/home/index.php/2020-04-16-07-15
 const taimaliReadingSlots = libraryStudyHours('plis-949d8708d5597baaf12e')!.slots;
 const taoyuanCultureWifi = 'https://culture.tycg.gov.tw/News_Content.aspx?n=11129&s=1470563';
 const localAdditionalAreas: Record<string, Area | Area[] | undefined> = {
+  'plis-34e3306f3ab833c97a42': {
+    name: '3 樓筆記型電腦區', kind: 'reading', access: null, slots: taoyuanReadingSlots('21:00'),
+    equipment: { laptop: true }, sources: ['https://www.typl.gov.tw/zh-tw/About/Introduce/043'],
+  },
+  'plis-6a9da03cdd3715adb30c': {
+    name: '2、3 樓無線上網筆電區', kind: 'reading', access: null, slots: taoyuanReadingSlots('21:00'),
+    equipment: { laptop: true, wifi: true }, sources: ['https://www.typl.gov.tw/zh-tw/About/Introduce/042'],
+  },
+  'plis-07c47313a8f5b473d2bf': {
+    name: '3 樓無線上網筆電區', kind: 'reading', access: null, slots: taoyuanReadingSlots('21:00'),
+    equipment: { laptop: true, wifi: true }, sources: ['https://www.typl.gov.tw/zh-tw/About/Introduce/028'],
+  },
   'plis-112e55434de56841e873': {
     name: '4 樓閱覽室', kind: 'reading', access: null, slots: taoyuanReadingSlots('21:00'), equipment: { wifi: true },
     sources: ['https://www.typl.gov.tw/zh-tw/About/Introduce/051', taoyuanCultureWifi],
@@ -2323,6 +2335,7 @@ const taoyuanReadingSeatNote = '每人限一席，請勿佔位。館方可於開
 const taoyuanStudyRulesToVerify = new Set([
   'plis-62eb0222ac5626717a13', 'plis-07c47313a8f5b473d2bf', 'plis-5f74f02b42c06b3fc9d9',
   'plis-62af35b79d7d88c393d7', 'plis-6a9da03cdd3715adb30c', 'plis-bb78c5df4d9aa277ab1c',
+  'plis-34e3306f3ab833c97a42',
 ]);
 
 export function withAnnouncedLibraries(libraries: (Library & { city: string })[]) {
