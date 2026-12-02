@@ -10,6 +10,7 @@ import nclStudyRooms from './ncl-study-rooms.json' with { type: 'json' };
 export type LibraryDetail = { url: string; address: string; hours?: string; facilities?: string[] };
 
 const hsinchuCountyRules = 'https://hcplibrary.hchcc.gov.tw/wSite/ct?CPType=&ctNode=4303&mp=1&xItem=10646';
+const hsinchuReadingSeatNote = '讀者自行入座，離席超過一小時，館方可將座位釋出。未滿六歲的兒童須由家長陪同。';
 const wanluanTemporaryClosure = 'https://www.globgov.com/TW/Wanluan/1414151405576012/萬巒圖書館-暨萬巒Doc';
 const wanrongTemporaryService = 'https://www.wanrung.gov.tw/News_Content.aspx?n=11750&s=209430';
 const ruisuiTemporaryService = 'https://www.juisui.gov.tw/News_Content.aspx?n=3419&s=204355';
@@ -1552,8 +1553,8 @@ const localAdditionalAreas: Record<string, Area | Area[] | undefined> = {
     sources: ['https://lib.bocach.gov.tw/cp.aspx?n=1218'],
   },
   'plis-946f82daf9ca97d241ba': {
-    name: '地下室閱覽區', kind: 'reading', seats: 40, slots: null, access: null, equipment: {},
-    sources: ['https://hcplibrary.hchcc.gov.tw/wSite/sp?idPath=4292_4295&mp=1&orgId=010&xdUrl=%2FwSite%2FApBlock%2FLibrary.jsp'],
+    name: '地下室閱覽區', kind: 'reading', seats: 40, slots: null, access: 'walk-in', equipment: {},
+    entryNote: hsinchuReadingSeatNote, sources: [hsinchuCountyRules, 'https://hcplibrary.hchcc.gov.tw/wSite/sp?idPath=4292_4295&mp=1&orgId=010&xdUrl=%2FwSite%2FApBlock%2FLibrary.jsp'],
   },
   'plis-898020f5dd3a533a9ee3': {
     name: '臨時館閱覽區', kind: 'reading', seats: 50, slots: null, access: null, equipment: {},
@@ -1616,14 +1617,14 @@ const localAdditionalAreas: Record<string, Area | Area[] | undefined> = {
     sources: ['https://www.nthcc.gov.tw/A7_2/content/127'],
   },
   'plis-cf8f59d429a9ca2188f7': {
-    name: '1 樓閱覽區', kind: 'reading', seats: 36, slots: null, access: null,
-    equipment: {}, sources: [qionglinLibrary],
+    name: '1 樓閱覽區', kind: 'reading', seats: 36, slots: null, access: 'walk-in',
+    equipment: {}, entryNote: hsinchuReadingSeatNote, sources: [hsinchuCountyRules, qionglinLibrary],
   },
   'plis-0d08a9f889b9abeca093': {
     name: '2 至 3 樓閱覽區', kind: 'reading', seats: 240,
     slots: [0, 2, 3, 4, 5, 6].map((day) => ({ day, start: minutes('08:00'), end: minutes('17:00') })),
-    access: null, equipment: {},
-    sources: ['https://hcplibrary.hchcc.gov.tw/wSite/sp?orgId=006&xdUrl=%2FwSite%2FApBlock%2FLibrary.jsp'],
+    access: 'walk-in', equipment: {},
+    entryNote: hsinchuReadingSeatNote, sources: [hsinchuCountyRules, 'https://hcplibrary.hchcc.gov.tw/wSite/sp?orgId=006&xdUrl=%2FwSite%2FApBlock%2FLibrary.jsp'],
   },
   'plis-e9169e5ae78a7cac791b': {
     name: '3 樓一般閱覽區', kind: 'reading', seats: 49, slots: taipeiStandardSlots, access: 'walk-in',
