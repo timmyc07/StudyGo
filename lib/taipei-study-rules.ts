@@ -20,7 +20,7 @@ const taipeiStudyWifi = new Set([
   'plis-e0e7f601f41ffc98e2aa', 'plis-9f8e62981180e7c9a7d3', 'plis-e3287dc94a64c9288833',
 ]);
 const newTaipeiRule = 'https://www.library.ntpc.gov.tw/singlehtml/e81f432c17614ea4b732e114c365e29b?cntId=26b1530a3e724f44892b6cb0c7c7c5ed';
-const newTaipeiReadingRule = 'https://www.library.ntpc.gov.tw/singlehtml/e81f432c17614ea4b732e114c365e29b?cntId=d52799f735b74dafbb11ecb8b87a4360';
+export const newTaipeiReadingRule = 'https://www.library.ntpc.gov.tw/singlehtml/e81f432c17614ea4b732e114c365e29b?cntId=d52799f735b74dafbb11ecb8b87a4360';
 export const linkouFifthFloorClosure: Closure = {
   from: '2026-10-12', until: '2026-11-14', reason: '5 樓空調汰換暫停開放，11 月 15 日提前恢復。',
   url: 'https://www.library.ntpc.gov.tw/singlehtml/Info?cntId=b47b17fa993d4cd29cc8d73f72d5d085',
