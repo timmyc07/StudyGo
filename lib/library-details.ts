@@ -1062,7 +1062,17 @@ function newTaipeiReadingSlots(tuesdayToSaturdayEnd: string) {
 const keelungLibraryPolicy = 'https://isp.ncl.edu.tw/files/file_pool/1/0N145526053482078305/基隆市公共圖書館政策白皮書.pdf';
 const taipeiReadingHours = 'https://tpml.gov.taipei/cp.aspx?n=141EFA8D46038957';
 const taipeiLaptopRule = 'https://www-ws.gov.taipei/001/Upload/430/relfile/37517/7096240/67641781-eb0d-42fc-a498-80f398a77130.pdf';
+const shixianSeatPortal = 'https://spaceme.chiayi.gov.tw/';
+const chiayiSeatManual = 'https://isp.ncl.edu.tw/files/file_pool/1/0N145569301248677644/嘉義市圖書館工作手冊(11012).pdf';
+const shixianBranch = 'https://library.chiayi.gov.tw/wSite/sp?xdUrl=/wSite/ApBlock/Library.jsp&orgId=003&mp=1&idPath=5217_5222_5236';
 const localAdditionalAreas: Record<string, Area | Area[] | undefined> = {
+  'plis-34ea4e3647b8191ffef9': {
+    name: '2 樓期刊室無線上網區', kind: 'reading', seats: 8, access: 'card',
+    slots: libraryStudyHours('plis-34ea4e3647b8191ffef9')!.slots,
+    equipment: { laptop: true, wifi: true }, reservation: shixianSeatPortal,
+    entryNote: '自備筆電或平板。預約後請持本人借閱證至 1 樓流通櫃台確認，每人每日最多使用 4 小時。',
+    sources: [shixianBranch, chiayiSeatManual, shixianSeatPortal],
+  },
   'plis-89ca1a138e029a9ff0be': {
     name: '3 樓筆記型電腦區', kind: 'reading', slots: null, access: null,
     equipment: { laptop: true, outlet: true, wifi: true },
@@ -1836,7 +1846,7 @@ const localHours: Record<string, { url: string; hours: string; studyRoom?: boole
   },
   'plis-34ea4e3647b8191ffef9': {
     supersedesDirectory: true,
-    url: 'https://library.chiayi.gov.tw/wSite/sp?xdUrl=/wSite/ApBlock/Library.jsp&orgId=003&mp=1&idPath=5217_5222_5236',
+    url: shixianBranch,
     hours: '期刊室、普通閱覽室週二至週六 09:00–20:00，週日 09:00–17:00。兒童閱覽室、書庫週二、週三及週日 09:00–17:00，週四至週六 09:00–20:00。週一、國定假日及選舉日休館。',
   },
   'plis-f5b5d0c2ee6ce8477832': {
@@ -2540,6 +2550,11 @@ const newTaipeiStudySeats: Record<string, { branchId: string; seats: number; nam
 };
 
 function localStudyRoom(id: string, area: Area): Area {
+  if (id === 'plis-34ea4e3647b8191ffef9') {
+    return { ...area, name: '2 樓普通閱覽室', seats: 87, access: 'card', reservation: shixianSeatPortal,
+      entryNote: '可現場登記或線上預約，持本人借閱證感應入座。',
+      sources: [...area.sources, chiayiSeatManual, shixianSeatPortal] };
+  }
   if (id === 'plis-6795e066a4aada80de3b') return { ...area, seats: 18 };
   if (id === 'plis-a84767f448c8fd5408a7') return { ...area, unconfirmedWeekdays: [0] };
   if (id === 'plis-bfff639f154e1c065ad1') {

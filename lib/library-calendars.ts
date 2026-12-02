@@ -402,6 +402,14 @@ export function libraryCalendar(library: Library): Pick<Library, 'calendarYears'
         url: 'https://hcplibrary.hchcc.gov.tw/wSite/ct?ctNode=4293&mp=1&xItem=11089' },
     ] };
   }
+  if (library.id === 'plis-34ea4e3647b8191ffef9') {
+    const url = 'https://library.chiayi.gov.tw/wSite/sp?xdUrl=/wSite/ApBlock/Library.jsp&orgId=003&mp=1&idPath=5217_5222_5236';
+    return { closures: [
+      ...closureDates(2026, electionClosureRules[library.id], ['11-28'], '選舉日休館'),
+      ...closureDates(2026, url, ['12-07', '12-14', '12-21', '12-28'], '週一休館'),
+      ...closureDates(2026, url, ['12-25'], '行憲紀念日休館'),
+    ] };
+  }
   const electionClosureRule = electionClosureRules[library.id];
   const newYearRule = ['plis-fe9c622fb1bdd5279ec1', 'plis-0f447bbe2c470b97e41a'].includes(library.id)
     ? electionClosureRule
