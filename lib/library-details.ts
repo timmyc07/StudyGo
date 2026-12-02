@@ -1087,6 +1087,8 @@ const yuliLibrary = 'https://www.hlyl.gov.tw/cl.aspx?n=20261';
 const yuliReadingRules = 'https://www.hlyl.gov.tw/cl.aspx?n=21246';
 const fuyingConstruction = 'https://www.library.ntpc.gov.tw/singlehtml/Info?cntId=1da385d409b34035a99acb2ca0a6237a';
 const newTaipeiHoursSource = 'https://www.library.ntpc.gov.tw/singlehtml/be937c4bcb74427ca3d3c8fd5b4704b9';
+const taoyuanReadingCardFaq = 'https://www.fuxing.tycg.gov.tw/News_Content.aspx?n=7118&s=1469549';
+
 function newTaipeiReadingSlots(tuesdayToSaturdayEnd: string) {
   return Array.from({ length: 7 }, (_, day) => ({
     day, start: minutes('08:30'), end: minutes(day <= 1 ? '17:00' : tuesdayToSaturdayEnd),
@@ -1160,16 +1162,16 @@ const localAdditionalAreas: Record<string, Area | Area[] | undefined> = {
       'https://ws.yunlin.gov.tw/Download.ashx?n=MTExMDMzMeeZvOaWh1%2Fkv67mraPjgIzpm7LmnpfnuKPlj6TlnZHphInnq4vlnJbmm7jppKjplrHopr3opo%2FlrprjgI3pg6jliIbopo%2FlrpoucGRm&u=LzAwMS9VcGxvYWQvNTE4L3JlbGZpbGUvMTQ3NzkvMzgzNTkyL2VhYjY2YTdkLTU2MGItNDM4Ny04ZTNhLWNjNWNhNjE1M2I1NS5wZGY%3D'],
   })),
   'plis-34e3306f3ab833c97a42': {
-    name: '3 樓筆記型電腦區', kind: 'reading', access: null, slots: taoyuanReadingSlots('21:00'),
-    equipment: { laptop: true }, sources: ['https://www.typl.gov.tw/zh-tw/About/Introduce/043'],
+    name: '3 樓筆記型電腦區', kind: 'reading', access: 'walk-in', slots: taoyuanReadingSlots('21:00'),
+    equipment: { laptop: true }, sources: [taoyuanReadingCardFaq, 'https://www.typl.gov.tw/zh-tw/About/Introduce/043'],
   },
   'plis-6a9da03cdd3715adb30c': {
-    name: '2、3 樓無線上網筆電區', kind: 'reading', access: null, slots: taoyuanReadingSlots('21:00'),
-    equipment: { laptop: true, wifi: true }, sources: ['https://www.typl.gov.tw/zh-tw/About/Introduce/042'],
+    name: '2、3 樓無線上網筆電區', kind: 'reading', access: 'walk-in', slots: taoyuanReadingSlots('21:00'),
+    equipment: { laptop: true, wifi: true }, sources: [taoyuanReadingCardFaq, 'https://www.typl.gov.tw/zh-tw/About/Introduce/042'],
   },
   'plis-07c47313a8f5b473d2bf': {
-    name: '3 樓無線上網筆電區', kind: 'reading', access: null, slots: taoyuanReadingSlots('21:00'),
-    equipment: { laptop: true, wifi: true }, sources: ['https://www.typl.gov.tw/zh-tw/About/Introduce/028'],
+    name: '3 樓無線上網筆電區', kind: 'reading', access: 'walk-in', slots: taoyuanReadingSlots('21:00'),
+    equipment: { laptop: true, wifi: true }, sources: [taoyuanReadingCardFaq, 'https://www.typl.gov.tw/zh-tw/About/Introduce/028'],
   },
   'plis-112e55434de56841e873': {
     name: '4 樓閱覽室', kind: 'reading', access: null, slots: taoyuanReadingSlots('21:00'), equipment: { wifi: true },
@@ -2490,7 +2492,6 @@ const announcedLibraries: (Library & { city: string })[] = [
 ];
 
 const taoyuanReadingRules = 'https://www.typl.gov.tw/zh-tw/Reader/RegulationContent/20';
-const taoyuanReadingCardFaq = 'https://www.fuxing.tycg.gov.tw/News_Content.aspx?n=7118&s=1469549';
 const taoyuanReadingSeatNote = '每人限一席，請勿佔位。館方可於開館前發放號碼牌，請依序領牌入座。各館以現場公告為準。';
 // These branches distinguish a laptop zone or publish separate study-room rules.
 const taoyuanStudyRulesToVerify = new Set([
