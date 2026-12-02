@@ -3149,9 +3149,11 @@ function localStudyRoom(id: string, area: Area): Area {
   if (id === 'plis-9f7edd85cf79ea635049') {
     return { ...area, equipment: { laptop: true, outlet: true }, entryNote: '自修區指定區域可用電，其餘座位請自備電力。' };
   }
-  if (id === 'plis-c45011eb98a75a2b9c10') {
-    return { ...area, seats: 100, access: 'walk-in',
-      sources: [...area.sources, 'https://www.lotong.gov.tw/UploadDir/OpenInfromation/閱覽要點112修正.pdf'] };
+  if (['plis-c45011eb98a75a2b9c10', 'plis-cc40d48dc090e913387c', 'plis-462b4877085902245ddb'].includes(id)) {
+    return { ...area, ...(id === 'plis-c45011eb98a75a2b9c10' ? { seats: 100 } : {}), access: 'walk-in',
+      equipment: { ...area.equipment, laptop: true },
+      entryNote: '開館時可自由入館閱覽，六歲以下兒童須由家長陪同。可使用自備筆電，請勿影響他人閱讀。',
+      sources: [...area.sources, 'https://www.lotong.gov.tw/UploadDir/OpenInfromation/覽要點112修正.pdf'] };
   }
   const wifi = localStudyWifi[id];
   if (wifi) area = { ...area, equipment: { ...area.equipment, wifi: true }, sources: [...area.sources, wifi] };
