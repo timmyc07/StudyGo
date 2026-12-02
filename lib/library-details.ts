@@ -1617,7 +1617,8 @@ const localAdditionalAreas: Record<string, Area | Area[] | undefined> = {
     sources: ['https://www.nthcc.gov.tw/A7_2/content/127'],
   },
   'plis-cf8f59d429a9ca2188f7': {
-    name: '1 樓閱覽區', kind: 'reading', seats: 36, slots: null, access: 'walk-in',
+    name: '1 樓閱覽區', kind: 'reading', seats: 36, access: 'walk-in',
+    slots: [0, 2, 3, 4, 5, 6].map((day) => ({ day, start: minutes('08:30'), end: minutes('17:00') })),
     equipment: {}, entryNote: hsinchuReadingSeatNote, sources: [hsinchuCountyRules, qionglinLibrary],
   },
   'plis-0d08a9f889b9abeca093': {
