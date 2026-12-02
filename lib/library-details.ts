@@ -2087,6 +2087,10 @@ const keelungExtendedHours = {
   supersedesDirectory: true,
 } as const;
 const localHours: Record<string, { url: string; hours: string; studyRoom?: boolean; supersedesDirectory?: true } | undefined> = {
+  'plis-c4b5b81b4108ecfd45e8': {
+    url: 'https://www.tnpl.tn.edu.tw/Page/EachPavilionIndex.aspx?id=u5156939124489355833', supersedesDirectory: true,
+    hours: '週二至週五 08:00–19:30，週六、日 08:00–17:00。中午照常開放，閉館前 15 分鐘進行閉館作業。週一、國定假日及每月最後一個週五休館。',
+  },
   'plis-8d4fb94c3b6532d80e88': {
     url: 'https://www.library.taichung.gov.tw/lib/Introduction/index?Parser=99,147,614',
     hours: '週二至週日 08:30–17:30，週一及國定假日休館。', studyRoom: false, supersedesDirectory: true,

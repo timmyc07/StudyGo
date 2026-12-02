@@ -309,6 +309,13 @@ export function libraryCalendar(library: Library): Pick<Library, 'calendarYears'
       .map((closure) => ({ ...closure, time: { start: 0, end: minutes('12:00') } }))) };
   }
   const tainanCleaningBranch = tainanCleaningBranches[library.id];
+  if (library.id === 'plis-c4b5b81b4108ecfd45e8') {
+    const url = 'https://www.tnpl.tn.edu.tw/Page/EachPavilionIndex.aspx?id=u5156939124489355833';
+    return { closures: [
+      ...[2026, 2027].flatMap(year => monthlyClosures(year, 5, url, '每月最後一個週五清潔休館')),
+      ...closureDates(2027, url, ['01-01'], '依館方國定假日規定，元旦休館'),
+    ] };
+  }
   if (library.id === 'plis-3428641ec78aeb601979') {
     const url = 'https://madou.tainan.gov.tw/cp.aspx?n=25634';
     return { closures: [
