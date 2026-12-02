@@ -1036,6 +1036,11 @@ const kangzhuangLibrary = 'https://www.typl.gov.tw/zh-tw/About/Introduce/04';
 const ziguanBranchGuide = 'https://www.ksml.edu.tw/lib/content/index.aspx?Parser=1,54,554,548';
 const fugangLibrary = 'https://www.typl.gov.tw/zh-tw/About/Introduce/015';
 const lanzhouLibrary = 'https://tpml.gov.taipei/News_Content.aspx?n=4F66F55F388033A7&s=A3B82F4BECD6CD1C&sms=CFFFC938B352678A';
+const kaohsiungWirelessSeat = {
+  equipment: { laptop: true, wifi: true, outlet: true },
+  entryNote: '供自備筆電等裝置上網使用，請勿占位自修。可用高市圖借閱帳號登入，或至櫃檯登記領取當日帳號。',
+};
+const kaohsiungWirelessRules = 'https://www.ksml.edu.tw/form/Details.aspx?Parser=2,8,52,,,,80';
 const kaohsiungWirelessOutletRules = 'https://www.ksml.edu.tw/faq/index.aspx?Parser=27,8,64,,,,,,,,5';
 const kaohsiungBranchReadingRules = 'https://www.ksml.edu.tw/form/Details.aspx?Parser=2%2C8%2C97%2C50%2C%2C%2C1499';
 const kaohsiungMainReadingRules = 'https://www.ksml.edu.tw/form/Details.aspx?Parser=2%2C8%2C872%2C%2C%2C%2C688';
@@ -1134,16 +1139,16 @@ const localAdditionalAreas: Record<string, Area | Area[] | undefined> = {
     sources: [newTaipeiHoursSource, 'https://www.library.ntpc.gov.tw/branch/libraryBranch/detail/8aa9646575074db0a99c641a5f029ddb?branchId=12a6af39e58141d48e4af250720ba636'],
   },
   'plis-216cea038dcd5ebbfa28': {
-    name: '2 樓無線上網區', kind: 'reading', slots: null, access: null, equipment: { wifi: true, outlet: true },
-    sources: ['https://www.ksml.edu.tw/lib/content/index.aspx?Parser=1,53,544,537', kaohsiungWirelessOutletRules],
+    name: '2 樓無線上網區', kind: 'reading', slots: null, access: null, ...kaohsiungWirelessSeat,
+    sources: ['https://www.ksml.edu.tw/lib/content/index.aspx?Parser=1,53,544,537', kaohsiungWirelessOutletRules, kaohsiungWirelessRules],
   },
   'plis-9f200d6bbcb863c3920a': {
-    name: '3 樓無線上網區', kind: 'reading', slots: null, access: null, equipment: { wifi: true, outlet: true },
-    sources: ['https://www.ksml.edu.tw/lib/content/index.aspx?Parser=1,65,676,669', kaohsiungWirelessOutletRules],
+    name: '3 樓無線上網區', kind: 'reading', slots: null, access: null, ...kaohsiungWirelessSeat,
+    sources: ['https://www.ksml.edu.tw/lib/content/index.aspx?Parser=1,65,676,669', kaohsiungWirelessOutletRules, kaohsiungWirelessRules],
   },
   'plis-3f58876c12dd20557b26': {
-    name: '1 樓無線上網區', kind: 'reading', slots: null, access: null, equipment: { wifi: true, outlet: true },
-    sources: ['https://www.ksml.edu.tw/lib/content/index.aspx?Parser=1,48,489,482', kaohsiungWirelessOutletRules],
+    name: '1 樓無線上網區', kind: 'reading', slots: null, access: null, ...kaohsiungWirelessSeat,
+    sources: ['https://www.ksml.edu.tw/lib/content/index.aspx?Parser=1,48,489,482', kaohsiungWirelessOutletRules, kaohsiungWirelessRules],
   },
   'plis-e7aaecf3515c7452935c': {
     name: '2 樓筆電使用區', kind: 'reading', slots: null, access: null,
@@ -1199,9 +1204,9 @@ const localAdditionalAreas: Record<string, Area | Area[] | undefined> = {
   'plis-38b264704ba919b0a591': [
     { name: '2 樓閱讀區', kind: 'reading', seats: 30, slots: null, access: null, equipment: {},
       sources: ['https://www.ksml.edu.tw/lib/content/index.aspx?Parser=1,72,753,746'] },
-    { name: '2 樓無線上網區', kind: 'reading', seats: 6, slots: null, access: null, equipment: { wifi: true, outlet: true },
+    { name: '2 樓無線上網區', kind: 'reading', seats: 6, slots: null, access: null, ...kaohsiungWirelessSeat,
       sources: ['https://www.ksml.edu.tw/lib/content/index.aspx?Parser=1,72,753,746',
-        kaohsiungWirelessOutletRules] },
+        kaohsiungWirelessOutletRules, kaohsiungWirelessRules] },
   ],
   'plis-10ddca249245164caff7': {
     name: '4 樓閱覽區', kind: 'reading', seats: 50, slots: null, access: null, equipment: {},
@@ -1230,8 +1235,12 @@ const localAdditionalAreas: Record<string, Area | Area[] | undefined> = {
     sources: [newTaipeiHoursSource, 'https://www.library.ntpc.gov.tw/branch/libraryBranch/detail/8aa9646575074db0a99c641a5f029ddb?branchId=7ce26c583dfd45f896e4f02548c888f5'],
   },
   'plis-3f6ed064ed62a36e4b9b': {
-    name: '5 樓行動裝置座位區', kind: 'reading', slots: null, access: null,
-    equipment: { outlet: true }, sources: [kaohsiungMainReadingRules],
+    name: '5 樓行動裝置座位區', kind: 'reading', access: null,
+    slots: [0, 2, 3, 4, 5, 6].map((day) => ({ day, start: minutes('10:00'), end: minutes('22:00') })),
+    entryNote: '國定假日開放至 17:00，春節依館方公告。週六、日部分靠窗座位採預約登記。',
+    equipment: { outlet: true }, sources: [kaohsiungMainReadingRules,
+      'https://www.ksml.edu.tw/mainlibrary/content/index.aspx?Parser=1,23,163,156',
+      'https://www.ksml.edu.tw/libnews/Details.aspx?Parser=9,4,33,,,,6888'],
   },
   'plis-7371f9f4c01f228d896e': [
     { name: '一般閱覽區', kind: 'reading', seats: 88, slots: taipeiStandardSlots, access: 'walk-in', equipment: {}, sources: [taipeiReadingHours, lanzhouLibrary] },
@@ -1439,8 +1448,8 @@ const localAdditionalAreas: Record<string, Area | Area[] | undefined> = {
       access: null, equipment: {},
       sources: ['https://www.ksml.edu.tw/lib/content/index.aspx?Parser=1,41,411,405',
         'https://youth.ksml.edu.tw/content/index?Parser=1,4,45,26'] },
-    { name: '4 樓無線上網室', kind: 'reading', slots: null, access: null, equipment: { wifi: true, outlet: true },
-      sources: ['https://www.ksml.edu.tw/lib/content/index.aspx?Parser=1,41,412,405', kaohsiungWirelessOutletRules] },
+    { name: '4 樓無線上網室', kind: 'reading', slots: null, access: null, ...kaohsiungWirelessSeat,
+      sources: ['https://www.ksml.edu.tw/lib/content/index.aspx?Parser=1,41,412,405', kaohsiungWirelessOutletRules, kaohsiungWirelessRules] },
   ],
   'plis-fe9c622fb1bdd5279ec1': {
     name: '2 樓閱覽區', kind: 'reading', seats: 20,
@@ -1620,7 +1629,7 @@ const serviceUpdates: Record<string, { url: string; note: string; additionalSour
   },
   'plis-3f6ed064ed62a36e4b9b': {
     url: kaohsiungMainReadingRules,
-    note: '3 至 7 樓閱覽區自由入座，請勿預占座位。館方張貼離席提醒後逾 60 分鐘未回座，座位可讓其他讀者使用。5 樓行動裝置座位區提供電源，其餘區域請勿自行接電。',
+    note: '3 至 7 樓閱覽區通常自由入座，週六、日 4 至 6 樓部分靠窗座位採預約登記。請勿預占座位。館方張貼離席提醒後逾 60 分鐘未回座，座位可讓其他讀者使用。5 樓行動裝置座位區提供電源，其餘區域請勿自行接電。',
   },
   'plis-4211973a59dada78d703': {
     url: 'https://www.ksml.edu.tw/lib/form/Details.aspx?Parser=2,84,1387,,,,1544',
