@@ -129,6 +129,7 @@ const jinshaReopening = 'https://www.kinmen.gov.tw/News_Content2.aspx?n=98E3CA73
 const nantouEarlyReading = 'https://www.nthcc.gov.tw/A7_1/content/31020';
 const dashuFloors = 'https://www.ksml.edu.tw/lib/content/index.aspx?Parser=1,65,676,669';
 const taipeiBranchDirectory = 'https://tpml.gov.taipei/cp.aspx?n=1F9AED300D314011';
+const qionglinSlots = [0, 2, 3, 4, 5, 6].map((day) => ({ day, start: minutes('08:30'), end: minutes('17:00') }));
 const qionglinLibrary = 'https://hcplibrary.hchcc.gov.tw/wSite/sp?idPath=4292_4295&mp=1&orgId=007&xdUrl=%2FwSite%2FApBlock%2FLibrary.jsp';
 const fuxingLibraryServices = 'https://www.fuxing.tycg.gov.tw/cp.aspx?n=7100';
 const yuminCleaning = 'https://www.library.ntpc.gov.tw/singlehtml/Info?cntId=05b04bc605814183badfe83e28bd8af1';
@@ -1666,8 +1667,7 @@ const localAdditionalAreas: Record<string, Area | Area[] | undefined> = {
     sources: ['https://www.nthcc.gov.tw/A7_2/content/127'],
   },
   'plis-cf8f59d429a9ca2188f7': {
-    name: '1 樓閱覽區', kind: 'reading', seats: 36, access: 'walk-in',
-    slots: [0, 2, 3, 4, 5, 6].map((day) => ({ day, start: minutes('08:30'), end: minutes('17:00') })),
+    name: '1 樓閱覽區', kind: 'reading', seats: 36, access: 'walk-in', slots: qionglinSlots,
     equipment: {}, entryNote: hsinchuReadingSeatNote, sources: [hsinchuCountyRules, qionglinLibrary],
   },
   'plis-0d08a9f889b9abeca093': {
@@ -3058,7 +3058,8 @@ function localStudyRoom(id: string, area: Area): Area {
       sources: [...area.sources, 'https://hcplibrary.hchcc.gov.tw/wSite/sp?orgId=006&xdUrl=%2FwSite%2FApBlock%2FLibrary.jsp'] };
   }
   if (id === 'plis-cf8f59d429a9ca2188f7') {
-    return { ...area, name: '地下室自修室', seats: 25,
+    return { ...area, name: '地下室自修室', seats: 25, slots: qionglinSlots,
+      entryNote: '一般時段依館方公布的開館時間。地下室兼作研習空間，活動期間請先向館方確認可用座位。',
       sources: [...area.sources, qionglinLibrary] };
   }
   if (id === 'plis-9f7edd85cf79ea635049') {
