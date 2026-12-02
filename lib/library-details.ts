@@ -1087,6 +1087,12 @@ const taimaliRules = 'https://www.taimali.gov.tw/home/index.php/2020-04-16-07-15
 const taimaliReadingSlots = libraryStudyHours('plis-949d8708d5597baaf12e')!.slots;
 const taoyuanCultureWifi = 'https://culture.tycg.gov.tw/News_Content.aspx?n=11129&s=1470563';
 const localAdditionalAreas: Record<string, Area | Area[] | undefined> = {
+  'plis-b087f747f24f38293e86': {
+    name: '2 樓閱讀區', kind: 'reading', access: null, slots: null, equipment: { wifi: true, outlet: true },
+    entryNote: '各樓層提供免費 Wi-Fi。館方開放在閱覽或電腦使用區充電，閱覽區內禁止飲食。',
+    sources: ['https://dsh.yunlin.gov.tw/News_Content.aspx?n=7063&s=281668',
+      'https://dsh.yunlin.gov.tw/News_Content.aspx?n=7063&s=281670'],
+  },
   'plis-2b02ed1b0f6becce4c06': ['1 樓書報雜誌閱覽室', '2 樓兒童閱覽室', '3 樓開放式閱覽室'].map((name) => ({
     name, kind: 'reading', access: null, equipment: { laptop: true, outlet: false },
     slots: [0, 2, 3, 4, 5, 6].map((day) => ({ day, start: minutes('08:00'), end: minutes('17:30') })),

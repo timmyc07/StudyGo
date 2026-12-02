@@ -291,6 +291,10 @@ test('專室時段採館方資料，施工閉館可排除查詢', () => {
     assert.equal(branch.studyRoom, true);
     assert.equal(branch.areas[0].slots, null);
   }
+  const dongshiYunlin = libraries.find(({ id }) => id === 'plis-b087f747f24f38293e86')!;
+  assert.equal(dongshiYunlin.studyRoom, false);
+  assert.deepEqual(dongshiYunlin.areas[0].equipment, { wifi: true, outlet: true });
+  assert.equal(libraries.find(({ id }) => id === 'plis-fd6e00ddec2e11b087ad')!.studyRoom, true);
   const taixiStudy = libraries.find(({ id }) => id === 'plis-942c78ab15d304c768e8')!.areas[0];
   assert.deepEqual(taixiStudy.equipment, { laptop: true, outlet: false });
   const baoshan = libraries.find(({ id }) => id === 'plis-d31d9ccdab3c7bcf9ff3')!;
