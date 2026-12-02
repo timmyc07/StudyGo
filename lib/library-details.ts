@@ -1101,6 +1101,7 @@ const taipeiLaptopRule = 'https://www-ws.gov.taipei/001/Upload/430/relfile/37517
 const shixianSeatPortal = 'https://spaceme.chiayi.gov.tw/';
 const chiayiSeatManual = 'https://isp.ncl.edu.tw/files/file_pool/1/0N145569301248677644/嘉義市圖書館工作手冊(11012).pdf';
 const shixianBranch = 'https://library.chiayi.gov.tw/wSite/sp?xdUrl=/wSite/ApBlock/Library.jsp&orgId=003&mp=1&idPath=5217_5222_5236';
+const tainanReadingFaq = 'https://web.tainan.gov.tw/tnwcdo/News_Content.aspx?n=19955&s=7632769';
 const shanhuaReadingSlots = Array.from({ length: 7 }, (_, day) => {
   const weekend = day === 0 || day === 6;
   return { day, start: minutes(weekend ? '08:30' : '08:00'), end: minutes(weekend ? '17:00' : '20:00') };
@@ -1119,13 +1120,13 @@ const localAdditionalAreas: Record<string, Area | Area[] | undefined> = {
       'https://www.chcg.gov.tw/TSO/getFile.aspx?did=1505&dir=fuxing&file=1&file_id=502038&type=3'],
   },
   'plis-f69821d5ca7dbea81296': {
-    name: '期刊書報區', kind: 'reading', access: null, equipment: { wifi: true },
+    name: '期刊書報區', kind: 'reading', access: 'walk-in', equipment: { wifi: true },
     slots: [0, 3, 4, 5, 6].map(day => ({
       day, start: minutes('09:00'), end: minutes(day === 0 || day === 6 ? '17:00' : '19:00'),
     })),
-    entryNote: '週一、週二、國定假日及每月最後一個週五清潔日休館，特殊開放依館方公告。',
+    entryNote: '館內閱讀書報免借閱證。週一、週二、國定假日及每月最後一個週五清潔日休館，特殊開放依館方公告。',
     sources: ['https://www.tnpl.tn.edu.tw/Page/EachPavilionIndex.aspx?id=u5413489121787528619',
-      'https://www.tnpl.tn.edu.tw/u5697377046225581127/a1', 'https://www.tnpl.tn.edu.tw/u4921040523841413397/a1'],
+      'https://www.tnpl.tn.edu.tw/u5697377046225581127/a1', 'https://www.tnpl.tn.edu.tw/u4921040523841413397/a1', tainanReadingFaq],
   },
   'plis-c815a0be3c424a669f14': {
     name: '9 樓筆記型電腦區', kind: 'reading', slots: null, access: 'walk-in', entryDocuments: 'unknown', equipment: { laptop: true, outlet: true },
@@ -1460,9 +1461,9 @@ const localAdditionalAreas: Record<string, Area | Area[] | undefined> = {
   'plis-9cc6fe4291e642996d87': [
     { name: '3 樓筆電使用區', kind: 'reading', slots: shanhuaReadingSlots, access: null, equipment: { laptop: true },
       sources: ['https://www.tnpl.tn.edu.tw/Page/EachPavilionIndex.aspx?id=u5137741304911699517'] },
-    { name: '3 樓青少年閱覽區', kind: 'reading', slots: shanhuaReadingSlots, access: null, equipment: {},
-      entryNote: '供青少年及一般讀者閱讀、自修。',
-      sources: ['https://www.tnpl.tn.edu.tw/u5709211882943276838/a1', 'https://www.tnpl.tn.edu.tw/u4878540023815248225/a1', 'https://www.tnpl.tn.edu.tw/u5748583250786538025/a1'] },
+    { name: '3 樓青少年閱覽區', kind: 'reading', slots: shanhuaReadingSlots, access: 'walk-in', equipment: {},
+      entryNote: '供青少年及一般讀者閱讀、自修。館內閱讀書報免借閱證。',
+      sources: ['https://www.tnpl.tn.edu.tw/u5709211882943276838/a1', 'https://www.tnpl.tn.edu.tw/u4878540023815248225/a1', 'https://www.tnpl.tn.edu.tw/u5748583250786538025/a1', tainanReadingFaq] },
   ],
   'plis-e3287dc94a64c9288833': {
     name: '3 樓筆記型電腦區', kind: 'reading', seats: 71, slots: null, access: 'card', regionalCard: 'taipei',
