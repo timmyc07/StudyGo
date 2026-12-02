@@ -520,6 +520,9 @@ test('專室時段採館方資料，施工閉館可排除查詢', () => {
   assert.deepEqual(stellar.coordinates, { latitude: 24.8396572, longitude: 121.0036135 });
   assert.equal(supplemented.find(({ id }) => id === 'local-hsinchu-city-nanda')?.areas[0].seats, 100);
   const xiluo = libraries.find(({ id }) => id === 'plis-a84767f448c8fd5408a7')!;
+  assert.deepEqual(xiluo.calendarYears, [2026]);
+  assert.deepEqual(xiluo.closures.filter(c => c.from === '2026-12-25').map(c => c.time), [undefined]);
+  assert.equal(xiluo.closures.find(c => c.from === '2026-11-27')?.time?.end, minutes('12:00'));
   const beigang = supplemented.find(({ id }) => id === 'local-yunlin-beigang-learning-center')!;
   const midday = { kind: 'study' as const, date: '2026-12-02', start: minutes('11:45'), duration: 60, required: [] };
   assert.equal(evaluate(xiluo, xiluo.areas[0], midday).status, 'no');
