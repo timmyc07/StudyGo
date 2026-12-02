@@ -1334,10 +1334,11 @@ const localAdditionalAreas: Record<string, Area | Area[] | undefined> = {
     sources: [newTaipeiReadingRule, newTaipeiHoursSource, 'https://www.library.ntpc.gov.tw/singlehtml/e81f432c17614ea4b732e114c365e29b?cntId=05f2edcca862459391c398d20c470a05'],
   },
   'plis-1b4fab4fae6901d46c23': {
-    name: '一般閱覽座位', kind: 'reading', access: 'walk-in', equipment: { wifi: true },
+    name: '一般閱覽座位', kind: 'reading', access: 'walk-in', equipment: { wifi: true, laptop: true, outlet: true },
     slots: [0, 2, 3, 4, 5, 6].map((day) => ({ day, start: minutes('08:30'), end: minutes(day === 0 ? '17:30' : '21:00') })),
-    entryNote: '自由入座，請勿預佔。座位管理系統管理的座位另依各區規則。',
-    sources: [tainanMainServices, 'https://www.tnpl.tn.edu.tw/n15361206559179021249/n1Content'],
+    entryNote: '自由入座，請勿預佔。部分閱覽席設有插座，可使用及充電的裝置為筆電、平板或手機，請勿使用延長線或多插頭。座位管理系統管理的座位另依各區規則。',
+    sources: [tainanMainServices, 'https://www.tnpl.tn.edu.tw/n15361206559179021249/n1Content',
+      'https://www.tnpl.tn.edu.tw/n15648671931314157057/n1Content', 'https://tiyama.tw/tnpl-tn-edu/'],
   },
   'plis-2795b0ebc2c7f0ecfff2': {
     name: '3 樓一般閱覽座位', kind: 'reading', seats: 80, slots: taipeiStandardSlots, access: 'walk-in', equipment: { laptop: true },
