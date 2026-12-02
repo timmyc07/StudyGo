@@ -2037,7 +2037,8 @@ const serviceUpdates: Record<string, { url: string; note: string; additionalSour
   },
   'plis-bfff639f154e1c065ad1': {
     url: 'https://www.cna.com.tw/postwrite/chi/448992',
-    note: '館舍完成整修，於 2026 年 11 月 4 日重新開館，設有親子共讀區及多元閱讀空間。',
+    additionalSource: 'https://www.cycab.gov.tw/wSite/ct?ctNode=6276&mp=1&xItem=13504',
+    note: '2026 年 5 月起前棟整修，期間由側門進出，借還書照常。11 月 4 日重新開館，設有親子共讀區及多元閱讀空間。',
   },
   'plis-b208b8b3efcd2c80cbaa': {
     url: hongmeiLibrary,
