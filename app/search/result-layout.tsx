@@ -39,6 +39,7 @@ export default function ResultLayout({ children }: { children: ReactNode }) {
   const grid = useSearchParams().get('layout') === 'grid';
 
   return <section id="results" className="shell results" tabIndex={-1} aria-label="查詢結果" data-layout={grid ? 'grid' : 'list'}>
+    <h2 className="visually-hidden">查詢結果</h2>
     {children}
   </section>;
 }

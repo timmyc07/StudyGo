@@ -38,14 +38,12 @@ export async function saveTaichungSnapshot(collection: ReturnType<typeof snapsho
 
 const globalMongo = globalThis as typeof globalThis & { studygoClient?: MongoClient };
 
-export type LibraryPhotoCredit = {
+type LibraryPhotoCredit = {
   _id: string;
   source: string;
   author: string;
   license: string;
   licenseUrl: string;
-  width: number;
-  height: number;
 };
 
 export function libraryPhotos() {
@@ -53,10 +51,16 @@ export function libraryPhotos() {
   return client.db('studygo_dev').collection<LibraryPhotoCredit & { image: Binary }>('library_photos');
 }
 
+export async function libraryPhotoIds(ids: string[]) {
+  if (!ids.length) return new Set<string>();
+  const rows = await libraryPhotos().find({ _id: { $in: ids } }).project<{ _id: string }>({ _id: 1 }).toArray();
+  return new Set(rows.map(({ _id }) => _id));
+}
+
 export async function libraryPhotoCredits(ids: string[]) {
   if (!ids.length) return new Map<string, LibraryPhotoCredit>();
   const rows = await libraryPhotos().find({ _id: { $in: ids } })
-    .project<LibraryPhotoCredit>({ source: 1, author: 1, license: 1, licenseUrl: 1, width: 1, height: 1 }).toArray();
+    .project<LibraryPhotoCredit>({ source: 1, author: 1, license: 1, licenseUrl: 1 }).toArray();
   return new Map(rows.map((row) => [row._id, row]));
 }
 

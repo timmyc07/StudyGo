@@ -188,15 +188,28 @@ export function evaluate(library: Library, area: Area | undefined, query: Query)
   } as const;
 }
 
+export function hasCheckedHours(area: Area) {
+  return Boolean(area.slots?.length && !area.unconfirmedWeekdays?.length);
+}
+
+export function checkedStudyArea(library: Library) {
+  return library.areas.find((area) => area.kind === 'study' && hasCheckedHours(area) &&
+    (area.access === 'walk-in' || area.access === 'card'));
+}
+
 export function backupLibraries<T extends { library: Library; status: 'yes' | 'unknown' | 'no' }>(
   results: T[], original: string,
 ) {
   const seen = new Set([original]);
-  return results.filter(({ library, status }) => {
-    if (status !== 'yes' || seen.has(library.id)) return false;
+  const backups: T[] = [];
+  for (const result of results) {
+    const { library, status } = result;
+    if (status !== 'yes' || seen.has(library.id)) continue;
     seen.add(library.id);
-    return true;
-  }).slice(0, 3);
+    backups.push(result);
+    if (backups.length === 3) break;
+  }
+  return backups;
 }
 
 export function coverageGaps(library: Library) {
@@ -206,13 +219,13 @@ export function coverageGaps(library: Library) {
   if (!library.website) gaps.push('館方網站');
   if (typeof library.studyRoom !== 'boolean') gaps.push('有無自修室');
   const areas = library.areas.length > 0;
-  if (library.studyRoom === true && !library.areas.some((area) => area.kind !== 'reading')) {
+  if (library.studyRoom === true && !library.areas.some((area) => area.kind === 'study')) {
     gaps.push('自修空間使用規則');
   }
   if (!areas && typeof library.studyRoom !== 'boolean') gaps.push('閱覽空間資料');
   if (areas && !library.calendarYear && !library.calendarYears?.length) gaps.push('年度休館公告');
   for (const area of library.areas) {
-    if (!area.slots || area.unconfirmedWeekdays?.length) gaps.push(area.name + '時段');
+    if (!hasCheckedHours(area)) gaps.push(area.name + '時段');
     if (!area.access || area.access === 'conditional') gaps.push(area.name + '入場資格');
     for (const key of Object.keys(facilities) as Facility[]) {
       if (typeof area.equipment[key] !== 'boolean') gaps.push(area.name + ' ' + facilities[key]);

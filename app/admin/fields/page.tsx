@@ -3,6 +3,8 @@ import Form from 'next/form';
 import { auditRows, fieldLabels, type FieldReview } from '../../../lib/field-audit.ts';
 import { taichungSnapshot } from '../../../lib/mongodb.ts';
 
+export const metadata = { title: '臺中館舍逐欄核對｜StudyGo' };
+
 const taipeiDateTime = new Intl.DateTimeFormat('zh-TW', { timeZone: 'Asia/Taipei',
   dateStyle: 'short', timeStyle: 'short' });
 
@@ -10,14 +12,18 @@ export default async function FieldAudit({ searchParams }: {
   searchParams: Promise<Record<string, string | string[] | undefined>>;
 }) {
   const { library, field, status } = await searchParams;
+  const heading = <>
+    <Link href="/admin">← 資料狀態</Link>
+    <h1>臺中館舍逐欄核對</h1>
+  </>;
   let snapshot;
   try {
     snapshot = await taichungSnapshot();
   } catch {
-    return <main className="shell admin"><Link href="/admin">← 資料狀態</Link>
+    return <main className="shell admin">{heading}
       <p role="alert">目前無法連線至 MongoDB。</p></main>;
   }
-  if (!snapshot) return <main className="shell admin"><Link href="/admin">← 資料狀態</Link>
+  if (!snapshot) return <main className="shell admin">{heading}
     <p>臺中資料尚未匯入。</p></main>;
 
   const selected = snapshot.libraries.find(({ id }) => id === library);
@@ -27,7 +33,7 @@ export default async function FieldAudit({ searchParams }: {
   const rows = auditRows(snapshot.libraries, snapshot.fieldReviews).sort((a, b) =>
     Number(b.libraryId === 'tc-123') - Number(a.libraryId === 'tc-123'));
   const visible = rows.filter((row) => (!selected || row.libraryId === selected.id) &&
-    (!selectedField || row.field === selectedField) && (!pending || row.value === null));
+    (!selectedField || row.field === selectedField) && (!pending || row.pending));
   const visibleKeys = new Set(visible.map(({ libraryId, area, field }) => JSON.stringify([libraryId, area, field])));
   const history = (snapshot.fieldHistory ?? []).map((batch) => ({ ...batch,
     changes: batch.changes.filter((change) => (!selected || change.libraryId === selected.id) &&
@@ -36,8 +42,7 @@ export default async function FieldAudit({ searchParams }: {
   })).filter(({ changes }) => changes.length);
 
   return <main className="shell admin">
-    <Link href="/admin">← 資料狀態</Link>
-    <h1>臺中館舍逐欄核對</h1>
+    {heading}
     <p>最近匯入 <time dateTime={snapshot.importedAt}>{taipeiDateTime.format(new Date(snapshot.importedAt))}</time></p>
     <Form key={filterKey} className="audit-filters" action="/admin/fields">
       <div className="inputs">
@@ -55,7 +60,7 @@ export default async function FieldAudit({ searchParams }: {
       </div>
       <button type="submit">套用篩選</button>
     </Form>
-    <p key={'summary-' + filterKey} className="audit-summary">{visible.length} 項欄位，{visible.filter((row) => row.value === null).length} 項待確認。</p>
+    <p key={'summary-' + filterKey} className="audit-summary">{visible.length} 項欄位，{visible.filter((row) => row.pending).length} 項待確認。</p>
     {visible.length ? <div className="table-wrap"><table>
       <caption>館舍、空間與欄位證據</caption>
       <thead><tr><th scope="col">館舍</th><th scope="col">空間</th><th scope="col">欄位</th>

@@ -1,6 +1,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { redirect } from 'next/navigation';
+import { Suspense } from 'react';
 import { Search } from './action-icons.ts';
 import DataTransparency from './data-transparency.tsx';
 import LandingStories from './landing-stories.tsx';
@@ -16,8 +17,6 @@ export default async function LandingPage({ searchParams }: PageProps<'/'>) {
     }
     redirect('/search?' + query + '#results');
   }
-  const { libraries, snapshot } = await libraryCatalog();
-
   return <main className="landing">
     <section className="shell hero" aria-labelledby="landing-title">
       <div className="hero-copy">
@@ -34,8 +33,16 @@ export default async function LandingPage({ searchParams }: PageProps<'/'>) {
           width={1200} height={800} sizes="(max-width: 1228px) 100vw, 1180px" preload />
       </div>
     </section>
-    <LandingStories libraries={libraries} cityCount={Object.keys(directory.cityCounts).length} />
-    <DataTransparency libraries={libraries} snapshot={snapshot} expanded={params.sources === '1'}
-      photosExpanded={params.photos === '1'} />
+    <Suspense fallback={<p id="coverage" className="shell" role="status">正在載入館舍資料…</p>}>
+      <Directory expanded={params.sources === '1'} photosExpanded={params.photos === '1'} />
+    </Suspense>
   </main>;
+}
+
+async function Directory({ expanded, photosExpanded }: { expanded: boolean; photosExpanded: boolean }) {
+  const { libraries, snapshot } = await libraryCatalog();
+  return <>
+    <LandingStories libraries={libraries} cityCount={Object.keys(directory.cityCounts).length} />
+    <DataTransparency libraries={libraries} snapshot={snapshot} expanded={expanded} photosExpanded={photosExpanded} />
+  </>;
 }

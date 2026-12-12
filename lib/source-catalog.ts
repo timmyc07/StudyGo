@@ -5,8 +5,11 @@ export function sourcesByHost(libraries: Library[], snapshot: Snapshot | null, o
   const groups = new Map<string, Map<string, string>>();
   const names = new Map(libraries.map(({ id, name }) => [id, name]));
 
+  const seen = new Set<string>();
   function add(source: string | undefined, label: string) {
-    const url = source && URL.parse(source);
+    if (!source || seen.has(source)) return;
+    seen.add(source);
+    const url = URL.parse(source);
     if (!url || !['http:', 'https:'].includes(url.protocol) || url.username || url.password) return;
     if (onlyHost && url.hostname !== onlyHost) return;
     let links = groups.get(url.hostname);

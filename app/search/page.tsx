@@ -1,8 +1,7 @@
 import Form from 'next/form';
 import type { Metadata } from 'next';
 import { Suspense } from 'react';
-import { ArrowUpDown, Baby, BookOpen, CalendarDays, Check, Clock, Fax, IdCard, Laptop, LibraryBig, List,
-  MapPin, Phone, Plug, Route, Search, Wifi } from '../action-icons.ts';
+import { BookOpen, CalendarDays, Check, Clock, IdCard, Laptop, LibraryBig, Plug, Route, Search, Wifi } from '../action-icons.ts';
 import DurationField from '../duration-field.tsx';
 import AutoDistance from './auto-distance.tsx';
 import CardDetails from './card-details.tsx';
@@ -14,33 +13,28 @@ import ResultLayout, { LayoutControls, LayoutField, LayoutLink } from './result-
 import RegionFilters from '../region-filters.tsx';
 import directory from '../../public/datasets/library-directory.json';
 import { libraryCatalog, type RegionalLibrary } from '../../lib/library-catalog.ts';
-import { directionsUrl, distanceKm, parseCoordinates } from '../../lib/distance.ts';
-import { backupLibraries, clock, documentLabels, entryDocumentRequirement, evaluate, facilities, kindLabels,
-  regionalCards, slotHours, weekdays } from '../../lib/study.ts';
-import type { Area, DocumentRequirement, Facility, Query, Slot } from '../../lib/study.ts';
+import { distanceKm, parseCoordinates } from '../../lib/distance.ts';
+import { backupLibraries, checkedStudyArea, clock, documentLabels, entryDocumentRequirement, evaluate, facilities, kindLabels,
+  regionalCards } from '../../lib/study.ts';
+import type { Area, DocumentRequirement, Facility, Query } from '../../lib/study.ts';
 import { pilotVisit } from '../../lib/taichung-visits.ts';
-import { libraryPhotoCredits, type LibraryPhotoCredit } from '../../lib/mongodb.ts';
+import { libraryPhotoIds } from '../../lib/mongodb.ts';
 import { normalizeSearchText, requestedPage, searchRegion, searchTime } from '../../lib/search-query.ts';
 
 type Params = Record<string, string | string[] | undefined>;
 export const metadata: Metadata = { title: '查詢自修空間｜StudyGo' };
 const facilityKeys = Object.keys(facilities) as Facility[];
 const facilityIcons = { laptop: Laptop, wifi: Wifi, outlet: Plug };
-const facilityGroups = [
-  { Icon: BookOpen, match: /自[修習]|討論|研討|閱[讀覽]|書報|期刊/u },
-  { Icon: Wifi, match: /上網|wi[\s-]?fi|網路|筆電|電腦|檢索|多媒體|插座|充電|視聽/iu },
-  { Icon: LibraryBig, match: /借書|還書|借還|借閱|預約取書|取書機/u },
-  { Icon: Baby, match: /親子|哺|集乳|嬰幼兒|尿布|兒童室/u },
-  { Icon: ArrowUpDown, match: /電梯|升降|無障礙|坡道|停車|[iu]bike|自行車/iu },
-];
 const statuses = { yes: '符合條件', unknown: '待確認', no: '不符合' } as const;
 const documentShortLabels = { none: '免特定證件', required: '需特定證件', unknown: '證件待確認' };
 const pageSize = 15;
+const taipeiDate = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Taipei', dateStyle: 'short' });
+const districtOrder = new Intl.Collator('zh-Hant');
 
 export default async function SearchPage({ searchParams }: { searchParams: Promise<Params> }) {
   const params = await searchParams;
   const get = (key: string) => typeof params[key] === 'string' ? params[key] : undefined;
-  const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Taipei', dateStyle: 'short' }).format(new Date());
+  const today = taipeiDate.format(new Date());
   const time = searchTime(today, get('date'), get('start'), get('duration'));
   const checkTime = get('availability') === '1';
   const requestedKind = get('kind');
@@ -59,7 +53,7 @@ export default async function SearchPage({ searchParams }: { searchParams: Promi
   const regions = new Map(Object.keys(directory.cityCounts).map((name) => [name, new Set<string>()]));
   for (const library of libraries) if (library.district) regions.get(library.city)!.add(library.district);
   const districtsByCity = Object.fromEntries([...regions].map(([name, districts]) =>
-    [name, [...districts].sort((a, b) => a.localeCompare(b, 'zh-Hant'))]));
+    [name, [...districts].sort(districtOrder.compare)]));
   const districtParam = get('district');
   const { city, district, invalidRegion } = searchRegion(districtsByCity, get('city') ?? (districtParam ? '臺中市' : ''), districtParam);
   const formKey = JSON.stringify(Object.entries(params).filter(([key]) => !['page', 'layout', 'sources', 'position'].includes(key)).sort());
@@ -67,7 +61,7 @@ export default async function SearchPage({ searchParams }: { searchParams: Promi
   const detailed = Boolean(checkTime || city || kind || documentFilter || time.changed || equipment.length || selected);
   const invalid = time.invalidTime || invalidRegion;
   const normalizedKeyword = normalizeSearchText(keyword);
-  const candidates = libraries.filter((library) => (!city || library.city === city) && (!district || library.district === district) &&
+  const candidates = invalid ? [] : libraries.filter((library) => (!city || library.city === city) && (!district || library.district === district) &&
     (!normalizedKeyword || normalizeSearchText(library.name + ' ' + library.address).includes(normalizedKeyword)));
   const evaluateLibrary = (library: RegionalLibrary) => {
     const matching = kind ? library.areas.filter((area) => area.kind === kind) : library.areas;
@@ -82,25 +76,30 @@ export default async function SearchPage({ searchParams }: { searchParams: Promi
     (a.distance ?? Number.MAX_VALUE) - (b.distance ?? Number.MAX_VALUE);
   const compareStatus = (a: Result, b: Result) => rank[a.status] - rank[b.status];
   const compareResults = (a: Result, b: Result) => compareStatus(a, b) || compareDistance(a, b);
-  const evaluated = !invalid && detailed ? candidates.flatMap(evaluateLibrary).sort(compareResults) : [];
+  const evaluated = detailed ? candidates.flatMap(evaluateLibrary).sort(compareResults) : [];
   const sample = !detailed && !position && !searched && !keyword;
-  const browse = !sample ? candidates : candidates.filter(({ areas }) => areas.some((area) =>
-    area.kind === 'study' && area.slots?.length && (area.access === 'walk-in' || area.access === 'card'))).slice(0, 4);
-  const results = detailed ? evaluated : browse.map((library) => ({
-    library,
-    area: library.areas.find((area) => area.kind === 'study') ?? library.areas[0],
-    distance: distanceKm(position, library.coordinates),
-  })).sort(compareDistance);
+  const results = detailed ? evaluated : sample
+    ? candidates.flatMap((library) => {
+      const area = checkedStudyArea(library);
+      return area ? [{ library, area }] : [];
+    }).slice(0, 4)
+    : candidates.map((library) => ({
+      library,
+      area: library.areas.find((area) => area.kind === 'study') ?? library.areas[0],
+      distance: distanceKm(position, library.coordinates),
+    })).sort(compareDistance);
   const totalPages = Math.max(1, Math.ceil(results.length / pageSize));
   const currentPage = Math.min(totalPages, page);
   const backupOrigin = position ?? selected?.coordinates;
-  const backups = selected ? backupLibraries(position ? evaluated : evaluated.map((item) => ({
-    ...item, distance: distanceKm(backupOrigin, item.library.coordinates),
-  })).sort(compareResults), original) : [];
+  const backupCandidates = selected && !position && backupOrigin
+    ? evaluated.filter(({ status }) => status === 'yes')
+      .map((item) => ({ ...item, distance: distanceKm(backupOrigin, item.library.coordinates) })).sort(compareDistance)
+    : evaluated;
+  const backups = selected ? backupLibraries(backupCandidates, original) : [];
   const originalResult = !invalid && selected ? evaluateLibrary(selected).sort(compareStatus)[0] : undefined;
   const visibleResults = results.slice((currentPage - 1) * pageSize, currentPage * pageSize);
-  const photoIds = invalid ? [] : [...new Set([...visibleResults, ...backups].map(({ library }) => library.id))];
-  const photos = libraryPhotoCredits(photoIds).catch(() => undefined);
+  const photoIds = [...new Set([...visibleResults, ...backups].map(({ library }) => library.id))];
+  const photos = libraryPhotoIds(photoIds).catch(() => undefined);
   const resultsKey = JSON.stringify([formKey, currentPage, position]);
   const backupDistanceFrom = position ? '定位起點' : '原定館舍';
 
@@ -197,38 +196,13 @@ export default async function SearchPage({ searchParams }: { searchParams: Promi
     </main>;
 }
 
-type CardPhotos = Promise<Map<string, LibraryPhotoCredit> | undefined>;
+type CardPhotos = Promise<Set<string> | undefined>;
 
 async function LibraryPhoto({ library, photos }: { library: RegionalLibrary; photos: CardPhotos }) {
-  return (await photos)?.has(library.id)
+  const ids = await photos;
+  return ids?.has(library.id)
     ? <CardPhoto id={library.id} name={library.name} />
-    : <CardPhotoPlaceholder />;
-}
-
-function HoursList({ slots }: { slots: Slot[] }) {
-  return <ul className="hours-list" role="list">{slots.map((slot) =>
-    <li key={slot.day + ':' + slot.start}><span>週{weekdays[slot.day]}</span> <strong>{slotHours(slot)}</strong></li>)}</ul>;
-}
-
-function AnnouncedHours({ hours }: { hours: string }) {
-  // Only separate ranges that share one explicit weekday label.
-  const schedule = /^(週[^0-9。；：\n]+?)\s+(\d{1,2}:\d{2}[–—-]\d{1,2}:\d{2}(?:、\s*\d{1,2}:\d{2}[–—-]\d{1,2}:\d{2})*)(?:。([\s\S]*))?$/u.exec(hours.trim());
-  if (!schedule) return hours;
-  const [, days, ranges, note] = schedule;
-  return <>
-    <span>{days}</span>
-    <ul className="hours-list" role="list">{ranges.split('、').map((range, index) =>
-      <li key={index}><strong>{range.trim()}</strong></li>)}</ul>
-    {note?.trim()}
-  </>;
-}
-
-function LibraryFacilities({ items }: { items: string[] }) {
-  const groups = Map.groupBy(items, name => facilityGroups.find(({ match }) => match.test(name))?.Icon ?? List);
-  return <ul className="library-facilities" role="list" aria-label="館舍設備">{Array.from(groups, ([Icon, names]) =>
-    names.map((name, index) => <li key={index} data-icon-trigger>
-      <Icon className="action-icon" size={17} aria-hidden="true" />{name}
-    </li>))}</ul>;
+    : <CardPhotoPlaceholder state={ids ? 'missing' : 'failed'} />;
 }
 
 function LibraryCard({ library, area, documents = entryDocumentRequirement(area), status, reasons, closure, openUntil, distance,
@@ -258,7 +232,7 @@ function LibraryCard({ library, area, documents = entryDocumentRequirement(area)
   const documentChip = <span className="card-fact-chip" data-icon-trigger>
     <IdCard size={16} aria-hidden="true" />{documentShortLabels[documents]}
   </span>;
-  const photo = <Suspense fallback={<CardPhotoPlaceholder loading />}>
+  const photo = <Suspense fallback={<CardPhotoPlaceholder state="loading" />}>
     <LibraryPhoto library={library} photos={photos} />
   </Suspense>;
   return <article className="card">
@@ -283,79 +257,15 @@ function LibraryCard({ library, area, documents = entryDocumentRequirement(area)
         </ul>
         {reason && <p className="card-reason">{reason === closure?.reason ? <a href={closure.url}>{reason}</a> : reason}</p>}
       </div>
-      <CardDetails name={library.name}>
-        <div className="library-intro">
-          {photo}
-          <div className="library-overview">
-            <p className="address"><MapPin className="action-icon" size={17} aria-hidden="true" />{address}</p>
-            <div className="library-space">
-              <p className="area"><BookOpen className="action-icon" size={17} aria-hidden="true" /><span>{space}{seats} · {entry}</span></p>
-              {documentChip}
-            </div>
-            <div className="card-actions">
-              {destination && <a className="map-link" href={directionsUrl(destination)} aria-label={library.name + ' Google 地圖導航'}>
-                <MapPin className="action-icon" size={17} aria-hidden="true" />地圖導航</a>}
-              {!closure && area?.reservation && <a href={area.reservation}><CalendarDays className="action-icon" size={17} aria-hidden="true" />前往館方預約</a>}
-              {library.phone && <a href={'tel:' + library.phone} aria-label={'撥打館舍電話 ' + library.phone}>
-                <Phone className="action-icon" size={17} aria-hidden="true" />{library.phone}</a>}
-              {library.fax && <span className="card-fax" data-icon-trigger><Fax className="action-icon" size={16} aria-hidden="true" />傳真 {library.fax}</span>}
-            </div>
-          </div>
-        </div>
-        {(status || openUntil !== undefined) && <dl className="card-facts">
-          {status && <div><dt>時段</dt><dd>{statuses[status]}</dd></div>}
-          {openUntil !== undefined && <div><dt>可用至</dt><dd className="open-until">{clock(openUntil)}</dd></div>}
-        </dl>}
-        {reasons?.length ? <ul className="reasons">{reasons.map((reason) => <li key={reason}>
-          {reason === closure?.reason ? <a href={closure.url}>{reason}</a> : reason}</li>)}</ul> : null}
-        {visit && <section className="library-section">
-          <h3>到館資訊</h3>
-          <dl className="visit-details">
-            <div><dt>樓層</dt><dd>{visit.location}</dd></div>
-            <div><dt>入座</dt><dd>{visit.entry}</dd></div>
-            <div><dt>充電</dt><dd>{visit.power}</dd></div>
-          </dl>
-        </section>}
-        <div className="library-visit">
-          <section className="library-section library-hours">
-            <h3><Clock className="action-icon" size={18} aria-hidden="true" />每週開放</h3>
-            {area?.slots?.length ? <HoursList slots={area.slots} /> : <p>空間時段待確認</p>}
-            {area?.unconfirmedWeekdays?.map((day) => <p key={day}>週{weekdays[day]}的空間時段待確認</p>)}
-            {!area?.slots?.length && library.schedule?.length ? <>
-              <h4>館舍開放時間</h4><HoursList slots={library.schedule} />
-            </> : null}
-            {library.openingHours && <>
-              <h4>館方公告的開放時間</h4><div className="opening-hours"><AnnouncedHours hours={library.openingHours} /></div>
-            </>}
-          </section>
-          <section className="library-section library-equipment">
-            <h3><Plug className="action-icon" size={18} aria-hidden="true" />設備</h3>
-            <dl className="library-equipment-status">{facilityKeys.map((key) => {
-              const Icon = facilityIcons[key];
-              const available = area?.equipment[key];
-              return <div key={key} data-icon-trigger>
-                <dt><Icon className="action-icon" size={16} aria-hidden="true" />{facilities[key]}</dt>
-                <dd>{available === true ? '有' : available === false ? '未提供' : '待確認'}</dd>
-              </div>;
-            })}</dl>
-          </section>
-        </div>
-        {library.facilities?.length ? <details className="facility-disclosure">
-          <summary>館內設施（{library.facilities.length}）</summary>
-          <LibraryFacilities items={library.facilities} />
-        </details> : null}
-        {(library.accessNote || library.reviewNote) && <details className="library-note">
-          <summary>{library.accessNote ? '館方補充' : '規則核對'}</summary>
-          <p>{library.accessNote || library.reviewNote}</p>
-        </details>}
-        <footer className="library-footer">
-          <div className="source-links">
-            {library.website && <a href={library.website}>館方網站 ↗</a>}
-            <a href="/?sources=1#source-index">查看逐館來源索引</a>
-          </div>
-          {originalLink && <LayoutLink className="backup-link" href={originalLink}><Route className="action-icon" size={17} aria-hidden="true" />以此館為原定地點找備案</LayoutLink>}
-        </footer>
-      </CardDetails>
+      <CardDetails name={library.name} address={address} destination={destination} space={space + seats}
+        entry={entry} documentChip={documentChip} photo={photo} status={status && statuses[status]}
+        openUntil={openUntil} reasons={reasons} closure={closure && { reason: closure.reason, url: closure.url }}
+        originalLink={originalLink} visit={visit && { location: visit.location, entry: visit.entry, power: visit.power }}
+        library={{ phone: library.phone, fax: library.fax, website: library.website, facilities: library.facilities,
+          schedule: area?.slots?.length ? undefined : library.schedule, openingHours: library.openingHours,
+          accessNote: library.accessNote, reviewNote: library.reviewNote }}
+        area={area && { reservation: area.reservation, slots: area.slots, slotPeriod: area.slotPeriod,
+          unconfirmedWeekdays: area.unconfirmedWeekdays, equipment: area.equipment }} />
     </div>
   </article>;
 }

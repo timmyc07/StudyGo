@@ -2,7 +2,9 @@ import Link from 'next/link';
 import { connection } from 'next/server';
 import { taichungSnapshot } from '../../lib/mongodb.ts';
 import directory from '../../public/datasets/library-directory.json';
-import { coverageGaps } from '../../lib/study.ts';
+import { coverageGaps, hasCheckedHours } from '../../lib/study.ts';
+
+export const metadata = { title: '全臺公立圖書館資料狀態｜StudyGo' };
 
 export default async function Admin() {
   await connection();
@@ -14,7 +16,7 @@ export default async function Admin() {
     if (library.phone) row.contact++;
     if (library.studyRoom === false) row.noStudy++;
     if (library.areas.length) row.areas++;
-    if (library.areas.some((area) => area.slots?.length && area.access)) row.checked++;
+    if (library.areas.some((area) => hasCheckedHours(area) && area.access && area.access !== 'conditional')) row.checked++;
     rows.set(library.district, row);
   }
   const gaps = snapshot?.libraries.filter((library) => coverageGaps(library).length).length;

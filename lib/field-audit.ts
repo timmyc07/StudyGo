@@ -1,4 +1,4 @@
-import { slotHours, coversCalendarYear, weekdays } from './study.ts';
+import { hasCheckedHours, slotHours, coversCalendarYear, weekdays } from './study.ts';
 import type { Library, Slot } from './study.ts';
 
 export const fieldLabels = {
@@ -29,11 +29,11 @@ function formatSlots(slots: Slot[]) {
 export function auditRows(libraries: Library[], reviews: FieldReview[] = []) {
   const evidence = new Map(reviews.map((review) => [key(review), review]));
   return libraries.flatMap((library) => {
-    const row = (field: AuditField, area: string, value: string | null, sources: string[]) => {
+    const row = (field: AuditField, area: string, value: string | null, sources: string[], pending = value === null) => {
       const id = { libraryId: library.id, area, field };
       const entry = evidence.get(key(id));
       const review = entry?.value === value ? entry : undefined;
-      return { ...id, library, value, review, sources: [...new Set(review?.sources ?? sources)] };
+      return { ...id, library, value, pending, review, sources: [...new Set(review?.sources ?? sources)] };
     };
     const areas = library.areas.flatMap((area) => {
       const fields = [row('outlet', area.name, area.equipment.outlet === true ? '可充電' :
@@ -42,7 +42,7 @@ export function auditRows(libraries: Library[], reviews: FieldReview[] = []) {
         const hours = area.slots?.length ? [formatSlots(area.slots),
           ...(area.unconfirmedWeekdays ?? []).map((day) => '週' + weekdays[day] + '時段待確認')].join('；') : null;
         const value = hours && area.slotPeriod ? hours + '（' + area.slotPeriod.from + ' 至 ' + area.slotPeriod.until + '）' : hours;
-        fields.unshift(row('studyHours', area.name, value, area.sources));
+        fields.unshift(row('studyHours', area.name, value, area.sources, !hasCheckedHours(area)));
       }
       return fields;
     });

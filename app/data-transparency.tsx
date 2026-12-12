@@ -19,8 +19,8 @@ export default async function DataTransparency({ libraries, snapshot, expanded, 
 }) {
   const groups = expanded ? sourcesByHost(libraries, snapshot) : [];
   const photos = photosExpanded ? await libraryPhotoCredits(libraries.map(({ id }) => id)).catch(() => null) : null;
-  const photosByCity = Map.groupBy(libraries.flatMap((library) => {
-    const photo = photos?.get(library.id);
+  const photosByCity = photos && Map.groupBy(libraries.flatMap((library) => {
+    const photo = photos.get(library.id);
     return photo ? [{ library, photo }] : [];
   }), ({ library }) => library.city);
 
@@ -78,7 +78,7 @@ export default async function DataTransparency({ libraries, snapshot, expanded, 
           <TransparencyDisclosure expanded={photosExpanded}>{photosExpanded && <>
             {!photos && <p>照片清單暫時無法載入。</p>}
             {photos?.size === 0 && <p>目前沒有館舍照片。</p>}
-            {[...photosByCity].map(([city, entries]) => <details key={city}>
+            {photosByCity && [...photosByCity].map(([city, entries]) => <details key={city}>
               <summary>{city}（{entries.length} 張）</summary>
               <ul>{entries.map(({ library, photo }) => <li key={library.id}>
                 <strong>{library.name}</strong> · <a href={photo.source}>{photo.author}</a> · <a href={photo.licenseUrl}>{photo.license}</a>

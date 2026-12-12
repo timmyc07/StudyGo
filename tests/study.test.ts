@@ -4,7 +4,7 @@ import { directionsUrl, distanceKm, parseCoordinates } from '../lib/distance.ts'
 import { auditRows, diffAuditFields } from '../lib/field-audit.ts';
 import type { FieldReview } from '../lib/field-audit.ts';
 import { sourcesByHost } from '../lib/source-catalog.ts';
-import { backupLibraries, coverageGaps, evaluate, isPublicLibrary, validDate } from '../lib/study.ts';
+import { backupLibraries, checkedStudyArea, coverageGaps, evaluate, isPublicLibrary, validDate } from '../lib/study.ts';
 import type { Area, Library, Query } from '../lib/study.ts';
 import { pilotVisit } from '../lib/taichung-visits.ts';
 import { branchHours, branchInfo, branchName, cityCalendar, nationalCalendar, parseSlots } from '../scripts/taichung-sources.ts';
@@ -53,6 +53,24 @@ test('公立館清單排除學校、私立、混合館別及未分類館舍', ()
     { ...library, types: ['高中圖書館'] }, { ...library, types: ['大專校院圖書館'] },
     { ...library, types: ['私立圖書館'] }, { ...library, types: ['公共圖書館', '高中圖書館'] }, library];
   assert.deepEqual(venues.filter(isPublicLibrary), [publicLibrary]);
+});
+
+test('部分星期待確認的時段保留已知資料，不計為完整核對或首頁示例', () => {
+  const partial = { ...area, name: '一樓自習室', unconfirmedWeekdays: [0] };
+  const venue = { ...library, areas: [partial] };
+  const hours = auditRows([venue]).find(({ field }) => field === 'studyHours')!;
+  assert.match(hours.value!, /週日時段待確認/);
+  assert.equal(hours.pending, true);
+  assert.ok(coverageGaps(venue).includes('一樓自習室時段'));
+  assert.equal(checkedStudyArea(venue), undefined);
+  assert.equal(checkedStudyArea({ ...venue, areas: [partial, area] }), area);
+  assert.equal(auditRows([library]).find(({ field }) => field === 'studyHours')?.pending, false);
+});
+
+test('已知有自修室但只收錄安靜閱覽區時，缺口清單與逐欄核對都會列出自修室', () => {
+  const venue = { ...library, studyRoom: true, areas: [{ ...area, kind: 'quiet' as const }] };
+  assert.ok(coverageGaps(venue).includes('自修空間使用規則'));
+  assert.ok(auditRows([venue]).some(({ field, pending }) => field === 'studyHours' && pending));
 });
 
 test('逐欄核對區分專室時段、整館時段、未提供插座與待確認', () => {

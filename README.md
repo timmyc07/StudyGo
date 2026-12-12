@@ -44,7 +44,7 @@ npm run dev
 
 Atlas 的資料位置為 `studygo_dev.city_snapshots`，臺中快照的 `_id` 為 `taichung`。本機網站切換至 Atlas 時，只需以可存取此資料庫的 Atlas 連線字串更新本機 `.env` 的 `MONGODB_URI`，再重啟網站。 [MongoDB Atlas 連線說明](https://www.mongodb.com/docs/atlas/connect-to-database-deployment/)
 
-實作使用 Next.js 16.4.6、MongoDB Node.js 驅動 7.8.0、Cheerio 1.2.0 與 CSV Parse 7.0.3。 [Next.js 16.4.6](https://github.com/vercel/next.js/blob/v16.4.6/docs/01-app/03-api-reference/03-file-conventions/page.mdx) · [MongoDB 驅動 7.8](https://mongodb.github.io/node-mongodb-native/7.8/classes/Collection.html) · [Cheerio 1.2.0](https://github.com/cheeriojs/cheerio/releases/tag/v1.2.0) · [CSV Parse 7.0.3](https://github.com/adaltas/node-csv/tree/csv-parse%407.0.3/packages/csv-parse)
+實作使用 Next.js 16.4.6、MongoDB Node.js 驅動 7.10.0 與 Cheerio 1.2.0。 [Next.js 16.4.6](https://github.com/vercel/next.js/blob/v16.4.6/docs/01-app/03-api-reference/03-file-conventions/page.mdx) · [MongoDB 驅動 7.10](https://mongodb.github.io/node-mongodb-native/7.10/classes/Collection.html) · [Cheerio 1.2.0](https://github.com/cheeriojs/cheerio/releases/tag/v1.2.0)
 
 ## 全臺實作計劃
 

@@ -3,14 +3,13 @@ import { CalendarDays, ChevronRight } from './action-icons.ts';
 import TaiwanCoverageMap from './taiwan-coverage-map.tsx';
 import CardPhoto from './search/card-photo.tsx';
 import type { RegionalLibrary } from '../lib/library-catalog.ts';
-import { clock, weekdays } from '../lib/study.ts';
+import { checkedStudyArea, slotHours, weekdays } from '../lib/study.ts';
 
 const showcaseIds = ['plis-6c9e30dc1c6abf7a17d4', 'plis-b4f11997a2a0f56cc70b'];
 
 export default function LandingStories({ libraries, cityCount }: { libraries: RegionalLibrary[]; cityCount: number }) {
   const checked = libraries.flatMap((library) => {
-    const area = library.areas.find((item) => item.kind === 'study' && item.slots?.length &&
-      (item.access === 'walk-in' || item.access === 'card'));
+    const area = checkedStudyArea(library);
     return area?.slots?.length ? [{ library, area, slot: area.slots[0] }] : [];
   });
   const photos = showcaseIds.flatMap((id) => libraries.filter((library) => library.id === id));
@@ -56,7 +55,7 @@ export default function LandingStories({ libraries, cityCount }: { libraries: Re
         <h3><CalendarDays size={19} aria-hidden="true" />每週開放時段示例</h3>
         <ul>{sampleHours.map(({ library, area, slot }) => <li key={library.id}>
           <div><strong>{library.name}</strong><span>{area.name}</span></div>
-          <span className="story-hour">週{weekdays[slot.day]} · {clock(slot.start)}–{clock(slot.end)}</span>
+          <span className="story-hour">週{weekdays[slot.day]} · {slotHours(slot)}</span>
         </li>)}</ul>
       </div>}
     </section>

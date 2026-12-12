@@ -58,6 +58,24 @@ test('全臺名錄可追溯到原檔，保留 22 縣市且不填入未核對的�
   }
 });
 
+test('合併公告後館舍與空間識別不重複，每週時段有效且不重疊', () => {
+  const details: Record<string, LibraryDetail> = JSON.parse(readFileSync(new URL('library-details.json', root), 'utf8')).libraries;
+  const libraries = withAnnouncedLibraries(directory.libraries.map((library) => withLibraryDetail(library, details[library.id])));
+  assert.equal(new Set(libraries.map(({ id }) => id)).size, libraries.length);
+  for (const library of libraries) {
+    assert.equal(new Set(library.areas.map(({ name }) => name)).size, library.areas.length, library.name);
+    for (const area of library.areas) {
+      const label = library.name + ' ' + area.name;
+      const ends = new Map<number, number>();
+      for (const { day, start, end } of area.slots?.toSorted((a, b) => a.start - b.start) ?? []) {
+        assert(Number.isInteger(day) && day >= 0 && day <= 6, label);
+        assert((ends.get(day) ?? 0) <= start && start < end && end <= 1440, label);
+        ends.set(day, end);
+      }
+    }
+  }
+});
+
 test('全臺名錄的電話與網址齊全，搬遷館舍不帶入舊址座標', () => {
   assert(directory.libraries.every(({ phone, website }) => phone && website));
   assert(directory.libraries.every(({ coordinates }) => coordinates));
