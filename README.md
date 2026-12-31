@@ -1,20 +1,20 @@
-# StudyGo｜臺中公立圖書館自修查詢
+# StudyGo｜全臺公立圖書館自修查詢
 
-臺中市的公立公共圖書館是第一個驗收範圍。網站及匯入程式在本機執行，資料寫入 MongoDB 的 `studygo_dev`。在臺中的查詢與資料覆蓋完成驗收後，再開始其他縣市。
+網站從 MongoDB 的 `studygo_dev.libraries` 讀取全臺館舍與自修規則。原始資料和各地規則在匯入時合併，頁面保留公開 JSON 下載。
 
 ## 本機啟動
 
-1. 安裝 Node.js 24，準備本機 MongoDB 或已有的 Atlas 開發叢集。
+1. 安裝 Node.js 24，準備 Atlas 開發叢集或本機 MongoDB replica set。匯入使用多文件交易。
 2. 在專案根目錄建立 `.env`，只設定必要的 MongoDB 連線資訊。例如本機預設埠可使用 `MONGODB_URI=mongodb://127.0.0.1:27017`。使用 Atlas 時，連線字串使用可寫入 `studygo_dev` 的開發帳號。
-3. 執行以下指令，然後開啟 [StudyGo](http://127.0.0.1:3000) 與[資料狀態](http://127.0.0.1:3000/admin)。
+3. 已有臺中快照時執行以下指令。空資料庫請用 `npm run import:taichung` 取代 `npm run import:catalog`。完成後開啟 [StudyGo](http://127.0.0.1:3000) 與[資料狀態](http://127.0.0.1:3000/admin)。
 
 ```sh
 npm ci
-npm run import:taichung
+npm run import:catalog
 npm run dev
 ```
 
-匯入一次只更新臺中的資料快照。完整解析並檢查館舍、行政區和試點空間後才寫入，重跑更新同一份資料，抓取失敗時保留上一份。館舍名錄優先讀政府資料，館方官網用來補足新館、搬遷、分棟、自習室及公告。網站每次查詢都讀取 MongoDB 的當前快照。
+更新名錄、詳細資料或規則後執行 `npm run import:catalog`。匯入會以臺中公共館快照取代名錄中的臺中館舍，依館舍 ID 重建查詢文件，移除本次名錄已排除的匯入項目。`npm run import:taichung` 會同步更新臺中快照和全臺名錄。交易失敗時保留上一版。網站快取館舍清單 30 秒。
 
 已有臺中資料時，可執行 `npm run crawl:taichung-rules` 查核仍有缺漏的公立館舍。程式將館方公開頁面及候選文件存入 `.local/taichung-public-rule-audit.json`。下次匯入帶入查核狀態和文件連結，人工確認的使用規則由 `scripts/public-library-data.ts` 保存。
 
@@ -42,7 +42,7 @@ npm run dev
 - **後台流程。** 跑 `npm run import:taichung` 後開啟 [逐欄核對與匯入異動](http://127.0.0.1:3000/admin/fields)，可按館舍、欄位及待確認狀態篩選。已核對的欄位顯示日期、紀錄和來源。人工核對資料保存在 `scripts/taichung-field-reviews.ts`，實際查詢規則依 `scripts/public-library-data.ts` 及匯入來源更新。異動記錄同時保存欄位前後值與證據，最多保留最近 20 批有變動的匯入。資料相同時重跑不新增紀錄。
 - **本機驗收。** 匯入既有快照後執行新版匯入，在逐欄頁選太平、新社、潭子核對自修室欄位和來源，再篩選「2027 年休館公告」與「待確認」核對 51 筆。展開異動確認證據前後版本，重跑同資料確認異動筆數為零。首頁用 2026-11-14 查新社及潭子的閱覽與自修室，確認新社一般閱覽可查、潭子顯示 1 樓試營運、新社顯示無獨立自習室、潭子自習室待確認。用 2027-01-14 查豐原南嵩確認施工休館，並用 2027-01-09 查西區分館確認年度公告待確認。
 
-Atlas 的資料位置為 `studygo_dev.city_snapshots`，臺中快照的 `_id` 為 `taichung`。本機網站切換至 Atlas 時，只需以可存取此資料庫的 Atlas 連線字串更新本機 `.env` 的 `MONGODB_URI`，再重啟網站。 [MongoDB Atlas 連線說明](https://www.mongodb.com/docs/atlas/connect-to-database-deployment/)
+Atlas 的臺中快照位於 `studygo_dev.city_snapshots`，臺中快照的 `_id` 為 `taichung`。本機網站切換至 Atlas 時，只需以可存取此資料庫的 Atlas 連線字串更新本機 `.env` 的 `MONGODB_URI`，再重啟網站。 [MongoDB Atlas 連線說明](https://www.mongodb.com/docs/atlas/connect-to-database-deployment/)
 
 實作使用 Next.js 16.4.6、MongoDB Node.js 驅動 7.8.0、Cheerio 1.2.0 與 CSV Parse 7.0.3。 [Next.js 16.4.6](https://github.com/vercel/next.js/blob/v16.4.6/docs/01-app/03-api-reference/03-file-conventions/page.mdx) · [MongoDB 驅動 7.8](https://mongodb.github.io/node-mongodb-native/7.8/classes/Collection.html) · [Cheerio 1.2.0](https://github.com/cheeriojs/cheerio/releases/tag/v1.2.0) · [CSV Parse 7.0.3](https://github.com/adaltas/node-csv/tree/csv-parse%407.0.3/packages/csv-parse)
 
@@ -81,12 +81,12 @@ StudyGo 讓使用者依地區、距離起點、日期、開始時間、使用時
 
 | 集合 | 儲存內容 |
 | --- | --- |
-| `libraries` | 每個館舍一份文件，含穩定 ID、別名、管理機關、館種標籤、地區、地址、電話、網址、館舍營運狀態及核對狀態。 |
-| `study_areas` | 每個空間一份文件，引用館舍 ID，內嵌有限的每週時段、特殊期間規則、使用資格、預約與設備狀態。開放時段及使用時間上限區分已知、明確無限制與待確認。 |
-| `schedule_exceptions` | 單日或日期範圍的休館、臨時改時段，記錄作用於整館或某空間、公告日期、有效範圍與來源。 |
-| `sources`、`import_runs` | 官方資料集、規則頁與公告、欄位證據、授權、匯入批次、內容雜湊、筆數與錯誤。 |
+| `libraries` | 一館一份文件。`_id` 是館舍 ID，內嵌 `areas`、`schedule`、`closures`、設備與來源。 |
+| `library_photos` | 以館舍 ID 對應照片、尺寸及授權。 |
+| `city_snapshots` | 臺中匯入快照、欄位查核及最近 20 批變更。 |
+| `source_datasets` | 以檔名為鍵保存原始與整理後的名錄、詳細資料、地方行事曆及補充資料。 |
 
-對館舍 ID、館舍內空間 ID 及來源鍵建立相應唯一索引。以縣市／行政區及館舍／例外日期索引縮小候選範圍，匯入與後台都做資料驗證。 [MongoDB 資料建模](https://www.mongodb.com/docs/manual/data-modeling/best-practices/) · [唯一索引](https://www.mongodb.com/docs/manual/core/index-unique/)
+各集合使用 `_id` 唯一索引。`libraries` 另有 `city + district` 和 `sortOrder` 索引。[MongoDB 資料建模](https://www.mongodb.com/docs/manual/data-modeling/best-practices/) · [唯一索引](https://www.mongodb.com/docs/manual/core/index-unique/)
 
 **判定順序**以 `Asia/Taipei` 計算使用區間。先套適用的臨時異動，再套特殊期間，最後套每週時段；整館休館作用於各空間，公告明列例外時依其範圍處理。只在館方明確說明時繼承館舍時段，並檢查整段是否連續涵蓋、連續使用上限、適用身分、證件、可接受的預約方式與必要設備。同級規則衝突時標示待確認。已知任一必要條件不符即回傳「不符合」與原因，所有必要條件有依據且滿足才回傳「符合」，其餘為「待確認」。備案使用相同條件並排除原館。
 
@@ -114,8 +114,8 @@ StudyGo 讓使用者依地區、距離起點、日期、開始時間、使用時
 | StudyGo 全臺館舍名錄 | [library-directory.json](public/datasets/library-directory.json) · 含擷取時間、來源連結、原始檔 SHA-256、排除紀錄、各縣市筆數及館舍資料 |
 | 臺中館舍與自修規則核對 | MongoDB `studygo_dev.city_snapshots` 的 `taichung` 快照，包含逐館來源、逐欄佐證與異動歷程 · 來源及範圍參見上方「臺中資料與驗收」，另可從 `/admin/gaps` 下載缺口 CSV |
 
-執行 `npm run refresh:directory` 可抓取新版官方名錄。也能在命令後加上 `-- 路徑`，用留存原檔重建名錄。匯入時排除來源中的測試館舍，保留原始名稱、縣市、行政區、地址、公務聯絡電話、館方網址及有效座標。全臺名錄供各縣市查詢，臺中館舍在快照可讀時使用逐館核對版本，例如豐原分館依館方資料分列 A、B 棟，所以首頁的館舍總數可能與官方名錄筆數不同。名錄本身未提供自修時段、入場、設備及休館規則。
+執行 `npm run refresh:directory` 可抓取新版官方名錄。也能在命令後加上 `-- 路徑`，用留存原檔重建名錄。匯入時排除來源中的測試館舍，保留原始名稱、縣市、行政區、地址、公務聯絡電話、館方網址及有效座標。執行 `npm run import:catalog` 後，網站使用更新後的全臺名錄，臺中館舍使用逐館核對版本，例如豐原分館依館方資料分列 A、B 棟，所以首頁的館舍總數可能與官方名錄筆數不同。名錄本身未提供自修時段、入場、設備及休館規則。
 
-執行 `npm run refresh:library-details` 可更新[全臺館舍詳情](/public/datasets/library-details.json)。與名錄同址的開館文字和設施會顯示在館舍卡片，官方詳情明載的自修室也會列出。專室時段、入場資格、座位設備與年度休館依逐館規則核對。
+執行 `npm run refresh:library-details` 可更新[全臺館舍詳情](/public/datasets/library-details.json)，再執行 `npm run import:catalog` 寫入 MongoDB。與名錄同址的開館文字和設施會顯示在館舍卡片，官方詳情明載的自修室也會列出。專室時段、入場資格、座位設備與年度休館依逐館規則核對。
 
 首頁與路由轉場採用 CSS 動畫，並支援系統的減少動態效果設定。首頁的標題字型子集採用 [Noto Serif TC](public/licenses/noto-serif-tc.txt)。

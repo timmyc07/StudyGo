@@ -19,6 +19,8 @@ export type Slot = {
   seasonalExtension?: { fromMonth: number; throughMonth: number; end: number };
 };
 export type Area = {
+  visit?: { location: string; entry: string; power: string; links: string[][] };
+  walkInEntry?: string;
   closures?: Closure[];
   name: string;
   kind: 'study' | 'quiet' | 'reading';
@@ -129,6 +131,7 @@ export function evaluate(library: Library, area: Area | undefined, query: Query)
   const walkIn = area?.walkInDates?.find((opening) => typeof opening === 'string' ? opening === query.date :
     opening.date === query.date && opening.start <= query.start && end <= opening.end);
   if (area && walkIn) {
+    if (area.visit && area.walkInEntry) area = { ...area, visit: { ...area.visit, entry: area.walkInEntry } };
     area = { ...area, access: 'walk-in', entryDocuments: 'none', entryNote: undefined, reservation: undefined };
   }
   const missing: string[] = [];

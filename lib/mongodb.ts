@@ -1,4 +1,4 @@
-import { MongoClient, MongoServerError, type Binary } from 'mongodb';
+import { MongoClient, MongoServerError, type Binary, type ClientSession } from 'mongodb';
 import { diffAuditFields } from './field-audit.ts';
 import { isPublicLibrary, type Snapshot } from './study.ts';
 
@@ -12,11 +12,11 @@ export function snapshots(client: MongoClient) {
   return client.db('studygo_dev').collection<Snapshot>('city_snapshots');
 }
 
-export async function saveTaichungSnapshot(collection: ReturnType<typeof snapshots>, snapshot: Snapshot) {
-  const previous = await collection.findOne({ _id: snapshot._id });
+export async function saveTaichungSnapshot(collection: ReturnType<typeof snapshots>, snapshot: Snapshot, session: ClientSession) {
+  const previous = await collection.findOne({ _id: snapshot._id }, { session });
   if (!previous) {
     try {
-      await collection.insertOne(snapshot);
+      await collection.insertOne(snapshot, { session });
       return 0;
     } catch (error) {
       if (!(error instanceof MongoServerError && error.code === 11000)) throw error;
@@ -31,7 +31,7 @@ export async function saveTaichungSnapshot(collection: ReturnType<typeof snapsho
   const nextHistory = changes.length ? [{ importedAt, changes }, ...fieldHistory].slice(0, 20) : fieldHistory;
   const result = await collection.replaceOne({ _id: snapshot._id, importedAt: previous.importedAt }, {
     ...snapshot, importedAt, fieldHistory: nextHistory,
-  });
+  }, { session });
   if (!result.matchedCount) throw new Error('另一個臺中匯入已先完成，請重新執行');
   return changes.length;
 }
@@ -48,9 +48,13 @@ export type LibraryPhotoCredit = {
   height: number;
 };
 
-export function libraryPhotos() {
+export function studyDatabase() {
   const client = globalMongo.studygoClient ??= mongoClient();
-  return client.db('studygo_dev').collection<LibraryPhotoCredit & { image: Binary }>('library_photos');
+  return client.db('studygo_dev');
+}
+
+export function libraryPhotos() {
+  return studyDatabase().collection<LibraryPhotoCredit & { image: Binary }>('library_photos');
 }
 
 export async function libraryPhotoCredits(ids: string[]) {

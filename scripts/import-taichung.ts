@@ -1,6 +1,7 @@
 import { setTimeout as delay } from 'node:timers/promises';
 import { load } from 'cheerio';
-import { mongoClient, saveTaichungSnapshot, snapshots } from '../lib/mongodb.ts';
+import { publishCatalog } from './publish-catalog.ts';
+import { mongoClient } from '../lib/mongodb.ts';
 import type { Library, Snapshot } from '../lib/study.ts';
 import { addressKey, applyPublicEvidence, cityFacilities, laptopFaq, limingName, municipalFacilities,
   publicDetailsAt, publicEvidence, readingRules, reviewedSources, studyLocations, verifiedCoordinates, wifiFaq } from './public-library-data.ts';
@@ -344,7 +345,7 @@ async function importTaichung() {
 
   const client = mongoClient();
   try {
-    const fieldChanges = await saveTaichungSnapshot(snapshots(client), snapshot);
+    const { fieldChanges } = await publishCatalog(client, snapshot);
     console.log(JSON.stringify({ ...snapshot.sourceCounts, libraries: snapshot.libraries.length,
       areas: snapshot.libraries.flatMap((library) => library.areas).length,
       checkedSlots: snapshot.libraries.filter((library) => library.areas.some((area) => area.slots)).length,

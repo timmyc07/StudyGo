@@ -1,11 +1,11 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { redirect } from 'next/navigation';
+import { connection } from 'next/server';
 import { Search } from './action-icons.ts';
 import DataTransparency from './data-transparency.tsx';
 import LandingStories from './landing-stories.tsx';
 import { libraryCatalog } from '../lib/library-catalog.ts';
-import directory from '../public/datasets/library-directory.json';
 
 export default async function LandingPage({ searchParams }: PageProps<'/'>) {
   const params = await searchParams;
@@ -16,6 +16,7 @@ export default async function LandingPage({ searchParams }: PageProps<'/'>) {
     }
     redirect('/search?' + query + '#results');
   }
+  await connection();
   const { libraries, snapshot } = await libraryCatalog();
 
   return <main className="landing">
@@ -34,7 +35,7 @@ export default async function LandingPage({ searchParams }: PageProps<'/'>) {
           width={1200} height={800} sizes="(max-width: 1228px) 100vw, 1180px" preload />
       </div>
     </section>
-    <LandingStories libraries={libraries} cityCount={Object.keys(directory.cityCounts).length} />
+    <LandingStories libraries={libraries} cityCount={new Set(libraries.map(({ city }) => city)).size} />
     <DataTransparency libraries={libraries} snapshot={snapshot} expanded={params.sources === '1'}
       photosExpanded={params.photos === '1'} />
   </main>;

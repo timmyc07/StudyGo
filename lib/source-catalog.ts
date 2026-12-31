@@ -1,4 +1,3 @@
-import { pilotVisit } from './taichung-visits.ts';
 import type { Library, Snapshot } from './study.ts';
 
 export function sourcesByHost(libraries: Library[], snapshot: Snapshot | null, onlyHost?: string) {
@@ -25,7 +24,7 @@ export function sourcesByHost(libraries: Library[], snapshot: Snapshot | null, o
       add(area.reservation, label + '預約');
       for (const url of area.sources) add(url, label);
       for (const closure of area.closures ?? []) add(closure.url, closure.reason);
-      for (const [title, url] of pilotVisit(library.id, area)?.links ?? []) add(url, library.name + ' · ' + title);
+      for (const [title, url] of area.visit?.links ?? []) add(url, library.name + ' · ' + title);
     }
   }
 

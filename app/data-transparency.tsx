@@ -2,9 +2,7 @@ import Link from 'next/link';
 import { CalendarDays, ChevronRight, Database, Download, ImageIcon, LibraryBig } from './action-icons.ts';
 import SourceGroup from './source-group.tsx';
 import TransparencyDisclosure from './transparency-disclosure.tsx';
-import details from '../public/datasets/library-details.json';
-import directory from '../public/datasets/library-directory.json';
-import type { RegionalLibrary } from '../lib/library-catalog.ts';
+import { catalogSourceMetadata, type RegionalLibrary } from '../lib/library-catalog.ts';
 import { libraryPhotoCredits } from '../lib/mongodb.ts';
 import { sourcesByHost } from '../lib/source-catalog.ts';
 import type { Snapshot } from '../lib/study.ts';
@@ -18,7 +16,10 @@ export default async function DataTransparency({ libraries, snapshot, expanded, 
   photosExpanded: boolean;
 }) {
   const groups = expanded ? sourcesByHost(libraries, snapshot) : [];
-  const photos = photosExpanded ? await libraryPhotoCredits(libraries.map(({ id }) => id)).catch(() => null) : null;
+  const [{ directory, details }, photos] = await Promise.all([
+    catalogSourceMetadata(),
+    photosExpanded ? libraryPhotoCredits(libraries.map(({ id }) => id)).catch(() => null) : null,
+  ]);
   const photosByCity = Map.groupBy(libraries.flatMap((library) => {
     const photo = photos?.get(library.id);
     return photo ? [{ library, photo }] : [];

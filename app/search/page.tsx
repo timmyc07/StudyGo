@@ -1,4 +1,5 @@
 import Form from 'next/form';
+import { connection } from 'next/server';
 import type { Metadata } from 'next';
 import { Suspense } from 'react';
 import { ArrowUpDown, Baby, BookOpen, CalendarDays, Check, Clock, Fax, IdCard, Laptop, LibraryBig, List,
@@ -12,13 +13,11 @@ import AdvancedFilters from './advanced-filters.tsx';
 import EquipmentFilters from './equipment-filters.tsx';
 import ResultLayout, { LayoutControls, LayoutField, LayoutLink } from './result-layout.tsx';
 import RegionFilters from '../region-filters.tsx';
-import directory from '../../public/datasets/library-directory.json';
-import { libraryCatalog, type RegionalLibrary } from '../../lib/library-catalog.ts';
+import { catalogLibraries, type RegionalLibrary } from '../../lib/library-catalog.ts';
 import { directionsUrl, distanceKm, parseCoordinates } from '../../lib/distance.ts';
 import { backupLibraries, clock, documentLabels, entryDocumentRequirement, evaluate, facilities, kindLabels,
   regionalCards, slotHours, weekdays } from '../../lib/study.ts';
 import type { Area, DocumentRequirement, Facility, Query, Slot } from '../../lib/study.ts';
-import { pilotVisit } from '../../lib/taichung-visits.ts';
 import { libraryPhotoCredits, type LibraryPhotoCredit } from '../../lib/mongodb.ts';
 import { normalizeSearchText, requestedPage, searchRegion, searchTime } from '../../lib/search-query.ts';
 
@@ -55,9 +54,14 @@ export default async function SearchPage({ searchParams }: { searchParams: Promi
   const searched = get('search') === '1';
   const query: Query = { date: time.date, start: time.startMinute, duration: time.duration, kind, required: equipment };
 
-  const { libraries } = await libraryCatalog();
-  const regions = new Map(Object.keys(directory.cityCounts).map((name) => [name, new Set<string>()]));
-  for (const library of libraries) if (library.district) regions.get(library.city)!.add(library.district);
+  await connection();
+  const libraries = await catalogLibraries();
+  const regions = new Map<string, Set<string>>();
+  for (const { city, district } of libraries) {
+    let districts = regions.get(city);
+    if (!districts) regions.set(city, districts = new Set());
+    if (district) districts.add(district);
+  }
   const districtsByCity = Object.fromEntries([...regions].map(([name, districts]) =>
     [name, [...districts].sort((a, b) => a.localeCompare(b, 'zh-Hant'))]));
   const districtParam = get('district');
@@ -245,7 +249,7 @@ function LibraryCard({ library, area, documents = entryDocumentRequirement(area)
   originalLink?: string;
   photos: CardPhotos;
 }) {
-  const visit = area && pilotVisit(library.id, area);
+  const visit = area?.visit;
   const region = library.city + (library.district ? ' · ' + library.district : '');
   const space = area?.name ?? (library.studyRoom === false ? '無獨立自修室' : '閱覽空間待確認');
   const seats = area?.seats ? ' · ' + area.seats + ' 席' : '';

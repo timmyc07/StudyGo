@@ -1,12 +1,11 @@
 import Link from 'next/link';
 import { connection } from 'next/server';
-import { taichungSnapshot } from '../../lib/mongodb.ts';
-import directory from '../../public/datasets/library-directory.json';
+import { catalogSourceMetadata, libraryCatalog } from '../../lib/library-catalog.ts';
 import { coverageGaps } from '../../lib/study.ts';
 
 export default async function Admin() {
   await connection();
-  const snapshot = await taichungSnapshot().catch(() => null);
+  const [{ libraries, snapshot }, { directory }] = await Promise.all([libraryCatalog(), catalogSourceMetadata()]);
   const rows = new Map<string, { directory: number; areas: number; checked: number; contact: number; noStudy: number }>();
   for (const library of snapshot?.libraries ?? []) {
     const row = rows.get(library.district) ?? { directory: 0, areas: 0, checked: 0, contact: 0, noStudy: 0 };
@@ -23,7 +22,8 @@ export default async function Admin() {
     <h1>全臺公立圖書館資料狀態</h1>
     <section aria-labelledby="directory-title">
       <h2 id="directory-title">全臺館舍名錄</h2>
-      <p>{Object.keys(directory.cityCounts).length} 個縣市 · {directory.count} 筆館舍 · 擷取時間 {new Date(directory.collectedAt)
+      <p>MongoDB 目前收錄 {libraries.length} 筆館舍，涵蓋 {new Set(libraries.map(({ city }) => city)).size} 個縣市。</p>
+      <p>整理名錄 {directory.count} 筆 · 擷取時間 {new Date(directory.collectedAt)
         .toLocaleString('zh-TW', { timeZone: 'Asia/Taipei' })}</p>
       <ul>
         <li><a href={directory.source}>國立公共資訊圖書館「公共圖書館基本資料」</a>（政府資料開放授權條款第 1 版）</li>
